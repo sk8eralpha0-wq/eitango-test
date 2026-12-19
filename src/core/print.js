@@ -1,6 +1,6 @@
 // 印刷の組版（DOM に依存しない部分）。
 
-export const SHEET_LIMIT = { practice: 8, list: 14 };
+export const SHEET_LIMIT = { practice: 20, list: 14 };
 
 /**
  * 単語帳プリントの改ページ。1ページの上限語数と、実測した行の高さの両方で区切る。

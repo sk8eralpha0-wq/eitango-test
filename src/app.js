@@ -543,35 +543,58 @@ function renderWordbook() {
 
 // ---------- 単語帳プリント ----------
 function sheetHtml(words, mode, page, pageCount) {
+  return mode === 'practice' ? practiceSheetHtml(words, page, pageCount) : listSheetHtml(words, page, pageCount);
+}
+
+function listSheetHtml(words, page, pageCount) {
   const total = state.wordbook.session.words.length;
   const pron = hasPronunciation(state.dataset);
-  const practice = mode === 'practice';
-  const jaEn = state.direction === 'ja-en';
-  const en = (w) => `<strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}`;
-  const ja = (w) => nl(w.japanese);
-  // 練習プリント：左がテストで出る側、まん中が答え（折って隠せる）、右が書く欄。向きはテストと同じ。
-  const columns = practice
-    ? (jaEn
-      ? [['日本語の意味', ja, 'c-q'], [`英単語${pron ? '・発音' : ''}`, en, 'c-ans']]
-      : [[`英単語${pron ? '・発音' : ''}`, en, 'c-q'], ['日本語の意味', ja, 'c-ans']])
-    : [[`英単語${pron ? '・発音' : ''}`, en, 'c-en'], ['日本語の意味', ja, 'c-ja']];
-  const writeHead = jaEn ? '英単語を書く（3回）' : '意味を書く（2回）';
-  const writeCell = `<td class="writing${jaEn ? '' : ' is-two'}">${'<span></span>'.repeat(jaEn ? 3 : 2)}</td>`;
-  const instruction = practice
-    ? `まん中の「${jaEn ? '英単語' : '日本語の意味'}」の列を折って隠し、左を見て右の欄に${jaEn ? '英単語' : '意味'}を書いて練習しましょう。テスト（${dirLabel()}）と同じ向きです。`
-    : 'テストに出る単語の一覧です。覚えた単語の□にチェックしましょう。';
-  return `<article class="wb-sheet wb-sheet-${mode}">
+  return `<article class="wb-sheet wb-sheet-list">
     <header class="wb-sheet-header">
       <p>${esc(info().label)}</p>
-      <h2>${practice ? `英単語テスト 練習プリント（${dirLabel()}）` : '英単語テスト 範囲表'}</h2>
+      <h2>英単語テスト 範囲表</h2>
       <p class="wb-sheet-meta">テスト範囲：${esc(label())} ／ ${total}語 ／ テスト番号：${esc(testNo())}</p>
     </header>
     <div class="wb-sheet-name"><span>日付：　　月　　日</span><span>名前：<i></i></span></div>
-    <p class="wb-sheet-instruction">${instruction}</p>
+    <p class="wb-sheet-instruction">テストに出る単語の一覧です。覚えた単語の□にチェックしましょう。</p>
     <table class="wb-sheet-table">
-      <colgroup><col class="c-no">${columns.map(([, , c]) => `<col class="${c}">`).join('')}${practice ? '<col class="c-pr">' : ''}</colgroup>
-      <thead><tr><th scope="col">No.</th>${columns.map(([h]) => `<th scope="col">${h}</th>`).join('')}${practice ? `<th scope="col">${writeHead}</th>` : ''}</tr></thead>
-      <tbody>${words.map((w) => `<tr><td class="no">${w.no}<span>□</span></td>${columns.map(([, cell, c]) => `<td class="${c === 'c-ans' ? 'ans' : ''}">${cell(w)}</td>`).join('')}${practice ? writeCell : ''}</tr>`).join('')}</tbody>
+      <colgroup><col class="c-no"><col class="c-en"><col class="c-ja"></colgroup>
+      <thead><tr><th scope="col">No.</th><th scope="col">英単語${pron ? '・発音' : ''}</th><th scope="col">日本語の意味</th></tr></thead>
+      <tbody>${words.map((w) => `<tr><td class="no">${w.no}<span>□</span></td><td><strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}</td><td>${nl(w.japanese)}</td></tr>`).join('')}</tbody>
+    </table>
+    <footer class="wb-sheet-footer">${page + 1} / ${pageCount} ページ</footer>
+  </article>`;
+}
+
+/**
+ * 練習プリント：No.｜問題｜①②見て書く｜③かくして書く ┊ 答え。
+ * 答えは右端に置き、折り線で裏へ折ると隠れる。向きはテストと同じ。行を詰め、少ない枚数でたくさん書ける。
+ */
+function practiceSheetHtml(words, page, pageCount) {
+  const total = state.wordbook.session.words.length;
+  const pron = hasPronunciation(state.dataset);
+  const jaEn = state.direction === 'ja-en';
+  const en = (w) => `<strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}`;
+  const ja = (w) => `<strong>${nl(w.japanese)}</strong>`;
+  const [question, answer] = jaEn ? [ja, en] : [en, ja];
+  const what = jaEn ? '英単語' : '意味';
+  return `<article class="wb-sheet wb-sheet-practice${jaEn ? ' is-ja-en' : ''}">
+    <header class="pr-header">
+      <div class="pr-title">
+        <h2>英単語 練習プリント <span>${dirLabel()}</span></h2>
+        <p>${esc(info().label)}　テスト範囲：${esc(label())}　${total}語　テスト番号 ${esc(testNo())}</p>
+      </div>
+      <p class="pr-name">名前<i></i></p>
+    </header>
+    <ol class="pr-steps">
+      <li><b>①②</b>右の答えを見ながら${what}を書く</li>
+      <li><b>③</b>答えを折り線で裏へ折ってかくし、何も見ずに書く</li>
+      <li><b>✓</b>開いて答え合わせ。まちがえたら□に印</li>
+    </ol>
+    <table class="pr-table">
+      <colgroup><col class="p-no"><col class="p-q"><col class="p-w"><col class="p-w"><col class="p-w p-test"><col class="p-a"></colgroup>
+      <thead><tr><th scope="col">No.</th><th scope="col">${jaEn ? '日本語の意味' : `英単語${pron ? '・発音' : ''}`}</th><th scope="col">① 見て書く</th><th scope="col">② 見て書く</th><th scope="col" class="p-test">③ かくして書く</th><th scope="col" class="p-a">答え <span>✂ 山折り</span></th></tr></thead>
+      <tbody>${words.map((w) => `<tr><td class="no">${w.no}<span>□</span></td><td class="q">${question(w)}</td><td></td><td></td><td class="p-test"></td><td class="a">${answer(w)}</td></tr>`).join('')}</tbody>
     </table>
     <footer class="wb-sheet-footer">${page + 1} / ${pageCount} ページ</footer>
   </article>`;
@@ -606,7 +629,7 @@ function renderWordbookPreview() {
     <h1 class="page-title">範囲表・練習プリント <small>${esc(info().label)}・${esc(label())}・${wb.session.words.length}語</small></h1>
     <div class="segmented" role="group" aria-label="プリントの種類">
       ${btn('wb-mode', '範囲表（1ページ14語まで）', { value: 'list', key: 'wbm-l', pressed: wb.mode === 'list' })}
-      ${btn('wb-mode', '練習プリント（1ページ8語まで）', { value: 'practice', key: 'wbm-p', pressed: wb.mode === 'practice' })}
+      ${btn('wb-mode', '練習プリント（1ページ20語まで）', { value: 'practice', key: 'wbm-p', pressed: wb.mode === 'practice' })}
     </div>
     ${wb.mode === 'practice' ? `<div class="opt-row wb-direction"><span class="opt-label" id="wbd-label">練習の向き（テストと同じ）</span>
       <div class="segmented small" role="group" aria-labelledby="wbd-label">
