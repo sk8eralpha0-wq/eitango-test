@@ -314,6 +314,17 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .fc-result b { font-size: 26px; color: var(--blue-dark); line-height: 1.2; }
 .fc-range b { color: var(--blue); }
 
+/* 4択テスト（単語カードと同じ形） */
+.fc-bar { width: 100%; max-width: 220px; height: 6px; border-radius: 99px; background: #e6eaf3; overflow: hidden; }
+.fc-bar span { display: block; height: 100%; border-radius: 99px; background: var(--blue); transition: width .25s ease; }
+.quiz .fc-top-center { min-width: 0; }
+.fc-correct { display: grid; place-items: center; align-content: center; gap: 0; line-height: 1; color: var(--ok); }
+.fc-correct b { font-size: 16px; }
+.fc-correct small { font-size: 9px; font-weight: 800; }
+.fc-skip { min-height: 40px; padding: 6px 16px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-weight: 800; font-size: 13px; }
+.fc-verdict small { font-size: 13px; font-weight: 700; }
+.result-hero .fc-result { margin: 10px 0 14px; max-width: 360px; }
+
 /* 5語が終わったとき */
 .fc-summary { flex: 1; text-align: center; padding: 12px 0; }
 .fc-summary h1 { margin: 8px 0 14px; font-size: 22px; }
