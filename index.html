@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4bd8">
+  <title>英単語テスト</title>
+  <meta name="description" content="教材と範囲を選んで、英単語の4択テスト・5語ずつのカード学習・テストと単語帳の印刷ができるアプリ">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link screen-only" href="#app">本文へ移動</a>
+  <header class="site-header screen-only">
+    <div class="shell header-row">
+      <button type="button" class="brand" data-action="home" aria-label="最初の設定画面に戻る">
+        <img src="icons/icon.svg" width="36" height="36" alt="">
+        <span><strong>英単語テスト</strong><small>WORD TEST</small></span>
+      </button>
+      <p class="header-stat" id="header-stat" aria-live="polite"></p>
+    </div>
+  </header>
+  <main id="app" class="screen-only" tabindex="-1">
+    <noscript><p class="shell">このアプリを使うには JavaScript を有効にしてください。</p></noscript>
+    <p class="shell loading">読み込み中…</p>
+  </main>
+  <!-- 印刷専用。テスト印刷と単語帳印刷のどちらかを body[data-print] で切り替える -->
+  <section id="print-test" class="print-only" aria-hidden="true"></section>
+  <section id="print-wordbook" class="print-only" aria-hidden="true"></section>
+  <!-- 単語帳プリントの行高を実測する領域（画面外） -->
+  <div id="measure" class="measure" aria-hidden="true"></div>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,664 @@
+// 画面。状態を1か所に持ち、変更のたびに今の画面を描き直す。
+// 出題・採点・範囲・改ページの規則は src/core/ にあり、ここでは使うだけ。
+import { DATASETS, datasetInfo, LEVELS, ALL_LEVELS, SCHOOL_GRADES, ALL_GRADES, sectionsOf, createLibrary, fetchLoader, hasPronunciation, integratedVolumeOf } from './core/datasets.js';
+import { defaultScope, selectPool, plannedCount, rangeLabel, sortedUnique } from './core/range.js';
+import { canMakeQuiz, promptOf, REQUIRED_CHOICES } from './core/normalize.js';
+import { makeQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
+import { WordbookSession } from './core/wordbook.js';
+import { paginateWords } from './core/print.js';
+import { esc, nl } from './ui/html.js';
+
+const library = createLibrary(fetchLoader(new URL('./data/', document.baseURI)));
+const QUICK_COUNTS = [10, 20, 30, 50];
+const app = document.getElementById('app');
+const $print = { test: document.getElementById('print-test'), wordbook: document.getElementById('print-wordbook') };
+
+const state = {
+  screen: 'setup', // setup | quiz | result | wordbook
+  dataset: 'base',
+  words: [],
+  sections: [],
+  scope: null,
+  direction: 'en-ja',
+  requested: 10, // number | 'all'
+  testNumber: DEFAULT_TEST_NUMBER,
+  pronunciation: false,
+  printOutput: 'both', // questions | both | answers
+  printHint: 'none', // none | wordbank
+  run: null, // テストの進行
+  wordbook: null, // { session, preview, mode, page, pages, pagesReady }
+  message: '',
+};
+
+// ---------- 派生値 ----------
+const pool = () => selectPool(state.words, state.scope);
+const count = () => plannedCount(state.requested, pool().length);
+const testNo = () => normalizeTestNumber(state.testNumber);
+const label = () => rangeLabel(state.scope, state.sections);
+const info = () => datasetInfo(state.dataset);
+const showPron = () => state.pronunciation && hasPronunciation(state.dataset);
+const dirLabel = (d = state.direction) => (d === 'en-ja' ? '英語 → 日本語' : '日本語 → 英語');
+
+// ---------- 状態の変更 ----------
+async function selectDataset(id) {
+  state.message = '読み込み中…';
+  render();
+  const words = await library.load(id);
+  state.dataset = id;
+  state.words = words;
+  state.sections = sectionsOf(words);
+  // 教材を変えると先頭区分・1〜40・10問、学年・レベルは全選択。方向とテスト番号は保持。
+  state.scope = defaultScope(id, words);
+  state.requested = 10;
+  state.message = '';
+  render();
+}
+
+function goSetup() {
+  state.screen = 'setup';
+  state.run = null;
+  state.wordbook = null; // 設定へ戻ると単語帳の進捗はリセット
+  render({ focusMain: true });
+}
+
+function newRun(items, seedKey, origin) {
+  state.run = {
+    items, seedKey, origin, index: 0, picked: null,
+    results: items.map((item) => ({ item, choice: null, correct: null })),
+  };
+  state.screen = 'quiz';
+}
+
+function startTest() {
+  const words = pool();
+  if (!canMakeQuiz(words, state.direction)) return;
+  const n = count();
+  const key = testKey(state.scope, state.direction, n, testNo());
+  newRun(makeQuiz(words, n, key, state.direction).items, key, { type: 'test', direction: state.direction });
+  render({ focusMain: true });
+}
+
+function startWordbookTest() {
+  const studied = state.wordbook.session.studied;
+  if (!canMakeQuiz(studied, state.direction)) return;
+  const key = wordbookKey(state.dataset, state.direction, testNo(), studied);
+  newRun(makeQuiz(studied, studied.length, key, state.direction).items, key, { type: 'wordbook', direction: state.direction, size: studied.length });
+  render({ focusMain: true });
+}
+
+function answer(choice) {
+  const run = state.run;
+  const result = run.results[run.index];
+  if (result.choice !== null) return; // 1回で確定
+  result.choice = choice;
+  result.correct = isCorrectChoice(choice, result.item);
+  render({ focus: 'next' });
+}
+
+function next() {
+  const run = state.run;
+  if (run.index >= run.items.length - 1) { state.screen = 'result'; render({ focusMain: true }); return; }
+  run.index += 1;
+  render({ focus: 'choice-0' });
+}
+
+function skip() {
+  const run = state.run;
+  const result = run.results[run.index];
+  result.choice = '';
+  result.correct = false;
+  next();
+}
+
+function retry() {
+  const run = state.run;
+  const items = retryItems(run.results, run.seedKey);
+  if (!items.length) return;
+  newRun(items, run.seedKey, { ...run.origin, retry: true });
+  render({ focusMain: true });
+}
+
+function openWordbook(preview = false) {
+  const words = pool();
+  if (!words.length) return;
+  state.wordbook = { session: new WordbookSession(words), preview, mode: 'practice', page: 0, pages: null };
+  state.screen = 'wordbook';
+  render({ focusMain: true });
+}
+
+function printTest() {
+  const words = pool();
+  if (!words.length) return;
+  const n = count();
+  const key = testKey(state.scope, state.direction, n, testNo());
+  // 印刷では選択肢を使わないので、出題順だけを作る（1語でも印刷できる）。
+  const items = makeQuiz(words, n, key, state.direction).items;
+  $print.test.innerHTML = renderTestPrint(items, wordBank(items, key));
+  printNow('test');
+}
+
+function printNow(kind) {
+  document.body.dataset.print = kind;
+  // 描画を反映させてから印刷ダイアログを開く
+  requestAnimationFrame(() => setTimeout(() => window.print(), 50));
+}
+
+// ---------- 描画 ----------
+let pendingFocus = null;
+function render(opts = {}) {
+  const active = document.activeElement?.dataset?.key;
+  document.getElementById('header-stat').textContent = state.words.length
+    ? `${info().label}・${state.words.length}語・${state.sections.length}${info().unit}` : '';
+  if (!state.scope) { app.innerHTML = `<p class="shell loading">${esc(state.message || '読み込み中…')}</p>`; return; }
+  const view = { setup: renderSetup, quiz: renderQuiz, result: renderResult, wordbook: renderWordbook }[state.screen];
+  app.innerHTML = view();
+  if (state.screen === 'wordbook') afterWordbookRender();
+  const key = opts.focus ?? (opts.focusMain ? null : active);
+  if (opts.focusMain) { app.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
+  if (key) app.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: !opts.focus });
+  pendingFocus = null;
+}
+
+/** 設定画面の数値入力中は全体を描き直さず、要約だけ更新する（入力中のフォーカスを保つ）。 */
+function refreshSummary() {
+  const box = app.querySelector('[data-region="summary"]');
+  if (box) box.outerHTML = renderSummary();
+  const counts = app.querySelector('[data-region="counts"]');
+  if (counts) counts.outerHTML = renderCountButtons();
+}
+
+const btn = (action, text, { cls = '', disabled = false, key = action, pressed, value, attrs = '' } = {}) =>
+  `<button type="button" class="${cls}" data-action="${action}" data-key="${esc(key)}"${value !== undefined ? ` data-value="${esc(value)}"` : ''}${pressed !== undefined ? ` aria-pressed="${pressed}"` : ''}${disabled ? ' disabled' : ''} ${attrs}>${text}</button>`;
+
+function step(no, title, hint, body) {
+  return `<section class="step" aria-labelledby="step-${no}">
+    <div class="step-head"><span class="step-no" aria-hidden="true">${no}</span><div><h2 id="step-${no}">${title}</h2><p>${hint}</p></div></div>
+    ${body}
+  </section>`;
+}
+
+function renderSetup() {
+  const s = state.scope;
+  const unit = info().unit;
+  const datasets = `<div class="dataset-grid" role="group" aria-label="教材">
+    ${DATASETS.map((d) => btn('dataset', `<span class="badge">${esc(d.badge)}</span><b>${esc(d.label)}</b>`, { value: d.id, key: `dataset-${d.id}`, pressed: d.id === state.dataset, cls: 'tile' })).join('')}
+  </div>`;
+
+  const integrated = state.dataset === 'integrated' ? `
+    <fieldset class="filter">
+      <legend>学年で絞り込む（目安）</legend>
+      <div class="chips" role="group" aria-label="学年（複数選択）">
+        ${SCHOOL_GRADES.map((g) => btn('grade', `${esc(g.label)}<small>${g.count.toLocaleString()}語</small>`, { value: g.id, key: `grade-${g.id}`, pressed: s.grades.includes(g.id), cls: 'chip' })).join('')}
+      </div>
+      <div class="row-actions">
+        ${btn('grades-all', s.grades.length === 5 ? '学年の選択を解除' : '全学年を選ぶ', { cls: 'link' })}
+        ${btn('grade-full-range', '選んだ学年の全範囲を使う', { cls: 'link' })}
+      </div>
+      <p class="note">選んだ学年の語だけが対象です（「中2」だけなら中1以下は含みません）。</p>
+      ${s.grades.length ? '' : '<p class="warn" role="status">学年を1つ以上選んでください。</p>'}
+    </fieldset>
+    <fieldset class="filter">
+      <legend>レベルで絞り込む</legend>
+      <div class="chips" role="group" aria-label="レベル（複数選択）">
+        ${LEVELS.map((l) => btn('level', `${l.id} ${esc(l.label)}`, { value: l.id, key: `level-${l.id}`, pressed: s.levels.includes(l.id), cls: 'chip' })).join('')}
+      </div>
+      <div class="row-actions">${btn('levels-all', s.levels.length === 5 ? 'レベルの選択を解除' : '全レベルを選ぶ', { cls: 'link' })}</div>
+      ${s.levels.length ? '' : '<p class="warn" role="status">レベルを1つ以上選んでください。</p>'}
+    </fieldset>` : '';
+
+  const allSelected = s.sections.length === state.sections.length;
+  const sectionPicker = `
+    <div class="section-toolbar">
+      <span><b>${s.sections.length}</b> / ${state.sections.length} ${unit}を選択中</span>
+      ${btn('sections-all', allSelected ? '選択を解除' : 'すべて選ぶ', { cls: 'link' })}
+    </div>
+    <div class="section-list" role="group" aria-label="${unit}（複数選択）">
+      ${state.sections.map((sec) => {
+        const vol = state.dataset === 'integrated' ? integratedVolumeOf(sec.id) : null;
+        return btn('section', `<span class="check" aria-hidden="true"></span><span class="sec-text"><b>${String(sec.id).padStart(2, '0')}　${esc(sec.labels.join('・'))}</b><small>${sec.first}〜${sec.last}番・${sec.count}語${vol ? `・第${vol.volume}巻` : ''}</small></span>`,
+          { value: sec.id, key: `section-${sec.id}`, pressed: s.sections.includes(sec.id), cls: 'section-item' });
+      }).join('')}
+    </div>
+    ${s.sections.length ? '' : `<p class="warn" role="status">${unit}を1つ以上選んでください。</p>`}`;
+  const max = state.words.at(-1)?.no ?? 1;
+  const numberPicker = `<div class="number-range">
+    <label><span>はじめの番号</span><input type="number" inputmode="numeric" min="1" max="${max}" value="${s.startNo}" data-input="startNo" data-key="startNo"></label>
+    <span aria-hidden="true">〜</span>
+    <label><span>おわりの番号</span><input type="number" inputmode="numeric" min="1" max="${max}" value="${s.endNo}" data-input="endNo" data-key="endNo"></label>
+  </div><p class="note">1〜${max}番。両端の番号も含みます。</p>`;
+
+  const range = `${state.dataset === 'exam800' ? '<p class="note">全21ジャンル。単語帳と同じジャンル・番号で出題できます。</p>' : ''}
+    ${state.dataset === 'integrated' ? '<p class="note">セクションは先頭のジャンルに対応します。学年・レベル・範囲のすべてに当てはまる語が対象です。</p>' : ''}
+    ${integrated}
+    <div class="segmented" role="group" aria-label="範囲の選び方">
+      ${btn('range-mode', `${unit}で選ぶ`, { value: 'section', key: 'mode-section', pressed: s.rangeMode === 'section' })}
+      ${btn('range-mode', '番号で選ぶ', { value: 'number', key: 'mode-number', pressed: s.rangeMode === 'number' })}
+    </div>
+    ${s.rangeMode === 'section' ? sectionPicker : numberPicker}`;
+
+  const direction = `<div class="direction-grid" role="group" aria-label="出題の向き">
+    ${btn('direction', '<b>English → 日本語</b><small>英単語を見て、意味を選ぶ</small>', { value: 'en-ja', key: 'dir-en-ja', pressed: state.direction === 'en-ja', cls: 'tile' })}
+    ${btn('direction', '<b>日本語 → English</b><small>意味を見て、英単語を選ぶ</small>', { value: 'ja-en', key: 'dir-ja-en', pressed: state.direction === 'ja-en', cls: 'tile' })}
+  </div>`;
+
+  const options = `
+    ${renderCountButtons()}
+    <div class="field-row">
+      <label class="field"><span>問題数を入力</span><span class="with-unit"><input type="number" inputmode="numeric" min="1" value="${count() || ''}" data-input="requested" data-key="requested" aria-describedby="count-note"><b>問</b></span></label>
+      <label class="field"><span>テスト番号</span><span class="with-unit"><input type="text" inputmode="numeric" maxlength="8" value="${esc(state.testNumber)}" data-input="testNumber" data-key="testNumber" aria-describedby="number-note">${btn('new-number', '新しい番号', { cls: 'secondary small' })}</span></label>
+    </div>
+    <p class="note" id="count-note">問題数は通常のテスト用です。単語帳は範囲の全語を学習します。</p>
+    <p class="note" id="number-note">同じ条件と番号なら、紙でも画面でも同じ問題・同じ選択肢になります。</p>
+    <label class="switch-row"><input type="checkbox" role="switch" data-input="pronunciation" data-key="pronunciation" ${showPron() ? 'checked' : ''} ${hasPronunciation(state.dataset) ? '' : 'disabled'}>
+      <span><b>カタカナ発音を表示</b><small>${hasPronunciation(state.dataset) ? '英→日では問題の英単語に、日→英では答えたあとに表示します。単語帳は常に表示します。' : 'この教材には発音データがありません。'}</small></span></label>`;
+
+  return `<div class="shell setup">
+    <h1 class="page-title">テストの準備</h1>
+    <p class="lead">上から順に選んで、最後に「テストを始める」か「単語帳で学習する」を押します。</p>
+    <div class="setup-grid">
+      <div class="steps">
+        ${step(1, '教材を選ぶ', 'どの単語集を使うか', datasets)}
+        ${step(2, '範囲を選ぶ', `${unit}か、通し番号で選びます`, range)}
+        ${step(3, '出題の向き', '答えるのは日本語か英語か', direction)}
+        ${step(4, '問題数・テスト番号', '先生から番号を指定されたら入力します', options)}
+      </div>
+      ${renderSummary()}
+    </div>
+  </div>`;
+}
+
+function renderCountButtons() {
+  const size = pool().length;
+  return `<div class="count-grid" role="group" aria-label="問題数" data-region="counts">
+    ${QUICK_COUNTS.map((n) => btn('count', `${n}<small>問</small>`, { value: n, key: `count-${n}`, pressed: state.requested === n, disabled: n > size })).join('')}
+    ${btn('count', 'すべて', { value: 'all', key: 'count-all', pressed: state.requested === 'all' })}
+  </div>`;
+}
+
+function renderSummary() {
+  const words = pool();
+  const canQuiz = canMakeQuiz(words, state.direction);
+  let status;
+  if (!words.length) status = `<p class="warn" role="status">条件に合う単語がありません。${state.dataset === 'integrated' ? '学年・レベル・範囲' : '範囲'}を選び直してください。</p>`;
+  else if (!canQuiz) status = `<p class="warn" role="status">4択テストには、ちがう答えが${REQUIRED_CHOICES}つ以上ある範囲が必要です。単語帳と印刷は使えます。</p>`;
+  else status = '';
+  return `<aside class="summary" aria-label="テストの内容と開始" data-region="summary">
+    <p class="summary-count"><b>${count()}</b><span>問</span></p>
+    <dl class="summary-list">
+      <div><dt>教材</dt><dd>${esc(info().label)}</dd></div>
+      <div><dt>範囲</dt><dd>${esc(label())}</dd></div>
+      <div><dt>対象</dt><dd>${words.length}語</dd></div>
+      <div><dt>向き</dt><dd>${dirLabel()}（4択）</dd></div>
+      <div><dt>番号</dt><dd>${esc(testNo())}</dd></div>
+    </dl>
+    ${status}
+    ${btn('start-test', 'テストを始める', { cls: 'primary big', disabled: !canQuiz })}
+    ${btn('open-wordbook', '単語帳で学習する（5語ずつ）', { cls: 'secondary big', disabled: !words.length })}
+    <details class="print-box">
+      <summary>先生用：印刷する</summary>
+      <div class="print-options">
+        <p class="opt-label">テスト用紙</p>
+        <div class="segmented small" role="group" aria-label="印刷する内容">
+          ${btn('print-output', '問題のみ', { value: 'questions', key: 'po-q', pressed: state.printOutput === 'questions' })}
+          ${btn('print-output', '問題＋解答', { value: 'both', key: 'po-b', pressed: state.printOutput === 'both' })}
+          ${btn('print-output', '解答のみ', { value: 'answers', key: 'po-a', pressed: state.printOutput === 'answers' })}
+        </div>
+        <div class="segmented small" role="group" aria-label="語群">
+          ${btn('print-hint', '語群なし', { value: 'none', key: 'ph-n', pressed: state.printHint === 'none', disabled: state.printOutput === 'answers' })}
+          ${btn('print-hint', '語群あり', { value: 'wordbank', key: 'ph-w', pressed: state.printHint === 'wordbank', disabled: state.printOutput === 'answers' })}
+        </div>
+        ${btn('print-test', `テストを印刷（${count()}問）`, { cls: 'secondary', disabled: !words.length })}
+        <p class="opt-label">単語帳プリント</p>
+        ${btn('open-wordbook-print', `単語帳を印刷（${words.length}語）`, { cls: 'secondary', disabled: !words.length })}
+        <p class="note">A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。</p>
+      </div>
+    </details>
+  </aside>`;
+}
+
+function renderQuiz() {
+  const run = state.run;
+  const result = run.results[run.index];
+  const item = result.item;
+  const dir = run.origin.direction;
+  const answered = result.choice !== null;
+  const pron = run.origin.type === 'wordbook' || showPron();
+  const total = run.items.length;
+  const choices = item.choices.map((choice, i) => {
+    const isAnswer = isCorrectChoice(choice, item);
+    const cls = answered ? (isAnswer ? 'is-correct' : choice === result.choice ? 'is-wrong' : 'is-dim') : '';
+    const mark = answered ? (isAnswer ? '<span class="sr">正解</span>' : choice === result.choice ? '<span class="sr">あなたの答え</span>' : '') : '';
+    return `<li><button type="button" class="choice ${cls}" data-action="answer" data-value="${esc(choice)}" data-key="choice-${i}" ${answered ? 'disabled' : ''}>
+      <span class="choice-key" aria-hidden="true">${i + 1}</span><span class="choice-text" lang="${dir === 'en-ja' ? 'ja' : 'en'}">${nl(choice)}</span>${mark}</button></li>`;
+  }).join('');
+  const feedback = answered ? `<div class="feedback ${result.correct ? 'ok' : 'ng'}" role="status">
+      <b>${result.correct ? '正解！' : result.choice === '' ? 'スキップしました' : 'ざんねん'}</b>
+      <p>正解：<span>${nl(item.answer)}</span>${pron && dir === 'ja-en' && item.word.pronunciation ? `<small>（${esc(item.word.pronunciation)}）</small>` : ''}</p>
+    </div>` : '';
+  const title = run.origin.type === 'wordbook' ? `単語帳：先頭から${run.origin.size}語の確認テスト` : esc(label());
+  return `<div class="shell quiz">
+    <div class="toolbar">
+      ${btn('quit-quiz', run.origin.type === 'wordbook' ? '← 単語帳に戻る' : '← 設定に戻る', { cls: 'ghost' })}
+      <span class="tags"><span>${title}${run.origin.retry ? '・再挑戦' : ''}</span><span>テスト番号 ${esc(testNo())}</span></span>
+    </div>
+    <div class="progress-row"><span>${run.index + 1} / ${total} 問目</span><span>${run.results.filter((r) => r.correct).length}問 正解</span></div>
+    <div class="progress" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${run.index + 1}"><span style="width:${((run.index + 1) / total) * 100}%"></span></div>
+    <section class="card question" aria-labelledby="question-word">
+      <p class="q-meta"><span>No. ${item.word.no}</span><span>${esc(item.word.chapter)}</span></p>
+      <p class="q-instruction">${dir === 'en-ja' ? 'この英単語の意味はどれ？' : 'この意味の英単語はどれ？'}</p>
+      <h1 id="question-word" class="q-word" lang="${dir === 'en-ja' ? 'en' : 'ja'}">${nl(promptOf(item.word, dir))}</h1>
+      ${pron && dir === 'en-ja' && item.word.pronunciation ? `<p class="q-pron">${esc(item.word.pronunciation)}</p>` : ''}
+      <ol class="choices" aria-label="選択肢">${choices}</ol>
+      ${feedback}
+      <div class="q-actions">
+        ${answered
+          ? btn('next', run.index === total - 1 ? '結果を見る →' : '次の問題 →', { cls: 'primary big' })
+          : btn('skip', 'わからないのでスキップ', { cls: 'ghost' })}
+      </div>
+      <p class="kbd-help">キーボード：<kbd>1</kbd>〜<kbd>4</kbd> で選ぶ・<kbd>Enter</kbd> で次へ</p>
+    </section>
+  </div>`;
+}
+
+function renderResult() {
+  const run = state.run;
+  const total = run.results.length;
+  const score = run.results.filter((r) => r.correct).length;
+  const rate = total ? Math.round((score / total) * 100) : 0;
+  const dir = run.origin.direction;
+  const pron = run.origin.type === 'wordbook' || showPron();
+  const missed = total - score;
+  const rows = run.results.map((r, i) => `<li class="review ${r.correct ? 'ok' : 'ng'}">
+      <span class="review-mark" aria-label="${r.correct ? '正解' : '不正解'}">${r.correct ? '○' : '×'}</span>
+      <span class="review-no">${i + 1}</span>
+      <div class="review-q"><b lang="${dir === 'en-ja' ? 'en' : 'ja'}">${nl(promptOf(r.item.word, dir))}</b>${pron && dir === 'en-ja' && r.item.word.pronunciation ? `<small>${esc(r.item.word.pronunciation)}</small>` : ''}<small>No. ${r.item.word.no}・${esc(r.item.word.chapter)}</small></div>
+      <div class="review-a"><span>正解</span><b>${nl(r.item.answer)}</b>${pron && dir === 'ja-en' && r.item.word.pronunciation ? `<small>${esc(r.item.word.pronunciation)}</small>` : ''}
+        ${r.correct ? '' : `<small class="yours">あなた：${r.choice ? nl(r.choice) : '（未回答）'}</small>`}</div>
+    </li>`).join('');
+  return `<div class="shell result">
+    <section class="card result-hero">
+      <div class="ring" style="--rate:${rate}" role="img" aria-label="${total}問中${score}問正解"><span><b>${score}</b>/${total}</span></div>
+      <div>
+        <h1>${rate >= 80 ? 'すばらしい！' : rate >= 50 ? 'いい調子！' : 'ここから伸びます！'}</h1>
+        <p class="rate">正答率 <b>${rate}%</b></p>
+        <p>${missed ? `まちがえた・スキップした ${missed}問 をもう一度やってみよう。` : '全問正解です！'}</p>
+        <div class="row-actions">
+          ${missed ? btn('retry', `まちがえた${missed}問だけ再挑戦`, { cls: 'primary big' }) : ''}
+          ${run.origin.type === 'wordbook' ? btn('quit-quiz', '単語帳の続きに戻る', { cls: missed ? 'secondary big' : 'primary big' }) : ''}
+          ${btn('home', '条件を変える', { cls: 'secondary big' })}
+        </div>
+      </div>
+    </section>
+    <section class="review-section" aria-labelledby="review-title">
+      <h2 id="review-title">答え合わせ（${total}問）</h2>
+      <ol class="review-list">${rows}</ol>
+    </section>
+  </div>`;
+}
+
+function renderWordbook() {
+  const wb = state.wordbook;
+  if (wb.preview) return renderWordbookPreview();
+  const s = wb.session;
+  const dir = state.direction;
+  const total = s.words.length;
+  const toolbar = `<div class="toolbar">${btn('home', '← 設定に戻る', { cls: 'ghost' })}${btn('wb-preview', '単語帳プリントを確認・印刷', { cls: 'secondary small' })}</div>
+    <h1 class="page-title">単語帳 <small>${esc(info().label)}・${esc(label())}</small></h1>`;
+  if (s.complete) {
+    const studied = s.studied;
+    const canTest = canMakeQuiz(studied, dir);
+    const missed = s.missed.length;
+    return `<div class="shell wordbook">${toolbar}
+      <section class="card wb-complete" aria-labelledby="wb-done">
+        <h2 id="wb-done">${s.isLastBatch ? '最後まで確認しました！' : `${s.batchStart + 1}〜${s.batchEnd}語目が終わりました`}</h2>
+        <p>今回の${s.batch.length}語：覚えた <b>${s.batch.length - missed}</b>語・もう一度 <b>${missed}</b>語</p>
+        <p class="note">ここまでに学習した語：先頭から${s.batchEnd}語（全${total}語）</p>
+        <p class="next-hint">次にやること：</p>
+        <div class="wb-actions">
+          ${s.isLastBatch
+            ? btn('wb-restart-all', `全${total}語を最初からやり直す`, { cls: 'primary big' })
+            : btn('wb-next', `次の${Math.min(5, total - s.batchEnd)}語へ進む →`, { cls: 'primary big' })}
+          ${btn('wb-test', `ここまでの${s.batchEnd}語でテスト`, { cls: 'secondary big', disabled: !canTest })}
+          ${missed ? btn('wb-review', `「もう一度」の${missed}語だけ復習`, { cls: 'secondary big' }) : ''}
+          ${btn('wb-repeat', `この${s.batch.length}語をもう一度`, { cls: 'secondary big' })}
+        </div>
+        ${canTest ? '<p class="note">テストは学習した全語から出題し、選択肢もその中から作ります。終わったらここへ戻れます。</p>'
+          : `<p class="note" role="status">4択テストには、ちがう答えが${REQUIRED_CHOICES}つ以上必要です。カード学習は続けられます。</p>`}
+      </section></div>`;
+  }
+  const word = s.current;
+  const prompt = promptOf(word, dir);
+  const mark = s.marks[word.no];
+  return `<div class="shell wordbook">${toolbar}
+    <div class="progress-row"><span>確認した語 ${s.reviewedCount} / ${total}</span><span>覚えた ${s.knownCount}・もう一度 ${s.reviewedCount - s.knownCount}</span></div>
+    <div class="progress" role="progressbar" aria-label="単語帳の進み具合" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${s.reviewedCount}"><span style="width:${(s.reviewedCount / total) * 100}%"></span></div>
+    <section class="card wb-card" aria-labelledby="wb-word">
+      <p class="q-meta"><span>${s.reviewWords ? '復習' : `${s.batchStart + 1}〜${s.batchEnd}語目`}：${s.index + 1} / ${s.round.length}</span><span>No. ${word.no}・${esc(word.chapter)}</span></p>
+      <p class="q-instruction">${dir === 'en-ja' ? '意味を思い出してから、答えを見よう' : '英単語を思い出してから、答えを見よう'}</p>
+      <h1 id="wb-word" class="q-word" lang="${dir === 'en-ja' ? 'en' : 'ja'}">${nl(prompt)}</h1>
+      ${dir === 'en-ja' && word.pronunciation ? `<p class="q-pron">${esc(word.pronunciation)}</p>` : ''}
+      ${mark ? `<p class="wb-mark">前回：${mark === 'known' ? '覚えた' : 'もう一度'}</p>` : ''}
+      ${s.revealed ? `<div class="wb-answer" role="status"><span>答え</span><p lang="${dir === 'en-ja' ? 'ja' : 'en'}">${nl(dir === 'en-ja' ? word.japanese : word.english)}</p>${dir === 'ja-en' && word.pronunciation ? `<small>${esc(word.pronunciation)}</small>` : ''}</div>
+        <div class="wb-actions two">${btn('wb-mark', 'もう一度', { value: 'review', key: 'mark-review', cls: 'secondary big' })}${btn('wb-mark', '覚えた！', { value: 'known', key: 'mark-known', cls: 'primary big' })}</div>`
+        : btn('wb-reveal', '答えを見る', { cls: 'primary big' })}
+      <div class="wb-nav">
+        ${btn('wb-move', '← 前の語', { value: s.index - 1, key: 'wb-prev', cls: 'ghost', disabled: s.index === 0 })}
+        ${btn('wb-move', '次の語 →', { value: s.index + 1, key: 'wb-next-word', cls: 'ghost', disabled: s.index === s.round.length - 1 })}
+      </div>
+      <p class="kbd-help">「覚えた」か「もう一度」を選ぶと次の語へ進みます。キーボード：<kbd>Space</kbd> 答え・<kbd>1</kbd> もう一度・<kbd>2</kbd> 覚えた</p>
+    </section></div>`;
+}
+
+// ---------- 単語帳プリント ----------
+function sheetHtml(words, mode, page, pageCount) {
+  const total = state.wordbook.session.words.length;
+  const pron = hasPronunciation(state.dataset);
+  return `<article class="wb-sheet wb-sheet-${mode}">
+    <header class="wb-sheet-header">
+      <p>${esc(info().label)}</p>
+      <h2>${mode === 'practice' ? '英単語 書き取り練習' : '英単語 単語帳'}</h2>
+      <p class="wb-sheet-meta">範囲：${esc(label())} ／ ${total}語 ／ テスト番号：${esc(testNo())}</p>
+    </header>
+    <div class="wb-sheet-name"><span>日付：　　月　　日</span><span>名前：<i></i></span></div>
+    <p class="wb-sheet-instruction">${mode === 'practice' ? '英単語と意味を確認し、右の欄に英単語を3回書いて練習しましょう。' : '英単語と意味を確認し、覚えた単語の□にチェックしましょう。'}</p>
+    <table class="wb-sheet-table">
+      <colgroup><col class="c-no"><col class="c-en"><col class="c-ja">${mode === 'practice' ? '<col class="c-pr">' : ''}</colgroup>
+      <thead><tr><th scope="col">No.</th><th scope="col">英単語${pron ? '・発音' : ''}</th><th scope="col">日本語の意味</th>${mode === 'practice' ? '<th scope="col">書き取り練習（3回）</th>' : ''}</tr></thead>
+      <tbody>${words.map((w) => `<tr><td class="no">${w.no}<span>□</span></td><td><strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}</td><td>${nl(w.japanese)}</td>${mode === 'practice' ? '<td class="writing"><span></span><span></span><span></span></td>' : ''}</tr>`).join('')}</tbody>
+    </table>
+    <footer class="wb-sheet-footer">${page + 1} / ${pageCount} ページ</footer>
+  </article>`;
+}
+
+/** 印刷と同じ幅・文字で全行を描き、行高を実測して改ページを決める。 */
+function measurePages() {
+  const wb = state.wordbook;
+  const words = wb.session.words;
+  const box = document.getElementById('measure');
+  box.innerHTML = sheetHtml(words, wb.mode, 0, 1);
+  const sheet = box.querySelector('.wb-sheet');
+  const rows = [...sheet.querySelectorAll('tbody tr')];
+  const footer = sheet.querySelector('.wb-sheet-footer');
+  const rect = sheet.getBoundingClientRect();
+  const pxPerMm = rect.width / 182; // 印刷領域の幅 = 210 - 14×2 mm
+  const prefix = rows[0].getBoundingClientRect().top - rect.top;
+  const footerH = footer.getBoundingClientRect().height + parseFloat(getComputedStyle(footer).marginTop);
+  // 印刷領域の高さ 297 - 13×2 = 271mm。端数の丸めに 3mm の余裕を取る（文字を切らない）。
+  const available = (271 - 3) * pxPerMm - prefix - footerH;
+  const pages = paginateWords(words, wb.mode, rows.map((r) => r.getBoundingClientRect().height), available);
+  box.innerHTML = '';
+  return pages;
+}
+
+function renderWordbookPreview() {
+  const wb = state.wordbook;
+  const pages = wb.pages ?? paginateWords(wb.session.words, wb.mode);
+  const page = Math.min(wb.page, pages.length - 1);
+  return `<div class="shell wb-preview">
+    <div class="toolbar">${btn('wb-close-preview', '← カード学習へ', { cls: 'ghost' })}${btn('wb-print', `全${pages.length}ページを印刷`, { cls: 'primary', disabled: !wb.pages })}</div>
+    <h1 class="page-title">単語帳プリント <small>${esc(info().label)}・${esc(label())}・${wb.session.words.length}語</small></h1>
+    <div class="segmented" role="group" aria-label="プリントの形式">
+      ${btn('wb-mode', '書き取り練習（1ページ8語まで）', { value: 'practice', key: 'wbm-p', pressed: wb.mode === 'practice' })}
+      ${btn('wb-mode', '単語一覧（1ページ14語まで）', { value: 'list', key: 'wbm-l', pressed: wb.mode === 'list' })}
+    </div>
+    <p class="note">A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。「PDFに保存」も選べます。</p>
+    <nav class="page-nav" aria-label="ページ">
+      ${btn('wb-page', '← 前のページ', { value: page - 1, key: 'pg-prev', cls: 'ghost', disabled: page === 0 })}
+      <span aria-live="polite">${page + 1} / ${pages.length} ページ</span>
+      ${btn('wb-page', '次のページ →', { value: page + 1, key: 'pg-next', cls: 'ghost', disabled: page >= pages.length - 1 })}
+    </nav>
+    <div class="sheet-scroll" tabindex="0" role="region" aria-label="プリントの見本（横にスクロールできます）"><div class="paper">${sheetHtml(pages[page], wb.mode, page, pages.length)}</div></div>
+  </div>`;
+}
+
+function afterWordbookRender() {
+  const wb = state.wordbook;
+  if (!wb.preview || wb.pages) return;
+  // 文字の読み込み後に実測して描き直す
+  document.fonts.ready.then(() => {
+    if (state.wordbook !== wb || wb.pages) return;
+    wb.pages = measurePages();
+    render();
+  });
+}
+
+function printWordbook() {
+  const wb = state.wordbook;
+  if (!wb.pages) return;
+  $print.wordbook.innerHTML = wb.pages.map((p, i) => sheetHtml(p, wb.mode, i, wb.pages.length)).join('');
+  printNow('wordbook');
+}
+
+// ---------- テスト印刷 ----------
+function renderTestPrint(items, bank) {
+  const dir = state.direction;
+  const pron = showPron();
+  const header = `<dl><div><dt>テスト番号</dt><dd>${esc(testNo())}</dd></div><div><dt>範囲</dt><dd>${esc(label())}</dd></div><div><dt>出題</dt><dd>${dirLabel()}</dd></div></dl>`;
+  const questions = state.printOutput === 'answers' ? '' : `
+    <div class="pt-sheet">
+      <header class="pt-header"><div><p>${esc(info().label)}</p><h1>英単語テスト</h1></div>${header}</header>
+      <div class="pt-name">名前<span></span><em>／ ${items.length}</em></div>
+      <ol class="pt-questions">${items.map((it, i) => `<li><span class="pt-index">${i + 1}.</span><span class="pt-no">No. ${it.word.no}</span><b>${nl(promptOf(it.word, dir))}${pron && dir === 'en-ja' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}</b><span class="pt-line"></span></li>`).join('')}</ol>
+      ${state.printHint === 'wordbank' ? `<aside class="pt-bank"><p><b>語群</b>下の語群から選んで書きましょう。</p><ul>${bank.map((a) => `<li>${nl(a)}</li>`).join('')}</ul></aside>` : ''}
+    </div>`;
+  const answers = state.printOutput === 'questions' ? '' : `
+    <div class="pt-sheet pt-answers-sheet ${state.printOutput === 'answers' ? 'first' : ''}">
+      <header class="pt-header compact"><div><p>${esc(info().label)}　テスト番号 ${esc(testNo())}</p><h1>解答</h1></div><strong>${esc(label())}</strong></header>
+      <ol class="pt-answers">${items.map((it, i) => `<li><span>${i + 1}</span><b>${nl(promptOf(it.word, dir))}</b><em>${nl(it.answer)}${pron && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}</em></li>`).join('')}</ol>
+    </div>`;
+  return questions + answers;
+}
+
+// ---------- 操作 ----------
+const toggle = (list, id) => sortedUnique(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
+
+const actions = {
+  home: goSetup,
+  dataset: (v) => selectDataset(v),
+  grade: (v) => { state.scope.grades = toggle(state.scope.grades, Number(v)); },
+  'grades-all': () => { state.scope.grades = state.scope.grades.length === 5 ? [] : [...ALL_GRADES]; },
+  'grade-full-range': () => { Object.assign(state.scope, { rangeMode: 'section', sections: state.sections.map((s) => s.id), levels: [...ALL_LEVELS] }); },
+  level: (v) => { state.scope.levels = toggle(state.scope.levels, Number(v)); },
+  'levels-all': () => { state.scope.levels = state.scope.levels.length === 5 ? [] : [...ALL_LEVELS]; },
+  'range-mode': (v) => { state.scope.rangeMode = v; },
+  section: (v) => { state.scope.sections = toggle(state.scope.sections, Number(v)); },
+  'sections-all': () => { state.scope.sections = state.scope.sections.length === state.sections.length ? [] : state.sections.map((s) => s.id); },
+  direction: (v) => { state.direction = v; },
+  count: (v) => { state.requested = v === 'all' ? 'all' : Number(v); },
+  'new-number': () => { state.testNumber = newTestNumber(); },
+  'print-output': (v) => { state.printOutput = v; },
+  'print-hint': (v) => { state.printHint = v; },
+  'print-test': printTest,
+  'start-test': startTest,
+  'open-wordbook': () => openWordbook(false),
+  'open-wordbook-print': () => openWordbook(true),
+  answer: (v) => answer(v),
+  next, skip, retry,
+  'quit-quiz': () => {
+    if (state.run?.origin.type === 'wordbook' && state.wordbook) { state.run = null; state.screen = 'wordbook'; render({ focusMain: true }); }
+    else goSetup();
+  },
+  'wb-reveal': () => { state.wordbook.session.reveal(); return { focus: 'mark-known' }; },
+  'wb-mark': (v) => { state.wordbook.session.mark(v); return { focus: state.wordbook.session.complete ? null : 'wb-reveal', focusMain: state.wordbook.session.complete }; },
+  'wb-move': (v) => { state.wordbook.session.move(Number(v)); },
+  'wb-next': () => { state.wordbook.session.nextBatch(); return { focus: 'wb-reveal' }; },
+  'wb-repeat': () => { state.wordbook.session.repeatBatch(); return { focus: 'wb-reveal' }; },
+  'wb-review': () => { state.wordbook.session.reviewMissed(); return { focus: 'wb-reveal' }; },
+  'wb-restart-all': () => { state.wordbook.session.restartAll(); return { focus: 'wb-reveal' }; },
+  'wb-test': startWordbookTest,
+  'wb-preview': () => { Object.assign(state.wordbook, { preview: true, page: 0 }); return { focusMain: true }; },
+  'wb-close-preview': () => { state.wordbook.preview = false; return { focusMain: true }; },
+  'wb-mode': (v) => { if (state.wordbook.mode !== v) Object.assign(state.wordbook, { mode: v, page: 0, pages: null }); },
+  'wb-page': (v) => { state.wordbook.page = Number(v); },
+  'wb-print': printWordbook,
+};
+// 自分で描画する操作（非同期・画面遷移を含む）
+const selfRendering = new Set(['home', 'dataset', 'print-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print']);
+
+document.addEventListener('click', (event) => {
+  const el = event.target.closest('[data-action]');
+  if (!el || el.disabled) return;
+  const name = el.dataset.action;
+  const fn = actions[name];
+  if (!fn) return;
+  const opts = fn(el.dataset.value);
+  if (!selfRendering.has(name)) render(opts ?? {});
+});
+
+app.addEventListener('input', (event) => {
+  const el = event.target;
+  const field = el.dataset.input;
+  if (!field) return;
+  if (field === 'testNumber') {
+    const digits = el.value.replace(/\D/g, '').slice(0, 8);
+    if (digits !== el.value) el.value = digits;
+    state.testNumber = digits;
+  } else if (field === 'startNo' || field === 'endNo') {
+    const n = Number(el.value);
+    if (Number.isInteger(n) && n > 0) state.scope[field] = n;
+  } else if (field === 'requested') {
+    const n = Number(el.value);
+    if (Number.isInteger(n) && n > 0) state.requested = n;
+  } else if (field === 'pronunciation') {
+    state.pronunciation = el.checked;
+    return render();
+  }
+  refreshSummary();
+});
+
+app.addEventListener('change', (event) => {
+  const field = event.target.dataset.input;
+  if (field === 'testNumber' && !state.testNumber) state.testNumber = DEFAULT_TEST_NUMBER;
+  if (field === 'requested') state.requested = Math.max(1, Math.min(Number(state.requested) || 1, Math.max(1, pool().length)));
+  if (field === 'startNo' || field === 'endNo') {
+    const max = state.words.at(-1)?.no ?? 1;
+    state.scope[field] = Math.max(1, Math.min(state.scope[field], max));
+  }
+  if (field && field !== 'pronunciation') render();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target.matches?.('input, textarea, select')) return;
+  if (state.screen === 'quiz') {
+    const run = state.run;
+    const answered = run.results[run.index].choice !== null;
+    const n = '1234'.indexOf(event.key);
+    if (!answered && n >= 0) { event.preventDefault(); answer(run.results[run.index].item.choices[n]); }
+    else if (answered && event.key === 'Enter' && !event.target.matches?.('button')) { event.preventDefault(); next(); }
+  } else if (state.screen === 'wordbook' && !state.wordbook.preview && !state.wordbook.session.complete) {
+    const s = state.wordbook.session;
+    if (event.key === ' ' && !s.revealed && !event.target.matches?.('button')) { event.preventDefault(); s.reveal(); render({ focus: 'mark-known' }); }
+    else if (s.revealed && (event.key === '1' || event.key === '2')) {
+      event.preventDefault();
+      s.mark(event.key === '1' ? 'review' : 'known');
+      render(s.complete ? { focusMain: true } : { focus: 'wb-reveal' });
+    }
+  }
+});
+
+window.addEventListener('afterprint', () => { delete document.body.dataset.print; });
+
+selectDataset('base').catch((error) => {
+  app.innerHTML = `<div class="shell"><p class="warn" role="alert">教材を読み込めませんでした。rebuild フォルダで <code>npm start</code> を実行し、表示されたアドレスを開いてください。</p><p class="note">${esc(error.message)}</p></div>`;
+});

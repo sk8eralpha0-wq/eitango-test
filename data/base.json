@@ -1,0 +1,5762 @@
+[
+  {
+    "section": 1,
+    "no": 1,
+    "chapter": "[数]",
+    "chapterNo": "①",
+    "english": "number",
+    "japanese": "数",
+    "pronunciation": "ナンバー"
+  },
+  {
+    "section": 1,
+    "no": 2,
+    "chapter": "[数]",
+    "chapterNo": "②",
+    "english": "zero",
+    "japanese": "０",
+    "pronunciation": "ズィロゥ"
+  },
+  {
+    "section": 1,
+    "no": 3,
+    "chapter": "[数]",
+    "chapterNo": "③",
+    "english": "one",
+    "japanese": "1、1の",
+    "pronunciation": "ワン"
+  },
+  {
+    "section": 1,
+    "no": 4,
+    "chapter": "[数]",
+    "chapterNo": "④",
+    "english": "two",
+    "japanese": "2、2の",
+    "pronunciation": "トゥー"
+  },
+  {
+    "section": 1,
+    "no": 5,
+    "chapter": "[数]",
+    "chapterNo": "⑤",
+    "english": "three",
+    "japanese": "3、3の",
+    "pronunciation": "スリー"
+  },
+  {
+    "section": 1,
+    "no": 6,
+    "chapter": "[数]",
+    "chapterNo": "⑥",
+    "english": "four",
+    "japanese": "4、4の",
+    "pronunciation": "フォァ"
+  },
+  {
+    "section": 1,
+    "no": 7,
+    "chapter": "[数]",
+    "chapterNo": "⑦",
+    "english": "five",
+    "japanese": "5、5の",
+    "pronunciation": "ファイヴ"
+  },
+  {
+    "section": 1,
+    "no": 8,
+    "chapter": "[数]",
+    "chapterNo": "⑧",
+    "english": "six",
+    "japanese": "6、6の",
+    "pronunciation": "スィックス"
+  },
+  {
+    "section": 1,
+    "no": 9,
+    "chapter": "[数]",
+    "chapterNo": "⑨",
+    "english": "seven",
+    "japanese": "7、7の",
+    "pronunciation": "セヴン"
+  },
+  {
+    "section": 1,
+    "no": 10,
+    "chapter": "[数]",
+    "chapterNo": "⑩",
+    "english": "eight",
+    "japanese": "8、8の",
+    "pronunciation": "エイト"
+  },
+  {
+    "section": 1,
+    "no": 11,
+    "chapter": "[数]",
+    "chapterNo": "⑪",
+    "english": "nine",
+    "japanese": "9、9の",
+    "pronunciation": "ナイン"
+  },
+  {
+    "section": 1,
+    "no": 12,
+    "chapter": "[数]",
+    "chapterNo": "⑫",
+    "english": "ten",
+    "japanese": "10、10の",
+    "pronunciation": "テン"
+  },
+  {
+    "section": 1,
+    "no": 13,
+    "chapter": "[数]",
+    "chapterNo": "⑬",
+    "english": "eleven",
+    "japanese": "11、11の",
+    "pronunciation": "イレヴン"
+  },
+  {
+    "section": 1,
+    "no": 14,
+    "chapter": "[数]",
+    "chapterNo": "⑭",
+    "english": "twelve",
+    "japanese": "12、12の",
+    "pronunciation": "トゥウェルヴ"
+  },
+  {
+    "section": 1,
+    "no": 15,
+    "chapter": "[数]",
+    "chapterNo": "⑮",
+    "english": "thirteen",
+    "japanese": "13、13の",
+    "pronunciation": "サーティーン"
+  },
+  {
+    "section": 1,
+    "no": 16,
+    "chapter": "[数]",
+    "chapterNo": "⑯",
+    "english": "fourteen",
+    "japanese": "14、14の",
+    "pronunciation": "フォーティーン"
+  },
+  {
+    "section": 1,
+    "no": 17,
+    "chapter": "[数]",
+    "chapterNo": "⑰",
+    "english": "fifteen",
+    "japanese": "15、15の",
+    "pronunciation": "フィフティーン"
+  },
+  {
+    "section": 1,
+    "no": 18,
+    "chapter": "[数]",
+    "chapterNo": "⑱",
+    "english": "sixteen",
+    "japanese": "16、16の",
+    "pronunciation": "スィックスティーン"
+  },
+  {
+    "section": 1,
+    "no": 19,
+    "chapter": "[数]",
+    "chapterNo": "⑲",
+    "english": "seventeen",
+    "japanese": "17、17の",
+    "pronunciation": "セヴンティーン"
+  },
+  {
+    "section": 1,
+    "no": 20,
+    "chapter": "[数]",
+    "chapterNo": "⑳",
+    "english": "eighteen",
+    "japanese": "18、18の",
+    "pronunciation": "エイティーン"
+  },
+  {
+    "section": 1,
+    "no": 21,
+    "chapter": "[数]",
+    "chapterNo": "㉑",
+    "english": "nineteen",
+    "japanese": "19、19の",
+    "pronunciation": "ナインティーン"
+  },
+  {
+    "section": 1,
+    "no": 22,
+    "chapter": "[数]",
+    "chapterNo": "㉒",
+    "english": "twenty",
+    "japanese": "20、20の",
+    "pronunciation": "トゥウェンティ"
+  },
+  {
+    "section": 1,
+    "no": 23,
+    "chapter": "[数]",
+    "chapterNo": "㉓",
+    "english": "thirty",
+    "japanese": "30、30の",
+    "pronunciation": "サーティ"
+  },
+  {
+    "section": 1,
+    "no": 24,
+    "chapter": "[数]",
+    "chapterNo": "㉔",
+    "english": "forty",
+    "japanese": "40、40の",
+    "pronunciation": "フォーティ"
+  },
+  {
+    "section": 1,
+    "no": 25,
+    "chapter": "[数]",
+    "chapterNo": "㉕",
+    "english": "fifty",
+    "japanese": "50、50の",
+    "pronunciation": "フィフティ"
+  },
+  {
+    "section": 1,
+    "no": 26,
+    "chapter": "[数]",
+    "chapterNo": "㉖",
+    "english": "sixty",
+    "japanese": "60、60の",
+    "pronunciation": "スィックスティ"
+  },
+  {
+    "section": 1,
+    "no": 27,
+    "chapter": "[数]",
+    "chapterNo": "㉗",
+    "english": "seventy",
+    "japanese": "70、70の",
+    "pronunciation": "セヴンティ"
+  },
+  {
+    "section": 1,
+    "no": 28,
+    "chapter": "[数]",
+    "chapterNo": "㉘",
+    "english": "eighty",
+    "japanese": "80、80の",
+    "pronunciation": "エイティ"
+  },
+  {
+    "section": 1,
+    "no": 29,
+    "chapter": "[数]",
+    "chapterNo": "㉙",
+    "english": "ninety",
+    "japanese": "90、90の",
+    "pronunciation": "ナインティ"
+  },
+  {
+    "section": 1,
+    "no": 30,
+    "chapter": "[数]",
+    "chapterNo": "㉚",
+    "english": "hundred",
+    "japanese": "100、100の",
+    "pronunciation": "ハンドゥレド"
+  },
+  {
+    "section": 1,
+    "no": 31,
+    "chapter": "[数]",
+    "chapterNo": "㉛",
+    "english": "first",
+    "japanese": "1番目、1番目の",
+    "pronunciation": "ファースト"
+  },
+  {
+    "section": 1,
+    "no": 32,
+    "chapter": "[数]",
+    "chapterNo": "㉜",
+    "english": "second",
+    "japanese": "2番目、2番目の",
+    "pronunciation": "セカンド"
+  },
+  {
+    "section": 1,
+    "no": 33,
+    "chapter": "[数]",
+    "chapterNo": "㉝",
+    "english": "third",
+    "japanese": "3番目、3番目の",
+    "pronunciation": "サード"
+  },
+  {
+    "section": 1,
+    "no": 34,
+    "chapter": "[数]",
+    "chapterNo": "㉞",
+    "english": "fourth",
+    "japanese": "4番目、4番目の",
+    "pronunciation": "フォース"
+  },
+  {
+    "section": 1,
+    "no": 35,
+    "chapter": "[数]",
+    "chapterNo": "㉟",
+    "english": "fifth",
+    "japanese": "5番目、5番目の",
+    "pronunciation": "フィフス"
+  },
+  {
+    "section": 1,
+    "no": 36,
+    "chapter": "[数]",
+    "chapterNo": "㊱",
+    "english": "sixth",
+    "japanese": "6番目、6番目の",
+    "pronunciation": "スィックスス"
+  },
+  {
+    "section": 1,
+    "no": 37,
+    "chapter": "[数]",
+    "chapterNo": "㊲",
+    "english": "seventh",
+    "japanese": "7番目、7番目の",
+    "pronunciation": "セヴンス"
+  },
+  {
+    "section": 1,
+    "no": 38,
+    "chapter": "[数]",
+    "chapterNo": "㊳",
+    "english": "eighth",
+    "japanese": "8番目、8番目の",
+    "pronunciation": "エイス"
+  },
+  {
+    "section": 1,
+    "no": 39,
+    "chapter": "[数]",
+    "chapterNo": "㊴",
+    "english": "ninth",
+    "japanese": "9番目、9番目の",
+    "pronunciation": "ナインス"
+  },
+  {
+    "section": 1,
+    "no": 40,
+    "chapter": "[数]",
+    "chapterNo": "㊵",
+    "english": "tenth",
+    "japanese": "10番目、10番目の",
+    "pronunciation": "テンス"
+  },
+  {
+    "section": 1,
+    "no": 41,
+    "chapter": "[数]",
+    "chapterNo": "㊶",
+    "english": "eleventh",
+    "japanese": "11番目、11番目の",
+    "pronunciation": "イレヴンス"
+  },
+  {
+    "section": 1,
+    "no": 42,
+    "chapter": "[数]",
+    "chapterNo": "㊷",
+    "english": "twelfth",
+    "japanese": "12番目、12番目の",
+    "pronunciation": "トゥウェルフス"
+  },
+  {
+    "section": 1,
+    "no": 43,
+    "chapter": "[数]",
+    "chapterNo": "㊸",
+    "english": "thirteenth",
+    "japanese": "13番目、13番目の",
+    "pronunciation": "サーティーンス"
+  },
+  {
+    "section": 1,
+    "no": 44,
+    "chapter": "[数]",
+    "chapterNo": "㊹",
+    "english": "fourteenth",
+    "japanese": "14番目、14番目の",
+    "pronunciation": "フォーティーンス"
+  },
+  {
+    "section": 1,
+    "no": 45,
+    "chapter": "[数]",
+    "chapterNo": "㊺",
+    "english": "fifteenth",
+    "japanese": "15番目、15番目の",
+    "pronunciation": "フィフティーンス"
+  },
+  {
+    "section": 1,
+    "no": 46,
+    "chapter": "[数]",
+    "chapterNo": "㊻",
+    "english": "sixteenth",
+    "japanese": "16番目、16番目の",
+    "pronunciation": "スィックスティーンス"
+  },
+  {
+    "section": 1,
+    "no": 47,
+    "chapter": "[数]",
+    "chapterNo": "㊼",
+    "english": "seventeenth",
+    "japanese": "17番目、17番目の",
+    "pronunciation": "セヴンティーンス"
+  },
+  {
+    "section": 1,
+    "no": 48,
+    "chapter": "[数]",
+    "chapterNo": "㊽",
+    "english": "eighteenth",
+    "japanese": "18番目、18番目の",
+    "pronunciation": "エイティーンス"
+  },
+  {
+    "section": 1,
+    "no": 49,
+    "chapter": "[数]",
+    "chapterNo": "㊾",
+    "english": "nineteenth",
+    "japanese": "19番目、19番目の",
+    "pronunciation": "ナインティーンス"
+  },
+  {
+    "section": 1,
+    "no": 50,
+    "chapter": "[数]",
+    "chapterNo": "㊿",
+    "english": "twentieth",
+    "japanese": "20番目、20番目の",
+    "pronunciation": "トゥウェンティエス"
+  },
+  {
+    "section": 1,
+    "no": 51,
+    "chapter": "[数]",
+    "chapterNo": "-51",
+    "english": "thirtieth",
+    "japanese": "30番目、30番目の",
+    "pronunciation": "サーティエス"
+  },
+  {
+    "section": 2,
+    "no": 52,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "①",
+    "english": "minute",
+    "japanese": "分",
+    "pronunciation": "ミニット"
+  },
+  {
+    "section": 2,
+    "no": 53,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "②",
+    "english": "time",
+    "japanese": "時間",
+    "pronunciation": "タイム"
+  },
+  {
+    "section": 2,
+    "no": 54,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "③",
+    "english": "day",
+    "japanese": "日",
+    "pronunciation": "デイ"
+  },
+  {
+    "section": 2,
+    "no": 55,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "④",
+    "english": "week",
+    "japanese": "週",
+    "pronunciation": "ウイーク"
+  },
+  {
+    "section": 2,
+    "no": 56,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑤",
+    "english": "month",
+    "japanese": "月",
+    "pronunciation": "マンス"
+  },
+  {
+    "section": 2,
+    "no": 57,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑥",
+    "english": "year",
+    "japanese": "年",
+    "pronunciation": "イヤァ"
+  },
+  {
+    "section": 2,
+    "no": 58,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑦",
+    "english": "Monday",
+    "japanese": "月曜日",
+    "pronunciation": "マンデイ"
+  },
+  {
+    "section": 2,
+    "no": 59,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑧",
+    "english": "Tuesday",
+    "japanese": "火曜日",
+    "pronunciation": "チューズデイ"
+  },
+  {
+    "section": 2,
+    "no": 60,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑨",
+    "english": "Wednesday",
+    "japanese": "水曜日",
+    "pronunciation": "ウェンズデイ"
+  },
+  {
+    "section": 2,
+    "no": 61,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑩",
+    "english": "Thursday",
+    "japanese": "木曜日",
+    "pronunciation": "サーズデイ"
+  },
+  {
+    "section": 2,
+    "no": 62,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑪",
+    "english": "Friday",
+    "japanese": "金曜日",
+    "pronunciation": "フライデイ"
+  },
+  {
+    "section": 2,
+    "no": 63,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑫",
+    "english": "Saturday",
+    "japanese": "土曜日",
+    "pronunciation": "サタデイ"
+  },
+  {
+    "section": 2,
+    "no": 64,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑬",
+    "english": "Sunday",
+    "japanese": "日曜日",
+    "pronunciation": "サンデイ"
+  },
+  {
+    "section": 2,
+    "no": 65,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑭",
+    "english": "January",
+    "japanese": "1月",
+    "pronunciation": "ジャニュエリィ"
+  },
+  {
+    "section": 2,
+    "no": 66,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑮",
+    "english": "February",
+    "japanese": "2月",
+    "pronunciation": "フェビュエリィ"
+  },
+  {
+    "section": 2,
+    "no": 67,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑯",
+    "english": "March",
+    "japanese": "3月",
+    "pronunciation": "マーチ"
+  },
+  {
+    "section": 2,
+    "no": 68,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑰",
+    "english": "April",
+    "japanese": "4月",
+    "pronunciation": "エイプリル"
+  },
+  {
+    "section": 2,
+    "no": 69,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑱",
+    "english": "May",
+    "japanese": "5月",
+    "pronunciation": "メイ"
+  },
+  {
+    "section": 2,
+    "no": 70,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑲",
+    "english": "June",
+    "japanese": "6月",
+    "pronunciation": "ジューン"
+  },
+  {
+    "section": 2,
+    "no": 71,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "⑳",
+    "english": "July",
+    "japanese": "7月",
+    "pronunciation": "ジュ（ー）ライ"
+  },
+  {
+    "section": 2,
+    "no": 72,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "㉑",
+    "english": "August",
+    "japanese": "8月",
+    "pronunciation": "オーガスト"
+  },
+  {
+    "section": 2,
+    "no": 73,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "㉒",
+    "english": "September",
+    "japanese": "9月",
+    "pronunciation": "セプテンバァ"
+  },
+  {
+    "section": 2,
+    "no": 74,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "㉓",
+    "english": "October",
+    "japanese": "10月",
+    "pronunciation": "アクトウバァ"
+  },
+  {
+    "section": 2,
+    "no": 75,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "㉔",
+    "english": "November",
+    "japanese": "11月",
+    "pronunciation": "ノウベンバァ"
+  },
+  {
+    "section": 2,
+    "no": 76,
+    "chapter": "[時間・日・曜日・月]",
+    "chapterNo": "㉕",
+    "english": "December",
+    "japanese": "12月",
+    "pronunciation": "ディセンバァ"
+  },
+  {
+    "section": 3,
+    "no": 77,
+    "chapter": "[季節・方角]",
+    "chapterNo": "①",
+    "english": "spring",
+    "japanese": "春",
+    "pronunciation": "スプリング"
+  },
+  {
+    "section": 3,
+    "no": 78,
+    "chapter": "[季節・方角]",
+    "chapterNo": "②",
+    "english": "summer",
+    "japanese": "夏",
+    "pronunciation": "サマァ"
+  },
+  {
+    "section": 3,
+    "no": 79,
+    "chapter": "[季節・方角]",
+    "chapterNo": "③",
+    "english": "autumn/fall",
+    "japanese": "秋",
+    "pronunciation": "オータム ／ フォール"
+  },
+  {
+    "section": 3,
+    "no": 80,
+    "chapter": "[季節・方角]",
+    "chapterNo": "④",
+    "english": "winter",
+    "japanese": "冬",
+    "pronunciation": "ウインタァ"
+  },
+  {
+    "section": 3,
+    "no": 81,
+    "chapter": "[季節・方角]",
+    "chapterNo": "⑤",
+    "english": "east",
+    "japanese": "東",
+    "pronunciation": "イースト"
+  },
+  {
+    "section": 3,
+    "no": 82,
+    "chapter": "[季節・方角]",
+    "chapterNo": "⑥",
+    "english": "west",
+    "japanese": "西",
+    "pronunciation": "ウェスト"
+  },
+  {
+    "section": 3,
+    "no": 83,
+    "chapter": "[季節・方角]",
+    "chapterNo": "⑦",
+    "english": "south",
+    "japanese": "南",
+    "pronunciation": "サウス"
+  },
+  {
+    "section": 3,
+    "no": 84,
+    "chapter": "[季節・方角]",
+    "chapterNo": "⑧",
+    "english": "north",
+    "japanese": "北",
+    "pronunciation": "ノース"
+  },
+  {
+    "section": 4,
+    "no": 85,
+    "chapter": "[色]",
+    "chapterNo": "①",
+    "english": "color",
+    "japanese": "色",
+    "pronunciation": "カラァ"
+  },
+  {
+    "section": 4,
+    "no": 86,
+    "chapter": "[色]",
+    "chapterNo": "②",
+    "english": "white",
+    "japanese": "白、白い",
+    "pronunciation": "ホワイト"
+  },
+  {
+    "section": 4,
+    "no": 87,
+    "chapter": "[色]",
+    "chapterNo": "③",
+    "english": "black",
+    "japanese": "黒、黒い",
+    "pronunciation": "ブラック"
+  },
+  {
+    "section": 4,
+    "no": 88,
+    "chapter": "[色]",
+    "chapterNo": "④",
+    "english": "red",
+    "japanese": "赤、赤い",
+    "pronunciation": "レッド"
+  },
+  {
+    "section": 4,
+    "no": 89,
+    "chapter": "[色]",
+    "chapterNo": "⑤",
+    "english": "blue",
+    "japanese": "青、青い",
+    "pronunciation": "ブルー"
+  },
+  {
+    "section": 4,
+    "no": 90,
+    "chapter": "[色]",
+    "chapterNo": "⑥",
+    "english": "yellow",
+    "japanese": "黄色、黄色の",
+    "pronunciation": "イェロゥ"
+  },
+  {
+    "section": 4,
+    "no": 91,
+    "chapter": "[色]",
+    "chapterNo": "⑦",
+    "english": "green",
+    "japanese": "緑色、緑色の",
+    "pronunciation": "グリーン"
+  },
+  {
+    "section": 4,
+    "no": 92,
+    "chapter": "[色]",
+    "chapterNo": "⑧",
+    "english": "orange",
+    "japanese": "オレンジ色の",
+    "pronunciation": "オリンジ"
+  },
+  {
+    "section": 4,
+    "no": 93,
+    "chapter": "[色]",
+    "chapterNo": "⑨",
+    "english": "pink",
+    "japanese": "ピンク色、ピンク色の",
+    "pronunciation": "ピンク"
+  },
+  {
+    "section": 4,
+    "no": 94,
+    "chapter": "[色]",
+    "chapterNo": "⑩",
+    "english": "brown",
+    "japanese": "茶色、茶色の",
+    "pronunciation": "ブラウン"
+  },
+  {
+    "section": 4,
+    "no": 95,
+    "chapter": "[色]",
+    "chapterNo": "⑪",
+    "english": "purple",
+    "japanese": "紫色、紫色の",
+    "pronunciation": "パープル"
+  },
+  {
+    "section": 5,
+    "no": 96,
+    "chapter": "[形]",
+    "chapterNo": "①",
+    "english": "shape",
+    "japanese": "形",
+    "pronunciation": "シェイプ"
+  },
+  {
+    "section": 5,
+    "no": 97,
+    "chapter": "[形]",
+    "chapterNo": "②",
+    "english": "circle",
+    "japanese": "円",
+    "pronunciation": "サークル"
+  },
+  {
+    "section": 5,
+    "no": 98,
+    "chapter": "[形]",
+    "chapterNo": "③",
+    "english": "triangle",
+    "japanese": "三角形",
+    "pronunciation": "トゥライアングル"
+  },
+  {
+    "section": 5,
+    "no": 99,
+    "chapter": "[形]",
+    "chapterNo": "④",
+    "english": "square",
+    "japanese": "正方形",
+    "pronunciation": "スクウェア"
+  },
+  {
+    "section": 5,
+    "no": 100,
+    "chapter": "[形]",
+    "chapterNo": "⑤",
+    "english": "rectangle",
+    "japanese": "長方形",
+    "pronunciation": "レクタングル"
+  },
+  {
+    "section": 5,
+    "no": 101,
+    "chapter": "[形]",
+    "chapterNo": "⑥",
+    "english": "diamond",
+    "japanese": "ひし形",
+    "pronunciation": "ダイアモンド"
+  },
+  {
+    "section": 5,
+    "no": 102,
+    "chapter": "[形]",
+    "chapterNo": "⑦",
+    "english": "heart",
+    "japanese": "ハート形",
+    "pronunciation": "ハート"
+  },
+  {
+    "section": 5,
+    "no": 103,
+    "chapter": "[形]",
+    "chapterNo": "⑧",
+    "english": "star",
+    "japanese": "星形、星",
+    "pronunciation": "スター"
+  },
+  {
+    "section": 5,
+    "no": 104,
+    "chapter": "[形]",
+    "chapterNo": "⑨",
+    "english": "cross",
+    "japanese": "十字形",
+    "pronunciation": "クロス"
+  },
+  {
+    "section": 6,
+    "no": 105,
+    "chapter": "[人]",
+    "chapterNo": "①",
+    "english": "man",
+    "japanese": "人、男の人",
+    "pronunciation": "マン"
+  },
+  {
+    "section": 6,
+    "no": 106,
+    "chapter": "[人]",
+    "chapterNo": "②",
+    "english": "woman",
+    "japanese": "女の人",
+    "pronunciation": "ウーマン"
+  },
+  {
+    "section": 6,
+    "no": 107,
+    "chapter": "[人]",
+    "chapterNo": "③",
+    "english": "boy",
+    "japanese": "男の子",
+    "pronunciation": "ボーイ"
+  },
+  {
+    "section": 6,
+    "no": 108,
+    "chapter": "[人]",
+    "chapterNo": "④",
+    "english": "girl",
+    "japanese": "女の子",
+    "pronunciation": "ガール"
+  },
+  {
+    "section": 6,
+    "no": 109,
+    "chapter": "[人]",
+    "chapterNo": "⑤",
+    "english": "father",
+    "japanese": "父",
+    "pronunciation": "ファーザァ"
+  },
+  {
+    "section": 6,
+    "no": 110,
+    "chapter": "[人]",
+    "chapterNo": "⑥",
+    "english": "mother",
+    "japanese": "母",
+    "pronunciation": "マザァ"
+  },
+  {
+    "section": 6,
+    "no": 111,
+    "chapter": "[人]",
+    "chapterNo": "⑦",
+    "english": "brother",
+    "japanese": "兄、弟",
+    "pronunciation": "ブラザァ"
+  },
+  {
+    "section": 6,
+    "no": 112,
+    "chapter": "[人]",
+    "chapterNo": "⑧",
+    "english": "sister",
+    "japanese": "姉、妹",
+    "pronunciation": "スィスタァ"
+  },
+  {
+    "section": 6,
+    "no": 113,
+    "chapter": "[人]",
+    "chapterNo": "⑨",
+    "english": "grandfather",
+    "japanese": "祖父",
+    "pronunciation": "グランドファザァ"
+  },
+  {
+    "section": 6,
+    "no": 114,
+    "chapter": "[人]",
+    "chapterNo": "⑩",
+    "english": "grandmother",
+    "japanese": "祖母",
+    "pronunciation": "グランドマザァ"
+  },
+  {
+    "section": 6,
+    "no": 115,
+    "chapter": "[人]",
+    "chapterNo": "⑪",
+    "english": "friend",
+    "japanese": "友達",
+    "pronunciation": "フレンド"
+  },
+  {
+    "section": 7,
+    "no": 116,
+    "chapter": "[体]",
+    "chapterNo": "①",
+    "english": "eye",
+    "japanese": "目",
+    "pronunciation": "アイ"
+  },
+  {
+    "section": 7,
+    "no": 117,
+    "chapter": "[体]",
+    "chapterNo": "②",
+    "english": "ear",
+    "japanese": "耳",
+    "pronunciation": "イア"
+  },
+  {
+    "section": 7,
+    "no": 118,
+    "chapter": "[体]",
+    "chapterNo": "③",
+    "english": "nose",
+    "japanese": "鼻",
+    "pronunciation": "ノウズ"
+  },
+  {
+    "section": 7,
+    "no": 119,
+    "chapter": "[体]",
+    "chapterNo": "④",
+    "english": "mouth",
+    "japanese": "口",
+    "pronunciation": "マウス"
+  },
+  {
+    "section": 7,
+    "no": 120,
+    "chapter": "[体]",
+    "chapterNo": "⑤",
+    "english": "teeth",
+    "japanese": "歯（※ tooth の複数形）",
+    "pronunciation": "ティース"
+  },
+  {
+    "section": 7,
+    "no": 121,
+    "chapter": "[体]",
+    "chapterNo": "⑥",
+    "english": "face",
+    "japanese": "顔",
+    "pronunciation": "フェイス"
+  },
+  {
+    "section": 7,
+    "no": 122,
+    "chapter": "[体]",
+    "chapterNo": "⑦",
+    "english": "head",
+    "japanese": "頭",
+    "pronunciation": "ヘッド"
+  },
+  {
+    "section": 7,
+    "no": 123,
+    "chapter": "[体]",
+    "chapterNo": "⑧",
+    "english": "hand",
+    "japanese": "手（手首から先）",
+    "pronunciation": "ハンド"
+  },
+  {
+    "section": 7,
+    "no": 124,
+    "chapter": "[体]",
+    "chapterNo": "⑨",
+    "english": "shoulder",
+    "japanese": "肩",
+    "pronunciation": "ショルダー"
+  },
+  {
+    "section": 7,
+    "no": 125,
+    "chapter": "[体]",
+    "chapterNo": "⑩",
+    "english": "knee",
+    "japanese": "ひざ",
+    "pronunciation": "ニー"
+  },
+  {
+    "section": 7,
+    "no": 126,
+    "chapter": "[体]",
+    "chapterNo": "⑪",
+    "english": "leg",
+    "japanese": "あし（足首から上）",
+    "pronunciation": "レッグ"
+  },
+  {
+    "section": 7,
+    "no": 127,
+    "chapter": "[体]",
+    "chapterNo": "⑫",
+    "english": "toe",
+    "japanese": "つま先",
+    "pronunciation": "トゥ"
+  },
+  {
+    "section": 8,
+    "no": 128,
+    "chapter": "[学校]",
+    "chapterNo": "①",
+    "english": "school",
+    "japanese": "学校",
+    "pronunciation": "スクール"
+  },
+  {
+    "section": 8,
+    "no": 129,
+    "chapter": "[学校]",
+    "chapterNo": "②",
+    "english": "elementary school",
+    "japanese": "小学校",
+    "pronunciation": "エレメンタリィ スクール"
+  },
+  {
+    "section": 8,
+    "no": 130,
+    "chapter": "[学校]",
+    "chapterNo": "③",
+    "english": "junior high school",
+    "japanese": "中学校",
+    "pronunciation": "ジュニア ハイ スクール"
+  },
+  {
+    "section": 8,
+    "no": 131,
+    "chapter": "[学校]",
+    "chapterNo": "④",
+    "english": "(senior) high school",
+    "japanese": "高等学校",
+    "pronunciation": "シニア ハイ スクール"
+  },
+  {
+    "section": 8,
+    "no": 132,
+    "chapter": "[学校]",
+    "chapterNo": "⑤",
+    "english": "class",
+    "japanese": "授業、組",
+    "pronunciation": "クラス"
+  },
+  {
+    "section": 8,
+    "no": 133,
+    "chapter": "[学校]",
+    "chapterNo": "⑥",
+    "english": "arts and crafts",
+    "japanese": "図画工作",
+    "pronunciation": "アーツ アンド クラフツ"
+  },
+  {
+    "section": 8,
+    "no": 134,
+    "chapter": "[学校]",
+    "chapterNo": "⑦",
+    "english": "calligraphy",
+    "japanese": "習字",
+    "pronunciation": "カリグラフィー"
+  },
+  {
+    "section": 8,
+    "no": 135,
+    "chapter": "[学校]",
+    "chapterNo": "⑧",
+    "english": "English",
+    "japanese": "英語",
+    "pronunciation": "イングリシュ"
+  },
+  {
+    "section": 8,
+    "no": 136,
+    "chapter": "[学校]",
+    "chapterNo": "⑨",
+    "english": "home economics",
+    "japanese": "家庭科",
+    "pronunciation": "ホウム エコノミクス"
+  },
+  {
+    "section": 8,
+    "no": 137,
+    "chapter": "[学校]",
+    "chapterNo": "⑩",
+    "english": "Japanese",
+    "japanese": "国語、日本語",
+    "pronunciation": "ジャパニーズ"
+  },
+  {
+    "section": 8,
+    "no": 138,
+    "chapter": "[学校]",
+    "chapterNo": "⑪",
+    "english": "math",
+    "japanese": "算数",
+    "pronunciation": "マス"
+  },
+  {
+    "section": 8,
+    "no": 139,
+    "chapter": "[学校]",
+    "chapterNo": "⑫",
+    "english": "music",
+    "japanese": "音楽",
+    "pronunciation": "ミュージック"
+  },
+  {
+    "section": 8,
+    "no": 140,
+    "chapter": "[学校]",
+    "chapterNo": "⑬",
+    "english": "moral education",
+    "japanese": "道徳",
+    "pronunciation": "モラル エジュケイション"
+  },
+  {
+    "section": 8,
+    "no": 141,
+    "chapter": "[学校]",
+    "chapterNo": "⑭",
+    "english": "P.E.",
+    "japanese": "体育",
+    "pronunciation": "ピーイー"
+  },
+  {
+    "section": 8,
+    "no": 142,
+    "chapter": "[学校]",
+    "chapterNo": "⑮",
+    "english": "science",
+    "japanese": "理科",
+    "pronunciation": "サイエンス"
+  },
+  {
+    "section": 8,
+    "no": 143,
+    "chapter": "[学校]",
+    "chapterNo": "⑯",
+    "english": "social studies",
+    "japanese": "社会科",
+    "pronunciation": "ソウシャル スタディーズ"
+  },
+  {
+    "section": 8,
+    "no": 144,
+    "chapter": "[学校]",
+    "chapterNo": "⑰",
+    "english": "homeroom activities",
+    "japanese": "学級活動",
+    "pronunciation": "ホウムルーム アクティヴィティーズ"
+  },
+  {
+    "section": 8,
+    "no": 145,
+    "chapter": "[学校]",
+    "chapterNo": "⑱",
+    "english": "classroom",
+    "japanese": "教室",
+    "pronunciation": "クラスルーム"
+  },
+  {
+    "section": 8,
+    "no": 146,
+    "chapter": "[学校]",
+    "chapterNo": "⑲",
+    "english": "computer room",
+    "japanese": "コンピュータールーム",
+    "pronunciation": "コムピュータァ ルーム"
+  },
+  {
+    "section": 8,
+    "no": 147,
+    "chapter": "[学校]",
+    "chapterNo": "⑳",
+    "english": "cooking room",
+    "japanese": "家庭科室",
+    "pronunciation": "クッキング ルーム"
+  },
+  {
+    "section": 8,
+    "no": 148,
+    "chapter": "[学校]",
+    "chapterNo": "㉑",
+    "english": "entrance",
+    "japanese": "昇降口、入り口",
+    "pronunciation": "エントゥランス"
+  },
+  {
+    "section": 8,
+    "no": 149,
+    "chapter": "[学校]",
+    "chapterNo": "㉒",
+    "english": "gym",
+    "japanese": "体育館",
+    "pronunciation": "ジム"
+  },
+  {
+    "section": 8,
+    "no": 150,
+    "chapter": "[学校]",
+    "chapterNo": "㉓",
+    "english": "library",
+    "japanese": "図書室、図書館",
+    "pronunciation": "ライブラリィ"
+  },
+  {
+    "section": 8,
+    "no": 151,
+    "chapter": "[学校]",
+    "chapterNo": "㉔",
+    "english": "playground",
+    "japanese": "校庭",
+    "pronunciation": "プレイグラウンド"
+  },
+  {
+    "section": 8,
+    "no": 152,
+    "chapter": "[学校]",
+    "chapterNo": "㉕",
+    "english": "restroom",
+    "japanese": "トイレ",
+    "pronunciation": "レストゥルーム"
+  },
+  {
+    "section": 8,
+    "no": 153,
+    "chapter": "[学校]",
+    "chapterNo": "㉖",
+    "english": "school principal’s office",
+    "japanese": "校長室",
+    "pronunciation": "スクール プリンスィプルズ オフィス"
+  },
+  {
+    "section": 8,
+    "no": 154,
+    "chapter": "[学校]",
+    "chapterNo": "㉗",
+    "english": "school nurse’s office",
+    "japanese": "保健室",
+    "pronunciation": "スクール ナースィズ オフィス"
+  },
+  {
+    "section": 8,
+    "no": 155,
+    "chapter": "[学校]",
+    "chapterNo": "㉘",
+    "english": "crayon",
+    "japanese": "クレヨン",
+    "pronunciation": "クレイヤン"
+  },
+  {
+    "section": 8,
+    "no": 156,
+    "chapter": "[学校]",
+    "chapterNo": "㉙",
+    "english": "eraser",
+    "japanese": "消しゴム",
+    "pronunciation": "イレイサァ"
+  },
+  {
+    "section": 8,
+    "no": 157,
+    "chapter": "[学校]",
+    "chapterNo": "㉚",
+    "english": "glue stick",
+    "japanese": "スティックのり",
+    "pronunciation": "グルー スティク"
+  },
+  {
+    "section": 8,
+    "no": 158,
+    "chapter": "[学校]",
+    "chapterNo": "㉛",
+    "english": "ink",
+    "japanese": "インク",
+    "pronunciation": "インク"
+  },
+  {
+    "section": 8,
+    "no": 159,
+    "chapter": "[学校]",
+    "chapterNo": "㉜",
+    "english": "magnet",
+    "japanese": "じしゃく",
+    "pronunciation": "マグネット"
+  },
+  {
+    "section": 8,
+    "no": 160,
+    "chapter": "[学校]",
+    "chapterNo": "㉝",
+    "english": "marker",
+    "japanese": "マーカー",
+    "pronunciation": "マーカァ"
+  },
+  {
+    "section": 8,
+    "no": 161,
+    "chapter": "[学校]",
+    "chapterNo": "㉞",
+    "english": "notebook",
+    "japanese": "ノート",
+    "pronunciation": "ノウトゥブック"
+  },
+  {
+    "section": 8,
+    "no": 162,
+    "chapter": "[学校]",
+    "chapterNo": "㉟",
+    "english": "pen",
+    "japanese": "ペン",
+    "pronunciation": "ペン"
+  },
+  {
+    "section": 8,
+    "no": 163,
+    "chapter": "[学校]",
+    "chapterNo": "㊱",
+    "english": "pencil",
+    "japanese": "鉛筆",
+    "pronunciation": "ペンスル"
+  },
+  {
+    "section": 8,
+    "no": 164,
+    "chapter": "[学校]",
+    "chapterNo": "㊲",
+    "english": "pencil case",
+    "japanese": "筆箱",
+    "pronunciation": "ペンスル ケイス"
+  },
+  {
+    "section": 8,
+    "no": 165,
+    "chapter": "[学校]",
+    "chapterNo": "㊳",
+    "english": "pencil sharpener",
+    "japanese": "鉛筆削り",
+    "pronunciation": "ペンスル シャアープナァ"
+  },
+  {
+    "section": 8,
+    "no": 166,
+    "chapter": "[学校]",
+    "chapterNo": "㊴",
+    "english": "ruler",
+    "japanese": "定規",
+    "pronunciation": "ルーラァ"
+  },
+  {
+    "section": 8,
+    "no": 167,
+    "chapter": "[学校]",
+    "chapterNo": "㊵",
+    "english": "scissors",
+    "japanese": "はさみ",
+    "pronunciation": "スィザーズ"
+  },
+  {
+    "section": 8,
+    "no": 168,
+    "chapter": "[学校]",
+    "chapterNo": "㊶",
+    "english": "stapler",
+    "japanese": "ホッチキス",
+    "pronunciation": "ステープラァ"
+  },
+  {
+    "section": 8,
+    "no": 169,
+    "chapter": "[学校]",
+    "chapterNo": "㊷",
+    "english": "drama festival",
+    "japanese": "学芸会",
+    "pronunciation": "ドゥラマ フェスティヴァル"
+  },
+  {
+    "section": 8,
+    "no": 170,
+    "chapter": "[学校]",
+    "chapterNo": "㊸",
+    "english": "entrance ceremony",
+    "japanese": "入学式",
+    "pronunciation": "エントゥランス セレモニィ"
+  },
+  {
+    "section": 8,
+    "no": 171,
+    "chapter": "[学校]",
+    "chapterNo": "㊹",
+    "english": "field trip",
+    "japanese": "遠足",
+    "pronunciation": "フィールド トゥリップ"
+  },
+  {
+    "section": 8,
+    "no": 172,
+    "chapter": "[学校]",
+    "chapterNo": "㊺",
+    "english": "graduation ceremony",
+    "japanese": "卒業式",
+    "pronunciation": "グラジュエイション セレモニィ"
+  },
+  {
+    "section": 8,
+    "no": 173,
+    "chapter": "[学校]",
+    "chapterNo": "㊻",
+    "english": "music festival",
+    "japanese": "音楽会",
+    "pronunciation": "ミューズィック フェスティヴァル"
+  },
+  {
+    "section": 8,
+    "no": 174,
+    "chapter": "[学校]",
+    "chapterNo": "㊼",
+    "english": "school trip",
+    "japanese": "修学旅行",
+    "pronunciation": "スクール トゥリップ"
+  },
+  {
+    "section": 8,
+    "no": 175,
+    "chapter": "[学校]",
+    "chapterNo": "㊽",
+    "english": "sports festival",
+    "japanese": "運動会",
+    "pronunciation": "スポーツ フェスティヴァル"
+  },
+  {
+    "section": 8,
+    "no": 176,
+    "chapter": "[学校]",
+    "chapterNo": "㊾",
+    "english": "swimming meet",
+    "japanese": "水泳大会",
+    "pronunciation": "スウィミング ミート"
+  },
+  {
+    "section": 8,
+    "no": 177,
+    "chapter": "[学校]",
+    "chapterNo": "㊿",
+    "english": "volunteer day",
+    "japanese": "ボランティアデー",
+    "pronunciation": "ヴァランティァ デイ"
+  },
+  {
+    "section": 9,
+    "no": 178,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "①",
+    "english": "sport",
+    "japanese": "スポーツ",
+    "pronunciation": "スポート"
+  },
+  {
+    "section": 9,
+    "no": 179,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "②",
+    "english": "soccer",
+    "japanese": "サッカー",
+    "pronunciation": "サッカァ"
+  },
+  {
+    "section": 9,
+    "no": 180,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "③",
+    "english": "baseball",
+    "japanese": "野球",
+    "pronunciation": "ベイスボール"
+  },
+  {
+    "section": 9,
+    "no": 181,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "④",
+    "english": "basketball",
+    "japanese": "バスケットボール",
+    "pronunciation": "バスケットゥボール"
+  },
+  {
+    "section": 9,
+    "no": 182,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑤",
+    "english": "volleyball",
+    "japanese": "バレーボール",
+    "pronunciation": "ヴァリボール"
+  },
+  {
+    "section": 9,
+    "no": 183,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑥",
+    "english": "dodgeball",
+    "japanese": "ドッジボール",
+    "pronunciation": "ドッジボール"
+  },
+  {
+    "section": 9,
+    "no": 184,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑦",
+    "english": "swimming",
+    "japanese": "水泳",
+    "pronunciation": "スウィミング"
+  },
+  {
+    "section": 9,
+    "no": 185,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑧",
+    "english": "table tennis",
+    "japanese": "卓球",
+    "pronunciation": "テイブル テニス"
+  },
+  {
+    "section": 9,
+    "no": 186,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑨",
+    "english": "badminton",
+    "japanese": "バドミントン",
+    "pronunciation": "バドゥミントン"
+  },
+  {
+    "section": 9,
+    "no": 187,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑩",
+    "english": "tennis",
+    "japanese": "テニス",
+    "pronunciation": "テニス"
+  },
+  {
+    "section": 9,
+    "no": 188,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑪",
+    "english": "marathon",
+    "japanese": "マラソン",
+    "pronunciation": "マラサン"
+  },
+  {
+    "section": 9,
+    "no": 189,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑫",
+    "english": "gymnastics",
+    "japanese": "体操",
+    "pronunciation": "ジムナスティクス"
+  },
+  {
+    "section": 9,
+    "no": 190,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑬",
+    "english": "track and field",
+    "japanese": "陸上競技",
+    "pronunciation": "トゥラック アンド フィールド"
+  },
+  {
+    "section": 9,
+    "no": 191,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑭",
+    "english": "cycling",
+    "japanese": "サイクリング",
+    "pronunciation": "サイクリング"
+  },
+  {
+    "section": 9,
+    "no": 192,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑮",
+    "english": "rugby",
+    "japanese": "ラグビー",
+    "pronunciation": "ラグビィ"
+  },
+  {
+    "section": 9,
+    "no": 193,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑯",
+    "english": "football",
+    "japanese": "フットボール",
+    "pronunciation": "フットゥボール"
+  },
+  {
+    "section": 9,
+    "no": 194,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑰",
+    "english": "boxing",
+    "japanese": "ボクシング",
+    "pronunciation": "ボクシング"
+  },
+  {
+    "section": 9,
+    "no": 195,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑱",
+    "english": "wrestling",
+    "japanese": "レスリング",
+    "pronunciation": "レスリング"
+  },
+  {
+    "section": 9,
+    "no": 196,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑲",
+    "english": "weightlifting",
+    "japanese": "重量挙げ",
+    "pronunciation": "ウェイトゥリフティング"
+  },
+  {
+    "section": 9,
+    "no": 197,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "⑳",
+    "english": "surfing",
+    "japanese": "サーフィン",
+    "pronunciation": "サーフィング"
+  },
+  {
+    "section": 9,
+    "no": 198,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉑",
+    "english": "sailing",
+    "japanese": "セーリング",
+    "pronunciation": "セイリング"
+  },
+  {
+    "section": 9,
+    "no": 199,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉒",
+    "english": "canoe",
+    "japanese": "カヌー",
+    "pronunciation": "カヌー"
+  },
+  {
+    "section": 9,
+    "no": 200,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉓",
+    "english": "archery",
+    "japanese": "アーチェリー",
+    "pronunciation": "アーチェリィ"
+  },
+  {
+    "section": 9,
+    "no": 201,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉔",
+    "english": "climbing",
+    "japanese": "登山",
+    "pronunciation": "クライミング"
+  },
+  {
+    "section": 9,
+    "no": 202,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉕",
+    "english": "bat",
+    "japanese": "バット",
+    "pronunciation": "バット"
+  },
+  {
+    "section": 9,
+    "no": 203,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉖",
+    "english": "ball",
+    "japanese": "ボール",
+    "pronunciation": "ボール"
+  },
+  {
+    "section": 9,
+    "no": 204,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉗",
+    "english": "racket",
+    "japanese": "ラケット",
+    "pronunciation": "ラケット"
+  },
+  {
+    "section": 9,
+    "no": 205,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉘",
+    "english": "athletics",
+    "japanese": "運動競技",
+    "pronunciation": "アスレティクス"
+  },
+  {
+    "section": 9,
+    "no": 206,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉙",
+    "english": "camping",
+    "japanese": "キャンプ",
+    "pronunciation": "キャンピング"
+  },
+  {
+    "section": 9,
+    "no": 207,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉚",
+    "english": "fishing",
+    "japanese": "魚釣り",
+    "pronunciation": "フィッシング"
+  },
+  {
+    "section": 9,
+    "no": 208,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉛",
+    "english": "hiking",
+    "japanese": "ハイキング",
+    "pronunciation": "ハイキング"
+  },
+  {
+    "section": 9,
+    "no": 209,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉜",
+    "english": "jogging",
+    "japanese": "ジョギング",
+    "pronunciation": "ジャギング"
+  },
+  {
+    "section": 9,
+    "no": 210,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉝",
+    "english": "jump rope",
+    "japanese": "なわとび",
+    "pronunciation": "ジャンプ ロウプ"
+  },
+  {
+    "section": 9,
+    "no": 211,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉞",
+    "english": "yo-yo",
+    "japanese": "ヨーヨー",
+    "pronunciation": "ヨウヨウ"
+  },
+  {
+    "section": 9,
+    "no": 212,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㉟",
+    "english": "tag",
+    "japanese": "おにごっこ",
+    "pronunciation": "タグ"
+  },
+  {
+    "section": 9,
+    "no": 213,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㊱",
+    "english": "playing",
+    "japanese": "遊ぶこと",
+    "pronunciation": "プレイング"
+  },
+  {
+    "section": 9,
+    "no": 214,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㊲",
+    "english": "reading",
+    "japanese": "読書",
+    "pronunciation": "リーディング"
+  },
+  {
+    "section": 9,
+    "no": 215,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㊳",
+    "english": "shopping",
+    "japanese": "買い物",
+    "pronunciation": "ショピング"
+  },
+  {
+    "section": 9,
+    "no": 216,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㊴",
+    "english": "piano",
+    "japanese": "ピアノ",
+    "pronunciation": "ピアノゥ"
+  },
+  {
+    "section": 9,
+    "no": 217,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㊵",
+    "english": "guitar",
+    "japanese": "ギター",
+    "pronunciation": "ギター"
+  },
+  {
+    "section": 9,
+    "no": 218,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㊶",
+    "english": "violin",
+    "japanese": "バイオリン",
+    "pronunciation": "ヴァイオリン"
+  },
+  {
+    "section": 9,
+    "no": 219,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㊷",
+    "english": "drum",
+    "japanese": "ドラム",
+    "pronunciation": "ドゥラム"
+  },
+  {
+    "section": 9,
+    "no": 220,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㊸",
+    "english": "recorder",
+    "japanese": "リコーダー",
+    "pronunciation": "リコーダァ"
+  },
+  {
+    "section": 9,
+    "no": 221,
+    "chapter": "[スポーツ・趣味・レジャー]",
+    "chapterNo": "㊹",
+    "english": "vacation",
+    "japanese": "休暇",
+    "pronunciation": "ヴェイケイション"
+  },
+  {
+    "section": 10,
+    "no": 222,
+    "chapter": "[動物]",
+    "chapterNo": "①",
+    "english": "animal",
+    "japanese": "動物",
+    "pronunciation": "アニマル"
+  },
+  {
+    "section": 10,
+    "no": 223,
+    "chapter": "[動物]",
+    "chapterNo": "②",
+    "english": "cat",
+    "japanese": "猫",
+    "pronunciation": "キャット"
+  },
+  {
+    "section": 10,
+    "no": 224,
+    "chapter": "[動物]",
+    "chapterNo": "③",
+    "english": "dog",
+    "japanese": "犬",
+    "pronunciation": "ドッグ"
+  },
+  {
+    "section": 10,
+    "no": 225,
+    "chapter": "[動物]",
+    "chapterNo": "④",
+    "english": "fish",
+    "japanese": "魚",
+    "pronunciation": "フィシュ"
+  },
+  {
+    "section": 10,
+    "no": 226,
+    "chapter": "[動物]",
+    "chapterNo": "⑤",
+    "english": "bear",
+    "japanese": "クマ",
+    "pronunciation": "ベア"
+  },
+  {
+    "section": 10,
+    "no": 227,
+    "chapter": "[動物]",
+    "chapterNo": "⑥",
+    "english": "elephant",
+    "japanese": "象",
+    "pronunciation": "エレファント"
+  },
+  {
+    "section": 10,
+    "no": 228,
+    "chapter": "[動物]",
+    "chapterNo": "⑦",
+    "english": "panda",
+    "japanese": "パンダ",
+    "pronunciation": "パンダ"
+  },
+  {
+    "section": 10,
+    "no": 229,
+    "chapter": "[動物]",
+    "chapterNo": "⑧",
+    "english": "lion",
+    "japanese": "ライオン",
+    "pronunciation": "ライオン"
+  },
+  {
+    "section": 10,
+    "no": 230,
+    "chapter": "[動物]",
+    "chapterNo": "⑨",
+    "english": "pig",
+    "japanese": "ぶた",
+    "pronunciation": "ピッグ"
+  },
+  {
+    "section": 10,
+    "no": 231,
+    "chapter": "[動物]",
+    "chapterNo": "⑩",
+    "english": "monkey",
+    "japanese": "さる",
+    "pronunciation": "マンキィ"
+  },
+  {
+    "section": 10,
+    "no": 232,
+    "chapter": "[動物]",
+    "chapterNo": "⑪",
+    "english": "mouse",
+    "japanese": "ねずみ",
+    "pronunciation": "マウス"
+  },
+  {
+    "section": 10,
+    "no": 233,
+    "chapter": "[動物]",
+    "chapterNo": "⑫",
+    "english": "horse",
+    "japanese": "馬",
+    "pronunciation": "ホース"
+  },
+  {
+    "section": 10,
+    "no": 234,
+    "chapter": "[動物]",
+    "chapterNo": "⑬",
+    "english": "chicken",
+    "japanese": "にわとり",
+    "pronunciation": "チキン"
+  },
+  {
+    "section": 10,
+    "no": 235,
+    "chapter": "[動物]",
+    "chapterNo": "⑭",
+    "english": "gorilla",
+    "japanese": "ゴリラ",
+    "pronunciation": "ゴリラ"
+  },
+  {
+    "section": 10,
+    "no": 236,
+    "chapter": "[動物]",
+    "chapterNo": "⑮",
+    "english": "sheep",
+    "japanese": "ひつじ",
+    "pronunciation": "シープ"
+  },
+  {
+    "section": 10,
+    "no": 237,
+    "chapter": "[動物]",
+    "chapterNo": "⑯",
+    "english": "tiger",
+    "japanese": "とら",
+    "pronunciation": "タイガァ"
+  },
+  {
+    "section": 10,
+    "no": 238,
+    "chapter": "[動物]",
+    "chapterNo": "⑰",
+    "english": "rabbit",
+    "japanese": "うさぎ",
+    "pronunciation": "ラビット"
+  },
+  {
+    "section": 10,
+    "no": 239,
+    "chapter": "[動物]",
+    "chapterNo": "⑱",
+    "english": "koala",
+    "japanese": "コアラ",
+    "pronunciation": "コウアラ"
+  },
+  {
+    "section": 10,
+    "no": 240,
+    "chapter": "[動物]",
+    "chapterNo": "⑲",
+    "english": "duck",
+    "japanese": "あひる",
+    "pronunciation": "ダック"
+  },
+  {
+    "section": 10,
+    "no": 241,
+    "chapter": "[動物]",
+    "chapterNo": "⑳",
+    "english": "fox",
+    "japanese": "きつね",
+    "pronunciation": "ファクス"
+  },
+  {
+    "section": 10,
+    "no": 242,
+    "chapter": "[動物]",
+    "chapterNo": "㉑",
+    "english": "frog",
+    "japanese": "かえる",
+    "pronunciation": "フロッグ"
+  },
+  {
+    "section": 10,
+    "no": 243,
+    "chapter": "[動物]",
+    "chapterNo": "㉒",
+    "english": "snake",
+    "japanese": "へび",
+    "pronunciation": "スネイク"
+  },
+  {
+    "section": 10,
+    "no": 244,
+    "chapter": "[動物]",
+    "chapterNo": "㉓",
+    "english": "wolf",
+    "japanese": "おおかみ",
+    "pronunciation": "ウォルフ"
+  },
+  {
+    "section": 10,
+    "no": 245,
+    "chapter": "[動物]",
+    "chapterNo": "㉔",
+    "english": "goat",
+    "japanese": "ヤギ",
+    "pronunciation": "ゴウト"
+  },
+  {
+    "section": 10,
+    "no": 246,
+    "chapter": "[動物]",
+    "chapterNo": "㉕",
+    "english": "ant",
+    "japanese": "あり",
+    "pronunciation": "アント"
+  },
+  {
+    "section": 10,
+    "no": 247,
+    "chapter": "[動物]",
+    "chapterNo": "㉖",
+    "english": "cow",
+    "japanese": "（メスの）牛",
+    "pronunciation": "カゥ"
+  },
+  {
+    "section": 10,
+    "no": 248,
+    "chapter": "[動物]",
+    "chapterNo": "㉗",
+    "english": "ox",
+    "japanese": "（雄の）牛",
+    "pronunciation": "アックス"
+  },
+  {
+    "section": 10,
+    "no": 249,
+    "chapter": "[動物]",
+    "chapterNo": "㉘",
+    "english": "spider",
+    "japanese": "くも",
+    "pronunciation": "スパイダァ"
+  },
+  {
+    "section": 10,
+    "no": 250,
+    "chapter": "[動物]",
+    "chapterNo": "㉙",
+    "english": "jaguar",
+    "japanese": "ジャガー",
+    "pronunciation": "ジャグワー"
+  },
+  {
+    "section": 10,
+    "no": 251,
+    "chapter": "[動物]",
+    "chapterNo": "㉚",
+    "english": "zebra",
+    "japanese": "しまうま",
+    "pronunciation": "ズィーブラ"
+  },
+  {
+    "section": 10,
+    "no": 252,
+    "chapter": "[動物]",
+    "chapterNo": "㉛",
+    "english": "seal",
+    "japanese": "アザラシ、アシカ、オットセイ",
+    "pronunciation": "スィール"
+  },
+  {
+    "section": 10,
+    "no": 253,
+    "chapter": "[動物]",
+    "chapterNo": "㉜",
+    "english": "yak",
+    "japanese": "ヤク",
+    "pronunciation": "ヤク"
+  },
+  {
+    "section": 10,
+    "no": 254,
+    "chapter": "[動物]",
+    "chapterNo": "㉝",
+    "english": "iguana",
+    "japanese": "イグアナ",
+    "pronunciation": "イグワナ"
+  },
+  {
+    "section": 10,
+    "no": 255,
+    "chapter": "[動物]",
+    "chapterNo": "㉞",
+    "english": "newt",
+    "japanese": "イモリ",
+    "pronunciation": "ニュート"
+  },
+  {
+    "section": 10,
+    "no": 256,
+    "chapter": "[動物]",
+    "chapterNo": "㉟",
+    "english": "vulture",
+    "japanese": "ハゲワシ、コンドル",
+    "pronunciation": "ヴァルチャァ"
+  },
+  {
+    "section": 10,
+    "no": 257,
+    "chapter": "[動物]",
+    "chapterNo": "㊱",
+    "english": "quail",
+    "japanese": "ウズラ",
+    "pronunciation": "クウェイル"
+  },
+  {
+    "section": 11,
+    "no": 258,
+    "chapter": "[食べ物]",
+    "chapterNo": "①",
+    "english": "food",
+    "japanese": "食べ物",
+    "pronunciation": "フード"
+  },
+  {
+    "section": 11,
+    "no": 259,
+    "chapter": "[食べ物]",
+    "chapterNo": "②",
+    "english": "fruit",
+    "japanese": "果物",
+    "pronunciation": "フルーツ"
+  },
+  {
+    "section": 11,
+    "no": 260,
+    "chapter": "[食べ物]",
+    "chapterNo": "③",
+    "english": "apple",
+    "japanese": "りんご",
+    "pronunciation": "アップル"
+  },
+  {
+    "section": 11,
+    "no": 261,
+    "chapter": "[食べ物]",
+    "chapterNo": "④",
+    "english": "banana",
+    "japanese": "バナナ",
+    "pronunciation": "バナーナ"
+  },
+  {
+    "section": 11,
+    "no": 262,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑤",
+    "english": "peach",
+    "japanese": "もも",
+    "pronunciation": "ピーチ"
+  },
+  {
+    "section": 11,
+    "no": 263,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑥",
+    "english": "strawberry",
+    "japanese": "いちご",
+    "pronunciation": "ストゥローベリ"
+  },
+  {
+    "section": 11,
+    "no": 264,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑦",
+    "english": "grape",
+    "japanese": "ぶどう",
+    "pronunciation": "グレイプ"
+  },
+  {
+    "section": 11,
+    "no": 265,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑧",
+    "english": "orange",
+    "japanese": "オレンジ",
+    "pronunciation": "オリンジ"
+  },
+  {
+    "section": 11,
+    "no": 266,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑨",
+    "english": "melon",
+    "japanese": "メロン",
+    "pronunciation": "メロン"
+  },
+  {
+    "section": 11,
+    "no": 267,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑩",
+    "english": "pineapple",
+    "japanese": "パイナップル",
+    "pronunciation": "パイナプル"
+  },
+  {
+    "section": 11,
+    "no": 268,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑪",
+    "english": "cherry",
+    "japanese": "さくらんぼ",
+    "pronunciation": "チェリィ"
+  },
+  {
+    "section": 11,
+    "no": 269,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑫",
+    "english": "lemon",
+    "japanese": "レモン",
+    "pronunciation": "レモン"
+  },
+  {
+    "section": 11,
+    "no": 270,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑬",
+    "english": "kiwi fruit",
+    "japanese": "キウイフルーツ",
+    "pronunciation": "キーウィ フルーツ"
+  },
+  {
+    "section": 11,
+    "no": 271,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑭",
+    "english": "watermelon",
+    "japanese": "すいか",
+    "pronunciation": "ウォタァメラン"
+  },
+  {
+    "section": 11,
+    "no": 272,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑮",
+    "english": "vegetable",
+    "japanese": "野菜",
+    "pronunciation": "ヴェジタブル"
+  },
+  {
+    "section": 11,
+    "no": 273,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑯",
+    "english": "tomato",
+    "japanese": "トマト",
+    "pronunciation": "トメイトウ"
+  },
+  {
+    "section": 11,
+    "no": 274,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑰",
+    "english": "carrot",
+    "japanese": "にんじん",
+    "pronunciation": "キャロット"
+  },
+  {
+    "section": 11,
+    "no": 275,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑱",
+    "english": "onion",
+    "japanese": "たまねぎ",
+    "pronunciation": "アニャン"
+  },
+  {
+    "section": 11,
+    "no": 276,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑲",
+    "english": "potato",
+    "japanese": "じゃがいも",
+    "pronunciation": "ポテイトウ"
+  },
+  {
+    "section": 11,
+    "no": 277,
+    "chapter": "[食べ物]",
+    "chapterNo": "⑳",
+    "english": "green pepper",
+    "japanese": "ピーマン",
+    "pronunciation": "グリーン ペッパァ"
+  },
+  {
+    "section": 11,
+    "no": 278,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉑",
+    "english": "cucumber",
+    "japanese": "きゅうり",
+    "pronunciation": "キューカンバァ"
+  },
+  {
+    "section": 11,
+    "no": 279,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉒",
+    "english": "lettuce",
+    "japanese": "レタス",
+    "pronunciation": "レタス"
+  },
+  {
+    "section": 11,
+    "no": 280,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉓",
+    "english": "cabbage",
+    "japanese": "キャベツ",
+    "pronunciation": "キャベッジ"
+  },
+  {
+    "section": 11,
+    "no": 281,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉔",
+    "english": "corn",
+    "japanese": "とうもろこし",
+    "pronunciation": "コーン"
+  },
+  {
+    "section": 11,
+    "no": 282,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉕",
+    "english": "mushroom",
+    "japanese": "きのこ",
+    "pronunciation": "マッシュルーム"
+  },
+  {
+    "section": 11,
+    "no": 283,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉖",
+    "english": "nut",
+    "japanese": "木の実、ナッツ",
+    "pronunciation": "ナット"
+  },
+  {
+    "section": 11,
+    "no": 284,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉗",
+    "english": "broccoli",
+    "japanese": "ブロッコリー",
+    "pronunciation": "ブラッカリ"
+  },
+  {
+    "section": 11,
+    "no": 285,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉘",
+    "english": "radish",
+    "japanese": "はつかだいこん",
+    "pronunciation": "ラディッシュ"
+  },
+  {
+    "section": 11,
+    "no": 286,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉙",
+    "english": "zucchini",
+    "japanese": "ズッキーニ",
+    "pronunciation": "ズッキーニィ"
+  },
+  {
+    "section": 11,
+    "no": 287,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉚",
+    "english": "breakfast",
+    "japanese": "朝食",
+    "pronunciation": "ブレックファースト"
+  },
+  {
+    "section": 11,
+    "no": 288,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉛",
+    "english": "lunch",
+    "japanese": "昼食",
+    "pronunciation": "ランチ"
+  },
+  {
+    "section": 11,
+    "no": 289,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉜",
+    "english": "dinner",
+    "japanese": "夕食",
+    "pronunciation": "ディナァ"
+  },
+  {
+    "section": 11,
+    "no": 290,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉝",
+    "english": "rice",
+    "japanese": "米、ごはん",
+    "pronunciation": "ライス"
+  },
+  {
+    "section": 11,
+    "no": 291,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉞",
+    "english": "rice ball",
+    "japanese": "おにぎり",
+    "pronunciation": "ライス ボール"
+  },
+  {
+    "section": 11,
+    "no": 292,
+    "chapter": "[食べ物]",
+    "chapterNo": "㉟",
+    "english": "miso",
+    "japanese": "みそ",
+    "pronunciation": "ミーソウ"
+  },
+  {
+    "section": 11,
+    "no": 293,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊱",
+    "english": "miso soup",
+    "japanese": "味噌汁",
+    "pronunciation": "ミーソウ スープ"
+  },
+  {
+    "section": 11,
+    "no": 294,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊲",
+    "english": "noodle",
+    "japanese": "めん",
+    "pronunciation": "ヌードゥル"
+  },
+  {
+    "section": 11,
+    "no": 295,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊳",
+    "english": "bread",
+    "japanese": "パン",
+    "pronunciation": "ブレッド"
+  },
+  {
+    "section": 11,
+    "no": 296,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊴",
+    "english": "jam",
+    "japanese": "ジャム",
+    "pronunciation": "ジャム"
+  },
+  {
+    "section": 11,
+    "no": 297,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊵",
+    "english": "egg",
+    "japanese": "卵",
+    "pronunciation": "エッグ"
+  },
+  {
+    "section": 11,
+    "no": 298,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊶",
+    "english": "fish",
+    "japanese": "魚",
+    "pronunciation": "フィシュ"
+  },
+  {
+    "section": 11,
+    "no": 299,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊷",
+    "english": "curry and rice",
+    "japanese": "カレーライス",
+    "pronunciation": "カリィ アンド ライス"
+  },
+  {
+    "section": 11,
+    "no": 300,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊸",
+    "english": "ramen",
+    "japanese": "ラーメン",
+    "pronunciation": "ラーメン"
+  },
+  {
+    "section": 11,
+    "no": 301,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊹",
+    "english": "sandwich",
+    "japanese": "サンドイッチ",
+    "pronunciation": "サンドウィッジ"
+  },
+  {
+    "section": 11,
+    "no": 302,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊺",
+    "english": "spaghetti",
+    "japanese": "スパゲッティ",
+    "pronunciation": "スパゲティ"
+  },
+  {
+    "section": 11,
+    "no": 303,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊻",
+    "english": "pizza",
+    "japanese": "ピザ",
+    "pronunciation": "ピッツァ"
+  },
+  {
+    "section": 11,
+    "no": 304,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊼",
+    "english": "hamburger",
+    "japanese": "ハンバーガー",
+    "pronunciation": "ハンバーガァ"
+  },
+  {
+    "section": 11,
+    "no": 305,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊽",
+    "english": "hot dog",
+    "japanese": "ホットドッグ",
+    "pronunciation": "ハット ドッグ"
+  },
+  {
+    "section": 11,
+    "no": 306,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊾",
+    "english": "salad",
+    "japanese": "サラダ",
+    "pronunciation": "サラッド"
+  },
+  {
+    "section": 11,
+    "no": 307,
+    "chapter": "[食べ物]",
+    "chapterNo": "㊿",
+    "english": "pie",
+    "japanese": "パイ",
+    "pronunciation": "パイ"
+  },
+  {
+    "section": 11,
+    "no": 308,
+    "chapter": "[食べ物]",
+    "chapterNo": "-51",
+    "english": "fried chicken",
+    "japanese": "フライドチキン",
+    "pronunciation": "フライド チキン"
+  },
+  {
+    "section": 11,
+    "no": 309,
+    "chapter": "[食べ物]",
+    "chapterNo": "-52",
+    "english": "french fries",
+    "japanese": "フライドポテト",
+    "pronunciation": "フレンチ フライズ"
+  },
+  {
+    "section": 11,
+    "no": 310,
+    "chapter": "[食べ物]",
+    "chapterNo": "-53",
+    "english": "soup",
+    "japanese": "スープ",
+    "pronunciation": "スープ"
+  },
+  {
+    "section": 11,
+    "no": 311,
+    "chapter": "[食べ物]",
+    "chapterNo": "-54",
+    "english": "corn soup",
+    "japanese": "コーンスープ",
+    "pronunciation": "コーン スープ"
+  },
+  {
+    "section": 11,
+    "no": 312,
+    "chapter": "[食べ物]",
+    "chapterNo": "-55",
+    "english": "sausage",
+    "japanese": "ソーセージ",
+    "pronunciation": "ソスィッジ"
+  },
+  {
+    "section": 11,
+    "no": 313,
+    "chapter": "[食べ物]",
+    "chapterNo": "-56",
+    "english": "beefsteak",
+    "japanese": "ビーフステーキ",
+    "pronunciation": "ビーフステイク"
+  },
+  {
+    "section": 11,
+    "no": 314,
+    "chapter": "[食べ物]",
+    "chapterNo": "-57",
+    "english": "omelet",
+    "japanese": "オムレツ",
+    "pronunciation": "オムレット"
+  },
+  {
+    "section": 11,
+    "no": 315,
+    "chapter": "[食べ物]",
+    "chapterNo": "-58",
+    "english": "grilled fish",
+    "japanese": "焼き魚",
+    "pronunciation": "グリルド フィシュ"
+  },
+  {
+    "section": 11,
+    "no": 316,
+    "chapter": "[食べ物]",
+    "chapterNo": "-59",
+    "english": "namul",
+    "japanese": "ナムル",
+    "pronunciation": "ナムル"
+  },
+  {
+    "section": 11,
+    "no": 317,
+    "chapter": "[食べ物]",
+    "chapterNo": "-60",
+    "english": "dessert",
+    "japanese": "デザート",
+    "pronunciation": "ディザート"
+  },
+  {
+    "section": 11,
+    "no": 318,
+    "chapter": "[食べ物]",
+    "chapterNo": "-61",
+    "english": "ice cream",
+    "japanese": "アイスクリーム",
+    "pronunciation": "アイス クリーム"
+  },
+  {
+    "section": 11,
+    "no": 319,
+    "chapter": "[食べ物]",
+    "chapterNo": "-62",
+    "english": "cake",
+    "japanese": "ケーキ",
+    "pronunciation": "ケイク"
+  },
+  {
+    "section": 11,
+    "no": 320,
+    "chapter": "[食べ物]",
+    "chapterNo": "-63",
+    "english": "cup cake",
+    "japanese": "カップケーキ",
+    "pronunciation": "カップ ケイク"
+  },
+  {
+    "section": 11,
+    "no": 321,
+    "chapter": "[食べ物]",
+    "chapterNo": "-64",
+    "english": "chocolate",
+    "japanese": "チョコレート",
+    "pronunciation": "チョコレート"
+  },
+  {
+    "section": 11,
+    "no": 322,
+    "chapter": "[食べ物]",
+    "chapterNo": "-65",
+    "english": "donut",
+    "japanese": "ドーナツ",
+    "pronunciation": "ドウナット"
+  },
+  {
+    "section": 11,
+    "no": 323,
+    "chapter": "[食べ物]",
+    "chapterNo": "-66",
+    "english": "popcorn",
+    "japanese": "ポップコーン",
+    "pronunciation": "パップコーン"
+  },
+  {
+    "section": 11,
+    "no": 324,
+    "chapter": "[食べ物]",
+    "chapterNo": "-67",
+    "english": "daifuku",
+    "japanese": "大福",
+    "pronunciation": "ダイフク"
+  },
+  {
+    "section": 11,
+    "no": 325,
+    "chapter": "[食べ物]",
+    "chapterNo": "-68",
+    "english": "pudding",
+    "japanese": "プリン",
+    "pronunciation": "プディング"
+  },
+  {
+    "section": 11,
+    "no": 326,
+    "chapter": "[食べ物]",
+    "chapterNo": "-69",
+    "english": "parfait",
+    "japanese": "パフェ",
+    "pronunciation": "パーフェイ"
+  },
+  {
+    "section": 11,
+    "no": 327,
+    "chapter": "[食べ物]",
+    "chapterNo": "-70",
+    "english": "shaved ice",
+    "japanese": "かき氷",
+    "pronunciation": "シェイヴド アイス"
+  },
+  {
+    "section": 11,
+    "no": 328,
+    "chapter": "[食べ物]",
+    "chapterNo": "-71",
+    "english": "gum",
+    "japanese": "ガム",
+    "pronunciation": "ガム"
+  },
+  {
+    "section": 11,
+    "no": 329,
+    "chapter": "[食べ物]",
+    "chapterNo": "-72",
+    "english": "snack",
+    "japanese": "軽食、おやつ",
+    "pronunciation": "スナック"
+  },
+  {
+    "section": 12,
+    "no": 330,
+    "chapter": "[飲み物]",
+    "chapterNo": "①",
+    "english": "water",
+    "japanese": "水",
+    "pronunciation": "ワータァ"
+  },
+  {
+    "section": 12,
+    "no": 331,
+    "chapter": "[飲み物]",
+    "chapterNo": "②",
+    "english": "milk",
+    "japanese": "牛乳",
+    "pronunciation": "ミルク"
+  },
+  {
+    "section": 12,
+    "no": 332,
+    "chapter": "[飲み物]",
+    "chapterNo": "③",
+    "english": "juice",
+    "japanese": "果汁、野菜汁、ジュース",
+    "pronunciation": "ジュース"
+  },
+  {
+    "section": 12,
+    "no": 333,
+    "chapter": "[飲み物]",
+    "chapterNo": "④",
+    "english": "coffee",
+    "japanese": "コーヒー",
+    "pronunciation": "カーフィ"
+  },
+  {
+    "section": 12,
+    "no": 334,
+    "chapter": "[飲み物]",
+    "chapterNo": "⑤",
+    "english": "tea",
+    "japanese": "紅茶",
+    "pronunciation": "ティー"
+  },
+  {
+    "section": 12,
+    "no": 335,
+    "chapter": "[飲み物]",
+    "chapterNo": "⑥",
+    "english": "green tea",
+    "japanese": "日本茶、緑茶",
+    "pronunciation": "グリーン ティー"
+  },
+  {
+    "section": 12,
+    "no": 336,
+    "chapter": "[飲み物]",
+    "chapterNo": "⑦",
+    "english": "mineral water",
+    "japanese": "ミネラルウォーター",
+    "pronunciation": "ミネラル ウォーター"
+  },
+  {
+    "section": 12,
+    "no": 337,
+    "chapter": "[飲み物]",
+    "chapterNo": "⑧",
+    "english": "soda pop",
+    "japanese": "炭酸飲料",
+    "pronunciation": "ソウダ パップ"
+  },
+  {
+    "section": 13,
+    "no": 338,
+    "chapter": "[国]",
+    "chapterNo": "①",
+    "english": "country",
+    "japanese": "国",
+    "pronunciation": "カントゥリィ"
+  },
+  {
+    "section": 13,
+    "no": 339,
+    "chapter": "[国]",
+    "chapterNo": "②",
+    "english": "Argentina",
+    "japanese": "アルゼンチン",
+    "pronunciation": "アージェンティーナ"
+  },
+  {
+    "section": 13,
+    "no": 340,
+    "chapter": "[国]",
+    "chapterNo": "③",
+    "english": "Bolivia",
+    "japanese": "ボリビア",
+    "pronunciation": "ボリビア"
+  },
+  {
+    "section": 13,
+    "no": 341,
+    "chapter": "[国]",
+    "chapterNo": "④",
+    "english": "Brazil",
+    "japanese": "ブラジル",
+    "pronunciation": "ブラジル"
+  },
+  {
+    "section": 13,
+    "no": 342,
+    "chapter": "[国]",
+    "chapterNo": "⑤",
+    "english": "Britain",
+    "japanese": "イギリス",
+    "pronunciation": "ブリトゥン"
+  },
+  {
+    "section": 13,
+    "no": 343,
+    "chapter": "[国]",
+    "chapterNo": "⑥",
+    "english": "Canada",
+    "japanese": "カナダ",
+    "pronunciation": "キャナダ"
+  },
+  {
+    "section": 13,
+    "no": 344,
+    "chapter": "[国]",
+    "chapterNo": "⑦",
+    "english": "China",
+    "japanese": "中国",
+    "pronunciation": "チャイナ"
+  },
+  {
+    "section": 13,
+    "no": 345,
+    "chapter": "[国]",
+    "chapterNo": "⑧",
+    "english": "Denmark",
+    "japanese": "デンマーク",
+    "pronunciation": "デンマーク"
+  },
+  {
+    "section": 13,
+    "no": 346,
+    "chapter": "[国]",
+    "chapterNo": "⑨",
+    "english": "Egypt",
+    "japanese": "エジプト",
+    "pronunciation": "イージプトゥ"
+  },
+  {
+    "section": 13,
+    "no": 347,
+    "chapter": "[国]",
+    "chapterNo": "⑩",
+    "english": "Finland",
+    "japanese": "フィンランド",
+    "pronunciation": "フィンランド"
+  },
+  {
+    "section": 13,
+    "no": 348,
+    "chapter": "[国]",
+    "chapterNo": "⑪",
+    "english": "France",
+    "japanese": "フランス",
+    "pronunciation": "フランス"
+  },
+  {
+    "section": 13,
+    "no": 349,
+    "chapter": "[国]",
+    "chapterNo": "⑫",
+    "english": "Germany",
+    "japanese": "ドイツ",
+    "pronunciation": "ジャーマニィ"
+  },
+  {
+    "section": 13,
+    "no": 350,
+    "chapter": "[国]",
+    "chapterNo": "⑬",
+    "english": "Ghana",
+    "japanese": "ガーナ",
+    "pronunciation": "ガーナ"
+  },
+  {
+    "section": 13,
+    "no": 351,
+    "chapter": "[国]",
+    "chapterNo": "⑭",
+    "english": "Hungary",
+    "japanese": "ハンガリー",
+    "pronunciation": "ハンガリィ"
+  },
+  {
+    "section": 13,
+    "no": 352,
+    "chapter": "[国]",
+    "chapterNo": "⑮",
+    "english": "India",
+    "japanese": "インド",
+    "pronunciation": "インディア"
+  },
+  {
+    "section": 13,
+    "no": 353,
+    "chapter": "[国]",
+    "chapterNo": "⑯",
+    "english": "Italy",
+    "japanese": "イタリア",
+    "pronunciation": "イタリィ"
+  },
+  {
+    "section": 13,
+    "no": 354,
+    "chapter": "[国]",
+    "chapterNo": "⑰",
+    "english": "Japan",
+    "japanese": "日本",
+    "pronunciation": "ジャパン"
+  },
+  {
+    "section": 13,
+    "no": 355,
+    "chapter": "[国]",
+    "chapterNo": "⑱",
+    "english": "Kenya",
+    "japanese": "ケニア",
+    "pronunciation": "ケニャ"
+  },
+  {
+    "section": 13,
+    "no": 356,
+    "chapter": "[国]",
+    "chapterNo": "⑲",
+    "english": "Laos",
+    "japanese": "ラオス",
+    "pronunciation": "ラウス"
+  },
+  {
+    "section": 13,
+    "no": 357,
+    "chapter": "[国]",
+    "chapterNo": "⑳",
+    "english": "Mongolia",
+    "japanese": "モンゴル",
+    "pronunciation": "マンゴウリア"
+  },
+  {
+    "section": 13,
+    "no": 358,
+    "chapter": "[国]",
+    "chapterNo": "㉑",
+    "english": "Norway",
+    "japanese": "ノルウェー",
+    "pronunciation": "ノーウェイ"
+  },
+  {
+    "section": 13,
+    "no": 359,
+    "chapter": "[国]",
+    "chapterNo": "㉒",
+    "english": "Oman",
+    "japanese": "オマーン",
+    "pronunciation": "オウマーン"
+  },
+  {
+    "section": 13,
+    "no": 360,
+    "chapter": "[国]",
+    "chapterNo": "㉓",
+    "english": "Peru",
+    "japanese": "ペルー",
+    "pronunciation": "ペルー"
+  },
+  {
+    "section": 13,
+    "no": 361,
+    "chapter": "[国]",
+    "chapterNo": "㉔",
+    "english": "Qatar",
+    "japanese": "カタール",
+    "pronunciation": "カーターァ"
+  },
+  {
+    "section": 13,
+    "no": 362,
+    "chapter": "[国]",
+    "chapterNo": "㉕",
+    "english": "Russia",
+    "japanese": "ロシア",
+    "pronunciation": "ラシャ"
+  },
+  {
+    "section": 13,
+    "no": 363,
+    "chapter": "[国]",
+    "chapterNo": "㉖",
+    "english": "Singapore",
+    "japanese": "シンガポール",
+    "pronunciation": "スィンガポー"
+  },
+  {
+    "section": 13,
+    "no": 364,
+    "chapter": "[国]",
+    "chapterNo": "㉗",
+    "english": "Spain",
+    "japanese": "スペイン",
+    "pronunciation": "スペイン"
+  },
+  {
+    "section": 13,
+    "no": 365,
+    "chapter": "[国]",
+    "chapterNo": "㉘",
+    "english": "Turkey",
+    "japanese": "トルコ",
+    "pronunciation": "ターキィ"
+  },
+  {
+    "section": 13,
+    "no": 366,
+    "chapter": "[国]",
+    "chapterNo": "㉙",
+    "english": "Thailand",
+    "japanese": "タイ",
+    "pronunciation": "タイランド"
+  },
+  {
+    "section": 13,
+    "no": 367,
+    "chapter": "[国]",
+    "chapterNo": "㉚",
+    "english": "United States of America／America",
+    "japanese": "アメリカ合衆国",
+    "pronunciation": "ユナイティド ステイツ オヴ アメリカ"
+  },
+  {
+    "section": 13,
+    "no": 368,
+    "chapter": "[国]",
+    "chapterNo": "㉛",
+    "english": "Vietnam",
+    "japanese": "ベトナム",
+    "pronunciation": "ヴィエトナム"
+  },
+  {
+    "section": 13,
+    "no": 369,
+    "chapter": "[国]",
+    "chapterNo": "㉜",
+    "english": "Mexico",
+    "japanese": "メキシコ",
+    "pronunciation": "メクスィコウ"
+  },
+  {
+    "section": 13,
+    "no": 370,
+    "chapter": "[国]",
+    "chapterNo": "㉝",
+    "english": "Yemen",
+    "japanese": "イエメン",
+    "pronunciation": "イェメン"
+  },
+  {
+    "section": 13,
+    "no": 371,
+    "chapter": "[国]",
+    "chapterNo": "㉞",
+    "english": "Zambia",
+    "japanese": "ザンビア",
+    "pronunciation": "ザンビア"
+  },
+  {
+    "section": 13,
+    "no": 372,
+    "chapter": "[国]",
+    "chapterNo": "㉟",
+    "english": "world",
+    "japanese": "世界",
+    "pronunciation": "ワールド"
+  },
+  {
+    "section": 14,
+    "no": 373,
+    "chapter": "[仕事]",
+    "chapterNo": "①",
+    "english": "job",
+    "japanese": "仕事",
+    "pronunciation": "ジャブ"
+  },
+  {
+    "section": 14,
+    "no": 374,
+    "chapter": "[仕事]",
+    "chapterNo": "②",
+    "english": "teacher",
+    "japanese": "教師",
+    "pronunciation": "ティーチャァ"
+  },
+  {
+    "section": 14,
+    "no": 375,
+    "chapter": "[仕事]",
+    "chapterNo": "③",
+    "english": "doctor",
+    "japanese": "医者",
+    "pronunciation": "ダクタァ"
+  },
+  {
+    "section": 14,
+    "no": 376,
+    "chapter": "[仕事]",
+    "chapterNo": "④",
+    "english": "police officer",
+    "japanese": "警察官",
+    "pronunciation": "ポリース オフィサァ"
+  },
+  {
+    "section": 14,
+    "no": 377,
+    "chapter": "[仕事]",
+    "chapterNo": "⑤",
+    "english": "fire fighter",
+    "japanese": "消防士",
+    "pronunciation": "ファイア ファイタァ"
+  },
+  {
+    "section": 14,
+    "no": 378,
+    "chapter": "[仕事]",
+    "chapterNo": "⑥",
+    "english": "dentist",
+    "japanese": "歯科医師",
+    "pronunciation": "デンティスト"
+  },
+  {
+    "section": 14,
+    "no": 379,
+    "chapter": "[仕事]",
+    "chapterNo": "⑦",
+    "english": "pilot",
+    "japanese": "パイロット",
+    "pronunciation": "パイロット"
+  },
+  {
+    "section": 14,
+    "no": 380,
+    "chapter": "[仕事]",
+    "chapterNo": "⑧",
+    "english": "flight attendant",
+    "japanese": "客室乗務員",
+    "pronunciation": "フライト アテンダント"
+  },
+  {
+    "section": 14,
+    "no": 381,
+    "chapter": "[仕事]",
+    "chapterNo": "⑨",
+    "english": "bus driver",
+    "japanese": "バスの運転手",
+    "pronunciation": "バス ドゥライヴァ"
+  },
+  {
+    "section": 14,
+    "no": 382,
+    "chapter": "[仕事]",
+    "chapterNo": "⑩",
+    "english": "baker",
+    "japanese": "パン屋の店主",
+    "pronunciation": "ベイカァ"
+  },
+  {
+    "section": 14,
+    "no": 383,
+    "chapter": "[仕事]",
+    "chapterNo": "⑪",
+    "english": "florist",
+    "japanese": "生花店の店主",
+    "pronunciation": "フロリスト"
+  },
+  {
+    "section": 14,
+    "no": 384,
+    "chapter": "[仕事]",
+    "chapterNo": "⑫",
+    "english": "cook",
+    "japanese": "料理人、コック",
+    "pronunciation": "クック"
+  },
+  {
+    "section": 14,
+    "no": 385,
+    "chapter": "[仕事]",
+    "chapterNo": "⑬",
+    "english": "farmer",
+    "japanese": "農場経営者",
+    "pronunciation": "ファーマー"
+  },
+  {
+    "section": 14,
+    "no": 386,
+    "chapter": "[仕事]",
+    "chapterNo": "⑭",
+    "english": "artist",
+    "japanese": "芸術家",
+    "pronunciation": "アーティスト"
+  },
+  {
+    "section": 14,
+    "no": 387,
+    "chapter": "[仕事]",
+    "chapterNo": "⑮",
+    "english": "astronaut",
+    "japanese": "宇宙飛行士",
+    "pronunciation": "アストゥラノート"
+  },
+  {
+    "section": 14,
+    "no": 388,
+    "chapter": "[仕事]",
+    "chapterNo": "⑯",
+    "english": "vet",
+    "japanese": "獣医師",
+    "pronunciation": "ヴェット"
+  },
+  {
+    "section": 14,
+    "no": 389,
+    "chapter": "[仕事]",
+    "chapterNo": "⑰",
+    "english": "zookeeper",
+    "japanese": "動物園の飼育員",
+    "pronunciation": "ズーキーパァ"
+  },
+  {
+    "section": 14,
+    "no": 390,
+    "chapter": "[仕事]",
+    "chapterNo": "⑱",
+    "english": "soccer player",
+    "japanese": "サッカー選手",
+    "pronunciation": "サッカァ プレイヤァ"
+  },
+  {
+    "section": 14,
+    "no": 391,
+    "chapter": "[仕事]",
+    "chapterNo": "⑲",
+    "english": "baseball player",
+    "japanese": "野球選手",
+    "pronunciation": "ベイスボール プレイヤァ"
+  },
+  {
+    "section": 14,
+    "no": 392,
+    "chapter": "[仕事]",
+    "chapterNo": "⑳",
+    "english": "figure skater",
+    "japanese": "フィギュアスケート選手",
+    "pronunciation": "フィギュァ スケイタァ"
+  },
+  {
+    "section": 14,
+    "no": 393,
+    "chapter": "[仕事]",
+    "chapterNo": "㉑",
+    "english": "singer",
+    "japanese": "歌手",
+    "pronunciation": "スィンガァ"
+  },
+  {
+    "section": 14,
+    "no": 394,
+    "chapter": "[仕事]",
+    "chapterNo": "㉒",
+    "english": "comedian",
+    "japanese": "コメディアン",
+    "pronunciation": "コミーディアン"
+  },
+  {
+    "section": 14,
+    "no": 395,
+    "chapter": "[仕事]",
+    "chapterNo": "㉓",
+    "english": "hero",
+    "japanese": "英雄",
+    "pronunciation": "ヒーロゥ"
+  },
+  {
+    "section": 14,
+    "no": 396,
+    "chapter": "[仕事]",
+    "chapterNo": "㉔",
+    "english": "king",
+    "japanese": "王様",
+    "pronunciation": "キング"
+  },
+  {
+    "section": 14,
+    "no": 397,
+    "chapter": "[仕事]",
+    "chapterNo": "㉕",
+    "english": "queen",
+    "japanese": "女王",
+    "pronunciation": "クウィーン"
+  },
+  {
+    "section": 15,
+    "no": 398,
+    "chapter": "[施設]",
+    "chapterNo": "①",
+    "english": "house",
+    "japanese": "家",
+    "pronunciation": "ハウス"
+  },
+  {
+    "section": 15,
+    "no": 399,
+    "chapter": "[施設]",
+    "chapterNo": "②",
+    "english": "hospital",
+    "japanese": "病院",
+    "pronunciation": "ハスピトゥル"
+  },
+  {
+    "section": 15,
+    "no": 400,
+    "chapter": "[施設]",
+    "chapterNo": "③",
+    "english": "police station",
+    "japanese": "警察署",
+    "pronunciation": "ポリース ステイション"
+  },
+  {
+    "section": 15,
+    "no": 401,
+    "chapter": "[施設]",
+    "chapterNo": "④",
+    "english": "fire station",
+    "japanese": "消防署",
+    "pronunciation": "ファイア ステイション"
+  },
+  {
+    "section": 15,
+    "no": 402,
+    "chapter": "[施設]",
+    "chapterNo": "⑤",
+    "english": "post office",
+    "japanese": "郵便局",
+    "pronunciation": "ポウスト アフィス"
+  },
+  {
+    "section": 15,
+    "no": 403,
+    "chapter": "[施設]",
+    "chapterNo": "⑥",
+    "english": "postbox",
+    "japanese": "郵便ポスト",
+    "pronunciation": "ポウストボックス"
+  },
+  {
+    "section": 15,
+    "no": 404,
+    "chapter": "[施設]",
+    "chapterNo": "⑦",
+    "english": "station",
+    "japanese": "駅",
+    "pronunciation": "ステイション"
+  },
+  {
+    "section": 15,
+    "no": 405,
+    "chapter": "[施設]",
+    "chapterNo": "⑧",
+    "english": "park",
+    "japanese": "公園",
+    "pronunciation": "パーク"
+  },
+  {
+    "section": 15,
+    "no": 406,
+    "chapter": "[施設]",
+    "chapterNo": "⑨",
+    "english": "street",
+    "japanese": "通り、道",
+    "pronunciation": "ストゥリート"
+  },
+  {
+    "section": 15,
+    "no": 407,
+    "chapter": "[施設]",
+    "chapterNo": "⑩",
+    "english": "library",
+    "japanese": "図書館、図書室",
+    "pronunciation": "ライブラリィ"
+  },
+  {
+    "section": 15,
+    "no": 408,
+    "chapter": "[施設]",
+    "chapterNo": "⑪",
+    "english": "museum",
+    "japanese": "博物館、美術館",
+    "pronunciation": "ミューズィアム"
+  },
+  {
+    "section": 15,
+    "no": 409,
+    "chapter": "[施設]",
+    "chapterNo": "⑫",
+    "english": "zoo",
+    "japanese": "動物園",
+    "pronunciation": "ズー"
+  },
+  {
+    "section": 15,
+    "no": 410,
+    "chapter": "[施設]",
+    "chapterNo": "⑬",
+    "english": "aquarium",
+    "japanese": "水族館",
+    "pronunciation": "アクウェイリアム"
+  },
+  {
+    "section": 15,
+    "no": 411,
+    "chapter": "[施設]",
+    "chapterNo": "⑭",
+    "english": "amusement park",
+    "japanese": "遊園地",
+    "pronunciation": "アミューズメント パーク"
+  },
+  {
+    "section": 15,
+    "no": 412,
+    "chapter": "[施設]",
+    "chapterNo": "⑮",
+    "english": "convenience store",
+    "japanese": "コンビニ",
+    "pronunciation": "コンヴィーニエンス ストァ"
+  },
+  {
+    "section": 15,
+    "no": 413,
+    "chapter": "[施設]",
+    "chapterNo": "⑯",
+    "english": "supermarket",
+    "japanese": "スーパーマーケット",
+    "pronunciation": "スーパーマーキット"
+  },
+  {
+    "section": 15,
+    "no": 414,
+    "chapter": "[施設]",
+    "chapterNo": "⑰",
+    "english": "department store",
+    "japanese": "デパート",
+    "pronunciation": "ディパートゥメント ストァ"
+  },
+  {
+    "section": 15,
+    "no": 415,
+    "chapter": "[施設]",
+    "chapterNo": "⑱",
+    "english": "restaurant",
+    "japanese": "レストラン",
+    "pronunciation": "レスタラント"
+  },
+  {
+    "section": 15,
+    "no": 416,
+    "chapter": "[施設]",
+    "chapterNo": "⑲",
+    "english": "bookstore",
+    "japanese": "書店",
+    "pronunciation": "ブックストァ"
+  },
+  {
+    "section": 15,
+    "no": 417,
+    "chapter": "[施設]",
+    "chapterNo": "⑳",
+    "english": "flower shop",
+    "japanese": "生花店",
+    "pronunciation": "フラウア シャップ"
+  },
+  {
+    "section": 15,
+    "no": 418,
+    "chapter": "[施設]",
+    "chapterNo": "㉑",
+    "english": "gas station",
+    "japanese": "ガソリンスタンド",
+    "pronunciation": "ギャス ステイション"
+  },
+  {
+    "section": 15,
+    "no": 419,
+    "chapter": "[施設]",
+    "chapterNo": "㉒",
+    "english": "shrine",
+    "japanese": "神社",
+    "pronunciation": "シュライン"
+  },
+  {
+    "section": 15,
+    "no": 420,
+    "chapter": "[施設]",
+    "chapterNo": "㉓",
+    "english": "temple",
+    "japanese": "寺",
+    "pronunciation": "テンプル"
+  },
+  {
+    "section": 15,
+    "no": 421,
+    "chapter": "[施設]",
+    "chapterNo": "㉔",
+    "english": "castle",
+    "japanese": "城",
+    "pronunciation": "キャッスル"
+  },
+  {
+    "section": 16,
+    "no": 422,
+    "chapter": "[自然]",
+    "chapterNo": "①",
+    "english": "sun",
+    "japanese": "太陽",
+    "pronunciation": "サン"
+  },
+  {
+    "section": 16,
+    "no": 423,
+    "chapter": "[自然]",
+    "chapterNo": "②",
+    "english": "river",
+    "japanese": "川",
+    "pronunciation": "リヴァ"
+  },
+  {
+    "section": 16,
+    "no": 424,
+    "chapter": "[自然]",
+    "chapterNo": "③",
+    "english": "sea",
+    "japanese": "海",
+    "pronunciation": "スィー"
+  },
+  {
+    "section": 16,
+    "no": 425,
+    "chapter": "[自然]",
+    "chapterNo": "④",
+    "english": "beach",
+    "japanese": "浜辺",
+    "pronunciation": "ビーチ"
+  },
+  {
+    "section": 16,
+    "no": 426,
+    "chapter": "[自然]",
+    "chapterNo": "⑤",
+    "english": "lake",
+    "japanese": "湖",
+    "pronunciation": "レイク"
+  },
+  {
+    "section": 16,
+    "no": 427,
+    "chapter": "[自然]",
+    "chapterNo": "⑥",
+    "english": "mountain",
+    "japanese": "山",
+    "pronunciation": "マウンテン"
+  },
+  {
+    "section": 16,
+    "no": 428,
+    "chapter": "[自然]",
+    "chapterNo": "⑦",
+    "english": "tree",
+    "japanese": "木",
+    "pronunciation": "トゥリー"
+  },
+  {
+    "section": 16,
+    "no": 429,
+    "chapter": "[自然]",
+    "chapterNo": "⑧",
+    "english": "flower",
+    "japanese": "花",
+    "pronunciation": "フラウア"
+  },
+  {
+    "section": 16,
+    "no": 430,
+    "chapter": "[自然]",
+    "chapterNo": "⑨",
+    "english": "rainbow",
+    "japanese": "にじ",
+    "pronunciation": "レインボゥ"
+  },
+  {
+    "section": 17,
+    "no": 431,
+    "chapter": "[生活]",
+    "chapterNo": "①",
+    "english": "birthday",
+    "japanese": "誕生日",
+    "pronunciation": "バースディ"
+  },
+  {
+    "section": 17,
+    "no": 432,
+    "chapter": "[生活]",
+    "chapterNo": "②",
+    "english": "New Year’s Day",
+    "japanese": "元日",
+    "pronunciation": "ニュー イヤァーズ デイ"
+  },
+  {
+    "section": 17,
+    "no": 433,
+    "chapter": "[生活]",
+    "chapterNo": "③",
+    "english": "New Year’s Eve",
+    "japanese": "大みそか",
+    "pronunciation": "ニュー イヤァーズ イーヴ"
+  },
+  {
+    "section": 17,
+    "no": 434,
+    "chapter": "[生活]",
+    "chapterNo": "④",
+    "english": "festival",
+    "japanese": "祭り",
+    "pronunciation": "フェスティヴァル"
+  },
+  {
+    "section": 17,
+    "no": 435,
+    "chapter": "[生活]",
+    "chapterNo": "⑤",
+    "english": "Snow Festival",
+    "japanese": "雪まつり",
+    "pronunciation": "スノウ フェスティヴァル"
+  },
+  {
+    "section": 17,
+    "no": 436,
+    "chapter": "[生活]",
+    "chapterNo": "⑥",
+    "english": "Star Festival",
+    "japanese": "七夕",
+    "pronunciation": "スター フェスティヴァル"
+  },
+  {
+    "section": 17,
+    "no": 437,
+    "chapter": "[生活]",
+    "chapterNo": "⑦",
+    "english": "Children’s Day",
+    "japanese": "子供の日",
+    "pronunciation": "チルドゥレンズ デイ"
+  },
+  {
+    "section": 17,
+    "no": 438,
+    "chapter": "[生活]",
+    "chapterNo": "⑧",
+    "english": "Doll’s Festival",
+    "japanese": "ひな祭り",
+    "pronunciation": "ダールズ フェスティヴァル"
+  },
+  {
+    "section": 17,
+    "no": 439,
+    "chapter": "[生活]",
+    "chapterNo": "⑨",
+    "english": "bus",
+    "japanese": "バス",
+    "pronunciation": "バス"
+  },
+  {
+    "section": 17,
+    "no": 440,
+    "chapter": "[生活]",
+    "chapterNo": "⑩",
+    "english": "jet",
+    "japanese": "ジェット機",
+    "pronunciation": "ジェット"
+  },
+  {
+    "section": 17,
+    "no": 441,
+    "chapter": "[生活]",
+    "chapterNo": "⑪",
+    "english": "taxi",
+    "japanese": "タクシー",
+    "pronunciation": "タクスィ"
+  },
+  {
+    "section": 17,
+    "no": 442,
+    "chapter": "[生活]",
+    "chapterNo": "⑫",
+    "english": "bicycle",
+    "japanese": "自転車",
+    "pronunciation": "バイシクル"
+  },
+  {
+    "section": 17,
+    "no": 443,
+    "chapter": "[生活]",
+    "chapterNo": "⑬",
+    "english": "unicycle",
+    "japanese": "一輪車",
+    "pronunciation": "ユニサイクル"
+  },
+  {
+    "section": 17,
+    "no": 444,
+    "chapter": "[生活]",
+    "chapterNo": "⑭",
+    "english": "wheelchair",
+    "japanese": "車椅子",
+    "pronunciation": "ウィールチェア"
+  },
+  {
+    "section": 17,
+    "no": 445,
+    "chapter": "[生活]",
+    "chapterNo": "⑮",
+    "english": "desk",
+    "japanese": "机",
+    "pronunciation": "デスク"
+  },
+  {
+    "section": 17,
+    "no": 446,
+    "chapter": "[生活]",
+    "chapterNo": "⑯",
+    "english": "table",
+    "japanese": "テーブル",
+    "pronunciation": "テイブル"
+  },
+  {
+    "section": 17,
+    "no": 447,
+    "chapter": "[生活]",
+    "chapterNo": "⑰",
+    "english": "chair",
+    "japanese": "椅子",
+    "pronunciation": "チェア"
+  },
+  {
+    "section": 17,
+    "no": 448,
+    "chapter": "[生活]",
+    "chapterNo": "⑱",
+    "english": "bed",
+    "japanese": "ベッド",
+    "pronunciation": "ベッド"
+  },
+  {
+    "section": 17,
+    "no": 449,
+    "chapter": "[生活]",
+    "chapterNo": "⑲",
+    "english": "TV",
+    "japanese": "テレビ",
+    "pronunciation": "ティーヴィー"
+  },
+  {
+    "section": 17,
+    "no": 450,
+    "chapter": "[生活]",
+    "chapterNo": "⑳",
+    "english": "bath",
+    "japanese": "風呂",
+    "pronunciation": "バス"
+  },
+  {
+    "section": 17,
+    "no": 451,
+    "chapter": "[生活]",
+    "chapterNo": "㉑",
+    "english": "cap",
+    "japanese": "（ふちのない）帽子",
+    "pronunciation": "キャプ"
+  },
+  {
+    "section": 17,
+    "no": 452,
+    "chapter": "[生活]",
+    "chapterNo": "㉒",
+    "english": "hat",
+    "japanese": "（ふちのある）帽子",
+    "pronunciation": "ハット"
+  },
+  {
+    "section": 17,
+    "no": 453,
+    "chapter": "[生活]",
+    "chapterNo": "㉓",
+    "english": "gloves",
+    "japanese": "手袋",
+    "pronunciation": "グラヴズ"
+  },
+  {
+    "section": 17,
+    "no": 454,
+    "chapter": "[生活]",
+    "chapterNo": "㉔",
+    "english": "shirt",
+    "japanese": "シャツ",
+    "pronunciation": "シャート"
+  },
+  {
+    "section": 17,
+    "no": 455,
+    "chapter": "[生活]",
+    "chapterNo": "㉕",
+    "english": "T-shirt",
+    "japanese": "Ｔシャツ",
+    "pronunciation": "ティー シャート"
+  },
+  {
+    "section": 17,
+    "no": 456,
+    "chapter": "[生活]",
+    "chapterNo": "㉖",
+    "english": "sweater",
+    "japanese": "セーター",
+    "pronunciation": "スウェタァ"
+  },
+  {
+    "section": 17,
+    "no": 457,
+    "chapter": "[生活]",
+    "chapterNo": "㉗",
+    "english": "vest",
+    "japanese": "ベスト",
+    "pronunciation": "ヴェスト"
+  },
+  {
+    "section": 17,
+    "no": 458,
+    "chapter": "[生活]",
+    "chapterNo": "㉘",
+    "english": "pants",
+    "japanese": "ズボン",
+    "pronunciation": "パンツ"
+  },
+  {
+    "section": 17,
+    "no": 459,
+    "chapter": "[生活]",
+    "chapterNo": "㉙",
+    "english": "shorts",
+    "japanese": "半ズボン",
+    "pronunciation": "ショーツ"
+  },
+  {
+    "section": 17,
+    "no": 460,
+    "chapter": "[生活]",
+    "chapterNo": "㉚",
+    "english": "boots",
+    "japanese": "ブーツ",
+    "pronunciation": "ブーツ"
+  },
+  {
+    "section": 17,
+    "no": 461,
+    "chapter": "[生活]",
+    "chapterNo": "㉛",
+    "english": "box",
+    "japanese": "箱",
+    "pronunciation": "ボックス"
+  },
+  {
+    "section": 17,
+    "no": 462,
+    "chapter": "[生活]",
+    "chapterNo": "㉜",
+    "english": "book",
+    "japanese": "本",
+    "pronunciation": "ブック"
+  },
+  {
+    "section": 17,
+    "no": 463,
+    "chapter": "[生活]",
+    "chapterNo": "㉝",
+    "english": "bag",
+    "japanese": "かばん",
+    "pronunciation": "バッグ"
+  },
+  {
+    "section": 17,
+    "no": 464,
+    "chapter": "[生活]",
+    "chapterNo": "㉞",
+    "english": "umbrella",
+    "japanese": "かさ",
+    "pronunciation": "アンブレラ"
+  },
+  {
+    "section": 17,
+    "no": 465,
+    "chapter": "[生活]",
+    "chapterNo": "㉟",
+    "english": "clock",
+    "japanese": "時計",
+    "pronunciation": "クラック"
+  },
+  {
+    "section": 17,
+    "no": 466,
+    "chapter": "[生活]",
+    "chapterNo": "㊱",
+    "english": "watch",
+    "japanese": "腕時計",
+    "pronunciation": "ワッチ"
+  },
+  {
+    "section": 17,
+    "no": 467,
+    "chapter": "[生活]",
+    "chapterNo": "㊲",
+    "english": "telephone",
+    "japanese": "電話",
+    "pronunciation": "テレフォウン"
+  },
+  {
+    "section": 17,
+    "no": 468,
+    "chapter": "[生活]",
+    "chapterNo": "㊳",
+    "english": "computer",
+    "japanese": "コンピューター",
+    "pronunciation": "コンピュータァ"
+  },
+  {
+    "section": 17,
+    "no": 469,
+    "chapter": "[生活]",
+    "chapterNo": "㊴",
+    "english": "cup",
+    "japanese": "茶わん、カップ",
+    "pronunciation": "カップ"
+  },
+  {
+    "section": 17,
+    "no": 470,
+    "chapter": "[生活]",
+    "chapterNo": "㊵",
+    "english": "dish",
+    "japanese": "皿",
+    "pronunciation": "ディッシュ"
+  },
+  {
+    "section": 17,
+    "no": 471,
+    "chapter": "[生活]",
+    "chapterNo": "㊶",
+    "english": "lunch box",
+    "japanese": "お弁当箱",
+    "pronunciation": "ランチ ボックス"
+  },
+  {
+    "section": 17,
+    "no": 472,
+    "chapter": "[生活]",
+    "chapterNo": "㊷",
+    "english": "calendar",
+    "japanese": "カレンダー",
+    "pronunciation": "キャレンダァ"
+  },
+  {
+    "section": 17,
+    "no": 473,
+    "chapter": "[生活]",
+    "chapterNo": "㊸",
+    "english": "fan",
+    "japanese": "うちわ",
+    "pronunciation": "ファン"
+  },
+  {
+    "section": 17,
+    "no": 474,
+    "chapter": "[生活]",
+    "chapterNo": "㊹",
+    "english": "newspaper",
+    "japanese": "新聞",
+    "pronunciation": "ニューズペイパァ"
+  },
+  {
+    "section": 17,
+    "no": 475,
+    "chapter": "[生活]",
+    "chapterNo": "㊺",
+    "english": "garbage",
+    "japanese": "ゴミ",
+    "pronunciation": "ガーベッジ"
+  },
+  {
+    "section": 17,
+    "no": 476,
+    "chapter": "[生活]",
+    "chapterNo": "㊻",
+    "english": "card",
+    "japanese": "カード",
+    "pronunciation": "カード"
+  },
+  {
+    "section": 17,
+    "no": 477,
+    "chapter": "[生活]",
+    "chapterNo": "㊼",
+    "english": "fireworks",
+    "japanese": "花火",
+    "pronunciation": "ファイアワークス"
+  },
+  {
+    "section": 17,
+    "no": 478,
+    "chapter": "[生活]",
+    "chapterNo": "㊽",
+    "english": "net",
+    "japanese": "ネット",
+    "pronunciation": "ネット"
+  },
+  {
+    "section": 17,
+    "no": 479,
+    "chapter": "[生活]",
+    "chapterNo": "㊾",
+    "english": "treasure",
+    "japanese": "宝物",
+    "pronunciation": "トゥレジャー"
+  },
+  {
+    "section": 17,
+    "no": 480,
+    "chapter": "[生活]",
+    "chapterNo": "㊿",
+    "english": "homework",
+    "japanese": "宿題",
+    "pronunciation": "ホームワーク"
+  },
+  {
+    "section": 17,
+    "no": 481,
+    "chapter": "[生活]",
+    "chapterNo": "-51",
+    "english": "TV program",
+    "japanese": "テレビ番組",
+    "pronunciation": "ティーヴィー プログラム"
+  },
+  {
+    "section": 17,
+    "no": 482,
+    "chapter": "[生活]",
+    "chapterNo": "-52",
+    "english": "morning",
+    "japanese": "朝、午前",
+    "pronunciation": "モーニング"
+  },
+  {
+    "section": 17,
+    "no": 483,
+    "chapter": "[生活]",
+    "chapterNo": "-53",
+    "english": "afternoon",
+    "japanese": "午後",
+    "pronunciation": "アーフタヌーン"
+  },
+  {
+    "section": 17,
+    "no": 484,
+    "chapter": "[生活]",
+    "chapterNo": "-54",
+    "english": "night",
+    "japanese": "夜",
+    "pronunciation": "ナイト"
+  },
+  {
+    "section": 17,
+    "no": 485,
+    "chapter": "[生活]",
+    "chapterNo": "-55",
+    "english": "today",
+    "japanese": "今日",
+    "pronunciation": "トゥデイ"
+  },
+  {
+    "section": 17,
+    "no": 486,
+    "chapter": "[生活]",
+    "chapterNo": "-56",
+    "english": "tomorrow",
+    "japanese": "明日",
+    "pronunciation": "トゥモロウ"
+  },
+  {
+    "section": 17,
+    "no": 487,
+    "chapter": "[生活]",
+    "chapterNo": "-57",
+    "english": "right",
+    "japanese": "右、右へ",
+    "pronunciation": "ライト"
+  },
+  {
+    "section": 17,
+    "no": 488,
+    "chapter": "[生活]",
+    "chapterNo": "-58",
+    "english": "left",
+    "japanese": "左、左へ",
+    "pronunciation": "レフト"
+  },
+  {
+    "section": 18,
+    "no": 489,
+    "chapter": "[動詞]",
+    "chapterNo": "①",
+    "english": "is",
+    "japanese": "～です",
+    "pronunciation": "イズ"
+  },
+  {
+    "section": 18,
+    "no": 490,
+    "chapter": "[動詞]",
+    "chapterNo": "②",
+    "english": "am",
+    "japanese": "～です",
+    "pronunciation": "アム"
+  },
+  {
+    "section": 18,
+    "no": 491,
+    "chapter": "[動詞]",
+    "chapterNo": "③",
+    "english": "are",
+    "japanese": "～です",
+    "pronunciation": "アー"
+  },
+  {
+    "section": 18,
+    "no": 492,
+    "chapter": "[動詞]",
+    "chapterNo": "④",
+    "english": "do",
+    "japanese": "～する",
+    "pronunciation": "ドゥ"
+  },
+  {
+    "section": 18,
+    "no": 493,
+    "chapter": "[動詞]",
+    "chapterNo": "⑤",
+    "english": "does",
+    "japanese": "～する",
+    "pronunciation": "ダズ"
+  },
+  {
+    "section": 18,
+    "no": 494,
+    "chapter": "[動詞]",
+    "chapterNo": "⑥",
+    "english": "speak",
+    "japanese": "話す",
+    "pronunciation": "スピーク"
+  },
+  {
+    "section": 18,
+    "no": 495,
+    "chapter": "[動詞]",
+    "chapterNo": "⑦",
+    "english": "read",
+    "japanese": "読む",
+    "pronunciation": "リード"
+  },
+  {
+    "section": 18,
+    "no": 496,
+    "chapter": "[動詞]",
+    "chapterNo": "⑧",
+    "english": "study",
+    "japanese": "勉強する",
+    "pronunciation": "スタディ"
+  },
+  {
+    "section": 18,
+    "no": 497,
+    "chapter": "[動詞]",
+    "chapterNo": "⑨",
+    "english": "like",
+    "japanese": "好きだ",
+    "pronunciation": "ライク"
+  },
+  {
+    "section": 18,
+    "no": 498,
+    "chapter": "[動詞]",
+    "chapterNo": "⑩",
+    "english": "want",
+    "japanese": "ほしい",
+    "pronunciation": "ウァント"
+  },
+  {
+    "section": 18,
+    "no": 499,
+    "chapter": "[動詞]",
+    "chapterNo": "⑪",
+    "english": "look",
+    "japanese": "見る",
+    "pronunciation": "ルック"
+  },
+  {
+    "section": 18,
+    "no": 500,
+    "chapter": "[動詞]",
+    "chapterNo": "⑫",
+    "english": "walk",
+    "japanese": "歩く・散歩させる",
+    "pronunciation": "ウォーク"
+  },
+  {
+    "section": 18,
+    "no": 501,
+    "chapter": "[動詞]",
+    "chapterNo": "⑬",
+    "english": "run",
+    "japanese": "走る",
+    "pronunciation": "ラン"
+  },
+  {
+    "section": 18,
+    "no": 502,
+    "chapter": "[動詞]",
+    "chapterNo": "⑭",
+    "english": "eat",
+    "japanese": "食べる",
+    "pronunciation": "イート"
+  },
+  {
+    "section": 18,
+    "no": 503,
+    "chapter": "[動詞]",
+    "chapterNo": "⑮",
+    "english": "drink",
+    "japanese": "飲む",
+    "pronunciation": "ドゥリンク"
+  },
+  {
+    "section": 18,
+    "no": 504,
+    "chapter": "[動詞]",
+    "chapterNo": "⑯",
+    "english": "sing",
+    "japanese": "歌う",
+    "pronunciation": "スィング"
+  },
+  {
+    "section": 18,
+    "no": 505,
+    "chapter": "[動詞]",
+    "chapterNo": "⑰",
+    "english": "jump",
+    "japanese": "ジャンプする",
+    "pronunciation": "ジャンプ"
+  },
+  {
+    "section": 18,
+    "no": 506,
+    "chapter": "[動詞]",
+    "chapterNo": "⑱",
+    "english": "dance",
+    "japanese": "おどる",
+    "pronunciation": "ダンス"
+  },
+  {
+    "section": 18,
+    "no": 507,
+    "chapter": "[動詞]",
+    "chapterNo": "⑲",
+    "english": "stop",
+    "japanese": "止まる",
+    "pronunciation": "スタップ"
+  },
+  {
+    "section": 18,
+    "no": 508,
+    "chapter": "[動詞]",
+    "chapterNo": "⑳",
+    "english": "buy",
+    "japanese": "買う",
+    "pronunciation": "バイ"
+  },
+  {
+    "section": 18,
+    "no": 509,
+    "chapter": "[動詞]",
+    "chapterNo": "㉑",
+    "english": "see",
+    "japanese": "見える、（人に）会う",
+    "pronunciation": "スィー"
+  },
+  {
+    "section": 18,
+    "no": 510,
+    "chapter": "[動詞]",
+    "chapterNo": "㉒",
+    "english": "cook",
+    "japanese": "料理する",
+    "pronunciation": "クック"
+  },
+  {
+    "section": 18,
+    "no": 511,
+    "chapter": "[動詞]",
+    "chapterNo": "㉓",
+    "english": "watch",
+    "japanese": "（じっと）見る",
+    "pronunciation": "ワッチ"
+  },
+  {
+    "section": 18,
+    "no": 512,
+    "chapter": "[動詞]",
+    "chapterNo": "㉔",
+    "english": "teach",
+    "japanese": "教える",
+    "pronunciation": "ティーチ"
+  },
+  {
+    "section": 18,
+    "no": 513,
+    "chapter": "[動詞]",
+    "chapterNo": "㉕",
+    "english": "meet",
+    "japanese": "会う",
+    "pronunciation": "ミート"
+  },
+  {
+    "section": 18,
+    "no": 514,
+    "chapter": "[動詞]",
+    "chapterNo": "㉖",
+    "english": "play",
+    "japanese": "（スポーツを）する、演奏する",
+    "pronunciation": "プレイ"
+  },
+  {
+    "section": 18,
+    "no": 515,
+    "chapter": "[動詞]",
+    "chapterNo": "㉗",
+    "english": "get",
+    "japanese": "手に入れる",
+    "pronunciation": "ゲット"
+  },
+  {
+    "section": 18,
+    "no": 516,
+    "chapter": "[動詞]",
+    "chapterNo": "㉘",
+    "english": "make",
+    "japanese": "作る",
+    "pronunciation": "メイク"
+  },
+  {
+    "section": 18,
+    "no": 517,
+    "chapter": "[動詞]",
+    "chapterNo": "㉙",
+    "english": "put",
+    "japanese": "置く",
+    "pronunciation": "プット"
+  },
+  {
+    "section": 18,
+    "no": 518,
+    "chapter": "[動詞]",
+    "chapterNo": "㉚",
+    "english": "sound",
+    "japanese": "～に聞こえる",
+    "pronunciation": "サウンド"
+  },
+  {
+    "section": 18,
+    "no": 519,
+    "chapter": "[動詞]",
+    "chapterNo": "㉛",
+    "english": "clean",
+    "japanese": "そうじする",
+    "pronunciation": "クリーン"
+  },
+  {
+    "section": 18,
+    "no": 520,
+    "chapter": "[動詞]",
+    "chapterNo": "㉜",
+    "english": "wash",
+    "japanese": "洗う",
+    "pronunciation": "ウォシュ"
+  },
+  {
+    "section": 18,
+    "no": 521,
+    "chapter": "[動詞]",
+    "chapterNo": "㉝",
+    "english": "leave",
+    "japanese": "去る、出発する",
+    "pronunciation": "リーヴ"
+  },
+  {
+    "section": 18,
+    "no": 522,
+    "chapter": "[動詞]",
+    "chapterNo": "㉞",
+    "english": "ride",
+    "japanese": "乗る",
+    "pronunciation": "ライド"
+  },
+  {
+    "section": 18,
+    "no": 523,
+    "chapter": "[動詞]",
+    "chapterNo": "㉟",
+    "english": "turn",
+    "japanese": "曲がる",
+    "pronunciation": "ターン"
+  },
+  {
+    "section": 18,
+    "no": 524,
+    "chapter": "[動詞]",
+    "chapterNo": "㊱",
+    "english": "check",
+    "japanese": "確認する",
+    "pronunciation": "チェック"
+  },
+  {
+    "section": 18,
+    "no": 525,
+    "chapter": "[動詞]",
+    "chapterNo": "㊲",
+    "english": "brush",
+    "japanese": "みがく",
+    "pronunciation": "ブラッシュ"
+  },
+  {
+    "section": 18,
+    "no": 526,
+    "chapter": "[動詞]",
+    "chapterNo": "㊳",
+    "english": "practice",
+    "japanese": "練習する",
+    "pronunciation": "プラクティス"
+  },
+  {
+    "section": 18,
+    "no": 527,
+    "chapter": "[動詞]",
+    "chapterNo": "㊴",
+    "english": "swim",
+    "japanese": "泳ぐ",
+    "pronunciation": "スウィム"
+  },
+  {
+    "section": 18,
+    "no": 528,
+    "chapter": "[動詞]",
+    "chapterNo": "㊵",
+    "english": "ski",
+    "japanese": "スキーをする",
+    "pronunciation": "スキー"
+  },
+  {
+    "section": 18,
+    "no": 529,
+    "chapter": "[動詞]",
+    "chapterNo": "㊶",
+    "english": "skate",
+    "japanese": "スケートをする",
+    "pronunciation": "スケイト"
+  },
+  {
+    "section": 19,
+    "no": 530,
+    "chapter": "[形容詞]",
+    "chapterNo": "①",
+    "english": "good",
+    "japanese": "よい、上手な",
+    "pronunciation": "グッド"
+  },
+  {
+    "section": 19,
+    "no": 531,
+    "chapter": "[形容詞]",
+    "chapterNo": "②",
+    "english": "fine",
+    "japanese": "けっこうな、元気な",
+    "pronunciation": "ファイン"
+  },
+  {
+    "section": 19,
+    "no": 532,
+    "chapter": "[形容詞]",
+    "chapterNo": "③",
+    "english": "nice",
+    "japanese": "すてきな",
+    "pronunciation": "ナイス"
+  },
+  {
+    "section": 19,
+    "no": 533,
+    "chapter": "[形容詞]",
+    "chapterNo": "④",
+    "english": "great",
+    "japanese": "すばらしい",
+    "pronunciation": "グレイト"
+  },
+  {
+    "section": 19,
+    "no": 534,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑤",
+    "english": "wonderful",
+    "japanese": "すばらしい",
+    "pronunciation": "ワンダフル"
+  },
+  {
+    "section": 19,
+    "no": 535,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑥",
+    "english": "fantastic",
+    "japanese": "すばらしい",
+    "pronunciation": "ファンタスティク"
+  },
+  {
+    "section": 19,
+    "no": 536,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑦",
+    "english": "big",
+    "japanese": "大きい",
+    "pronunciation": "ビッグ"
+  },
+  {
+    "section": 19,
+    "no": 537,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑧",
+    "english": "small",
+    "japanese": "小さい",
+    "pronunciation": "スモール"
+  },
+  {
+    "section": 19,
+    "no": 538,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑨",
+    "english": "long",
+    "japanese": "長い",
+    "pronunciation": "ロング"
+  },
+  {
+    "section": 19,
+    "no": 539,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑩",
+    "english": "short",
+    "japanese": "短い",
+    "pronunciation": "ショート"
+  },
+  {
+    "section": 19,
+    "no": 540,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑪",
+    "english": "high",
+    "japanese": "高い、高く",
+    "pronunciation": "ハイ"
+  },
+  {
+    "section": 19,
+    "no": 541,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑫",
+    "english": "hard",
+    "japanese": "難しい、一生けんめいに",
+    "pronunciation": "ハード"
+  },
+  {
+    "section": 19,
+    "no": 542,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑬",
+    "english": "soft",
+    "japanese": "やわらかい",
+    "pronunciation": "ソフト"
+  },
+  {
+    "section": 19,
+    "no": 543,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑭",
+    "english": "new",
+    "japanese": "新しい",
+    "pronunciation": "ニュー"
+  },
+  {
+    "section": 19,
+    "no": 544,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑮",
+    "english": "old",
+    "japanese": "古い",
+    "pronunciation": "オウルド"
+  },
+  {
+    "section": 19,
+    "no": 545,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑯",
+    "english": "many",
+    "japanese": "たくさんの",
+    "pronunciation": "メニィ"
+  },
+  {
+    "section": 19,
+    "no": 546,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑰",
+    "english": "much",
+    "japanese": "たくさんの",
+    "pronunciation": "マッチ"
+  },
+  {
+    "section": 19,
+    "no": 547,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑱",
+    "english": "special",
+    "japanese": "特別な",
+    "pronunciation": "スペシャル"
+  },
+  {
+    "section": 19,
+    "no": 548,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑲",
+    "english": "beautiful",
+    "japanese": "美しい",
+    "pronunciation": "ビューティフル"
+  },
+  {
+    "section": 19,
+    "no": 549,
+    "chapter": "[形容詞]",
+    "chapterNo": "⑳",
+    "english": "exciting",
+    "japanese": "わくわくさせる",
+    "pronunciation": "イクサイティング"
+  },
+  {
+    "section": 19,
+    "no": 550,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉑",
+    "english": "fun",
+    "japanese": "たのしい、おもしろい",
+    "pronunciation": "ファン"
+  },
+  {
+    "section": 19,
+    "no": 551,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉒",
+    "english": "hot",
+    "japanese": "暑い、熱い、からい",
+    "pronunciation": "ハット"
+  },
+  {
+    "section": 19,
+    "no": 552,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉓",
+    "english": "cold",
+    "japanese": "寒い、冷たい",
+    "pronunciation": "カウルド"
+  },
+  {
+    "section": 19,
+    "no": 553,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉔",
+    "english": "cool",
+    "japanese": "すずしい",
+    "pronunciation": "クール"
+  },
+  {
+    "section": 19,
+    "no": 554,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉕",
+    "english": "happy",
+    "japanese": "幸せな",
+    "pronunciation": "ハッピィ"
+  },
+  {
+    "section": 19,
+    "no": 555,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉖",
+    "english": "sorry",
+    "japanese": "すまないと思って",
+    "pronunciation": "ソリィ"
+  },
+  {
+    "section": 19,
+    "no": 556,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉗",
+    "english": "sad",
+    "japanese": "悲しい",
+    "pronunciation": "サッド"
+  },
+  {
+    "section": 19,
+    "no": 557,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉘",
+    "english": "sleepy",
+    "japanese": "ねむい",
+    "pronunciation": "スリーピィ"
+  },
+  {
+    "section": 19,
+    "no": 558,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉙",
+    "english": "tired",
+    "japanese": "つかれた",
+    "pronunciation": "タイアド"
+  },
+  {
+    "section": 19,
+    "no": 559,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉚",
+    "english": "hungry",
+    "japanese": "空腹の",
+    "pronunciation": "ハングリィ"
+  },
+  {
+    "section": 19,
+    "no": 560,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉛",
+    "english": "busy",
+    "japanese": "いそがしい",
+    "pronunciation": "ビィズィー"
+  },
+  {
+    "section": 19,
+    "no": 561,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉜",
+    "english": "kind",
+    "japanese": "親切な",
+    "pronunciation": "カインド"
+  },
+  {
+    "section": 19,
+    "no": 562,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉝",
+    "english": "friendly",
+    "japanese": "友好的な",
+    "pronunciation": "フレンドゥリィ"
+  },
+  {
+    "section": 19,
+    "no": 563,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉞",
+    "english": "gentle",
+    "japanese": "やさしい",
+    "pronunciation": "ジェントゥル"
+  },
+  {
+    "section": 19,
+    "no": 564,
+    "chapter": "[形容詞]",
+    "chapterNo": "㉟",
+    "english": "active",
+    "japanese": "活動的な",
+    "pronunciation": "アクティヴ"
+  },
+  {
+    "section": 19,
+    "no": 565,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊱",
+    "english": "brave",
+    "japanese": "勇かんな",
+    "pronunciation": "ブレイブ"
+  },
+  {
+    "section": 19,
+    "no": 566,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊲",
+    "english": "delicious",
+    "japanese": "とてもおいしい",
+    "pronunciation": "ディリシャス"
+  },
+  {
+    "section": 19,
+    "no": 567,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊳",
+    "english": "sweet",
+    "japanese": "あまい",
+    "pronunciation": "スウィート"
+  },
+  {
+    "section": 19,
+    "no": 568,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊴",
+    "english": "salty",
+    "japanese": "塩からい",
+    "pronunciation": "ソルティ"
+  },
+  {
+    "section": 19,
+    "no": 569,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊵",
+    "english": "sour",
+    "japanese": "すっぱい",
+    "pronunciation": "サウア"
+  },
+  {
+    "section": 19,
+    "no": 570,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊶",
+    "english": "bitter",
+    "japanese": "苦い",
+    "pronunciation": "ビタァ"
+  },
+  {
+    "section": 19,
+    "no": 571,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊷",
+    "english": "yummy",
+    "japanese": "おいしい、すばらしい",
+    "pronunciation": "ヤミィ"
+  },
+  {
+    "section": 19,
+    "no": 572,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊸",
+    "english": "cloudy",
+    "japanese": "くもりの",
+    "pronunciation": "クラウディ"
+  },
+  {
+    "section": 19,
+    "no": 573,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊹",
+    "english": "rainy",
+    "japanese": "雨降りの",
+    "pronunciation": "レイニィ"
+  },
+  {
+    "section": 19,
+    "no": 574,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊺",
+    "english": "snowy",
+    "japanese": "雪降りの",
+    "pronunciation": "スノウイ"
+  },
+  {
+    "section": 19,
+    "no": 575,
+    "chapter": "[形容詞]",
+    "chapterNo": "㊻",
+    "english": "sunny",
+    "japanese": "晴れた",
+    "pronunciation": "サニィ"
+  },
+  {
+    "section": 20,
+    "no": 576,
+    "chapter": "[副詞]",
+    "chapterNo": "①",
+    "english": "not",
+    "japanese": "～でない",
+    "pronunciation": "ナット"
+  },
+  {
+    "section": 20,
+    "no": 577,
+    "chapter": "[副詞]",
+    "chapterNo": "②",
+    "english": "up",
+    "japanese": "上へ",
+    "pronunciation": "アップ"
+  },
+  {
+    "section": 20,
+    "no": 578,
+    "chapter": "[副詞]",
+    "chapterNo": "③",
+    "english": "down",
+    "japanese": "下へ",
+    "pronunciation": "ダウン"
+  },
+  {
+    "section": 20,
+    "no": 579,
+    "chapter": "[副詞]",
+    "chapterNo": "④",
+    "english": "right",
+    "japanese": "右へ、右",
+    "pronunciation": "ライト"
+  },
+  {
+    "section": 20,
+    "no": 580,
+    "chapter": "[副詞]",
+    "chapterNo": "⑤",
+    "english": "left",
+    "japanese": "左へ、左",
+    "pronunciation": "レフト"
+  },
+  {
+    "section": 20,
+    "no": 581,
+    "chapter": "[副詞]",
+    "chapterNo": "⑥",
+    "english": "here",
+    "japanese": "ここで",
+    "pronunciation": "ヒヤ"
+  },
+  {
+    "section": 20,
+    "no": 582,
+    "chapter": "[副詞]",
+    "chapterNo": "⑦",
+    "english": "outside",
+    "japanese": "外で",
+    "pronunciation": "アウトサイド"
+  },
+  {
+    "section": 20,
+    "no": 583,
+    "chapter": "[副詞]",
+    "chapterNo": "⑧",
+    "english": "straight",
+    "japanese": "まっすぐに",
+    "pronunciation": "ストレイト"
+  },
+  {
+    "section": 20,
+    "no": 584,
+    "chapter": "[副詞]",
+    "chapterNo": "⑨",
+    "english": "very",
+    "japanese": "とても",
+    "pronunciation": "ヴェリィ"
+  },
+  {
+    "section": 20,
+    "no": 585,
+    "chapter": "[副詞]",
+    "chapterNo": "⑩",
+    "english": "well",
+    "japanese": "上手に、よく",
+    "pronunciation": "ウェル"
+  },
+  {
+    "section": 20,
+    "no": 586,
+    "chapter": "[副詞]",
+    "chapterNo": "⑪",
+    "english": "so",
+    "japanese": "そのように、とても",
+    "pronunciation": "ソゥ"
+  },
+  {
+    "section": 20,
+    "no": 587,
+    "chapter": "[副詞]",
+    "chapterNo": "⑫",
+    "english": "always",
+    "japanese": "いつも",
+    "pronunciation": "オルウェイズ"
+  },
+  {
+    "section": 20,
+    "no": 588,
+    "chapter": "[副詞]",
+    "chapterNo": "⑬",
+    "english": "usually",
+    "japanese": "ふつうは、たいていは",
+    "pronunciation": "ユージュアリィ"
+  },
+  {
+    "section": 20,
+    "no": 589,
+    "chapter": "[副詞]",
+    "chapterNo": "⑭",
+    "english": "sometimes",
+    "japanese": "ときどき",
+    "pronunciation": "サムタイムズ"
+  },
+  {
+    "section": 20,
+    "no": 590,
+    "chapter": "[副詞]",
+    "chapterNo": "⑮",
+    "english": "never",
+    "japanese": "決して～ない",
+    "pronunciation": "ネヴァ"
+  },
+  {
+    "section": 20,
+    "no": 591,
+    "chapter": "[副詞]",
+    "chapterNo": "⑯",
+    "english": "together",
+    "japanese": "一緒に",
+    "pronunciation": "トゥゲザァ"
+  },
+  {
+    "section": 20,
+    "no": 592,
+    "chapter": "[副詞]",
+    "chapterNo": "⑰",
+    "english": "when",
+    "japanese": "いつ",
+    "pronunciation": "ホウェン"
+  },
+  {
+    "section": 20,
+    "no": 593,
+    "chapter": "[副詞]",
+    "chapterNo": "⑱",
+    "english": "where",
+    "japanese": "どこに",
+    "pronunciation": "ホウェア"
+  },
+  {
+    "section": 20,
+    "no": 594,
+    "chapter": "[副詞]",
+    "chapterNo": "⑲",
+    "english": "how",
+    "japanese": "どのようにして",
+    "pronunciation": "ハウ"
+  },
+  {
+    "section": 20,
+    "no": 595,
+    "chapter": "[副詞]",
+    "chapterNo": "⑳",
+    "english": "why",
+    "japanese": "なぜ",
+    "pronunciation": "ホワイ"
+  },
+  {
+    "section": 20,
+    "no": 596,
+    "chapter": "[副詞]",
+    "chapterNo": "㉑",
+    "english": "then",
+    "japanese": "その時、それなら",
+    "pronunciation": "ゼン"
+  },
+  {
+    "section": 21,
+    "no": 597,
+    "chapter": "[前置詞]",
+    "chapterNo": "①",
+    "english": "for",
+    "japanese": "～のために",
+    "pronunciation": "フォァ"
+  },
+  {
+    "section": 21,
+    "no": 598,
+    "chapter": "[前置詞]",
+    "chapterNo": "②",
+    "english": "from",
+    "japanese": "～から",
+    "pronunciation": "フロム"
+  },
+  {
+    "section": 21,
+    "no": 599,
+    "chapter": "[前置詞]",
+    "chapterNo": "③",
+    "english": "in",
+    "japanese": "～の中に",
+    "pronunciation": "イン"
+  },
+  {
+    "section": 21,
+    "no": 600,
+    "chapter": "[前置詞]",
+    "chapterNo": "④",
+    "english": "on",
+    "japanese": "～の上に",
+    "pronunciation": "オン"
+  },
+  {
+    "section": 21,
+    "no": 601,
+    "chapter": "[前置詞]",
+    "chapterNo": "⑤",
+    "english": "under",
+    "japanese": "～の下に",
+    "pronunciation": "アンダァ"
+  },
+  {
+    "section": 21,
+    "no": 602,
+    "chapter": "[前置詞]",
+    "chapterNo": "⑥",
+    "english": "about",
+    "japanese": "～について、およそ、約",
+    "pronunciation": "アバウト"
+  },
+  {
+    "section": 21,
+    "no": 603,
+    "chapter": "[前置詞]",
+    "chapterNo": "⑦",
+    "english": "by",
+    "japanese": "～によって、～のそばに",
+    "pronunciation": "バイ"
+  },
+  {
+    "section": 22,
+    "no": 604,
+    "chapter": "[代名詞]",
+    "chapterNo": "①",
+    "english": "I",
+    "japanese": "私",
+    "pronunciation": "アイ"
+  },
+  {
+    "section": 22,
+    "no": 605,
+    "chapter": "[代名詞]",
+    "chapterNo": "②",
+    "english": "my",
+    "japanese": "私の",
+    "pronunciation": "マイ"
+  },
+  {
+    "section": 22,
+    "no": 606,
+    "chapter": "[代名詞]",
+    "chapterNo": "③",
+    "english": "me",
+    "japanese": "私を",
+    "pronunciation": "ミー"
+  },
+  {
+    "section": 22,
+    "no": 607,
+    "chapter": "[代名詞]",
+    "chapterNo": "④",
+    "english": "you",
+    "japanese": "あなた",
+    "pronunciation": "ユー"
+  },
+  {
+    "section": 22,
+    "no": 608,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑤",
+    "english": "your",
+    "japanese": "あなたの",
+    "pronunciation": "ユア"
+  },
+  {
+    "section": 22,
+    "no": 609,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑥",
+    "english": "you",
+    "japanese": "あなたを",
+    "pronunciation": "ユー"
+  },
+  {
+    "section": 22,
+    "no": 610,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑦",
+    "english": "we",
+    "japanese": "私たち",
+    "pronunciation": "ウィー"
+  },
+  {
+    "section": 22,
+    "no": 611,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑧",
+    "english": "our",
+    "japanese": "私たちの",
+    "pronunciation": "アワー"
+  },
+  {
+    "section": 22,
+    "no": 612,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑨",
+    "english": "us",
+    "japanese": "私たちを",
+    "pronunciation": "アス"
+  },
+  {
+    "section": 22,
+    "no": 613,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑩",
+    "english": "he",
+    "japanese": "彼",
+    "pronunciation": "ヒー"
+  },
+  {
+    "section": 22,
+    "no": 614,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑪",
+    "english": "his",
+    "japanese": "彼の",
+    "pronunciation": "ヒズ"
+  },
+  {
+    "section": 22,
+    "no": 615,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑫",
+    "english": "him",
+    "japanese": "彼を",
+    "pronunciation": "ヒム"
+  },
+  {
+    "section": 22,
+    "no": 616,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑬",
+    "english": "she",
+    "japanese": "彼女",
+    "pronunciation": "シー"
+  },
+  {
+    "section": 22,
+    "no": 617,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑭",
+    "english": "her",
+    "japanese": "彼女の",
+    "pronunciation": "ハー"
+  },
+  {
+    "section": 22,
+    "no": 618,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑮",
+    "english": "her",
+    "japanese": "彼女を",
+    "pronunciation": "ハー"
+  },
+  {
+    "section": 22,
+    "no": 619,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑯",
+    "english": "they",
+    "japanese": "彼ら",
+    "pronunciation": "ゼイ"
+  },
+  {
+    "section": 22,
+    "no": 620,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑰",
+    "english": "their",
+    "japanese": "彼らの",
+    "pronunciation": "ゼア"
+  },
+  {
+    "section": 22,
+    "no": 621,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑱",
+    "english": "them",
+    "japanese": "彼らを",
+    "pronunciation": "ゼム"
+  },
+  {
+    "section": 22,
+    "no": 622,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑲",
+    "english": "it",
+    "japanese": "それ",
+    "pronunciation": "イット"
+  },
+  {
+    "section": 22,
+    "no": 623,
+    "chapter": "[代名詞]",
+    "chapterNo": "⑳",
+    "english": "this",
+    "japanese": "これ",
+    "pronunciation": "ジス"
+  },
+  {
+    "section": 22,
+    "no": 624,
+    "chapter": "[代名詞]",
+    "chapterNo": "㉑",
+    "english": "that",
+    "japanese": "あれ",
+    "pronunciation": "ザット"
+  },
+  {
+    "section": 22,
+    "no": 625,
+    "chapter": "[代名詞]",
+    "chapterNo": "㉒",
+    "english": "what",
+    "japanese": "何",
+    "pronunciation": "ホワット"
+  },
+  {
+    "section": 22,
+    "no": 626,
+    "chapter": "[代名詞]",
+    "chapterNo": "㉓",
+    "english": "who",
+    "japanese": "誰",
+    "pronunciation": "フー"
+  },
+  {
+    "section": 23,
+    "no": 627,
+    "chapter": "[その他]",
+    "chapterNo": "①",
+    "english": "hi",
+    "japanese": "やあ",
+    "pronunciation": "ハイ"
+  },
+  {
+    "section": 23,
+    "no": 628,
+    "chapter": "[その他]",
+    "chapterNo": "②",
+    "english": "hello",
+    "japanese": "こんにちは",
+    "pronunciation": "ヘロゥ"
+  },
+  {
+    "section": 23,
+    "no": 629,
+    "chapter": "[その他]",
+    "chapterNo": "③",
+    "english": "yes",
+    "japanese": "そうです",
+    "pronunciation": "イェス"
+  },
+  {
+    "section": 23,
+    "no": 630,
+    "chapter": "[その他]",
+    "chapterNo": "④",
+    "english": "no",
+    "japanese": "いいえ",
+    "pronunciation": "ノゥ"
+  },
+  {
+    "section": 23,
+    "no": 631,
+    "chapter": "[その他]",
+    "chapterNo": "⑤",
+    "english": "oh",
+    "japanese": "おや",
+    "pronunciation": "オゥ"
+  },
+  {
+    "section": 23,
+    "no": 632,
+    "chapter": "[その他]",
+    "chapterNo": "⑥",
+    "english": "wow",
+    "japanese": "わあ！",
+    "pronunciation": "ワウ"
+  },
+  {
+    "section": 23,
+    "no": 633,
+    "chapter": "[その他]",
+    "chapterNo": "⑦",
+    "english": "well",
+    "japanese": "ええと",
+    "pronunciation": "ウェル"
+  },
+  {
+    "section": 23,
+    "no": 634,
+    "chapter": "[その他]",
+    "chapterNo": "⑧",
+    "english": "OK",
+    "japanese": "いいよ",
+    "pronunciation": "オウケイ"
+  },
+  {
+    "section": 23,
+    "no": 635,
+    "chapter": "[その他]",
+    "chapterNo": "⑨",
+    "english": "bye",
+    "japanese": "さようなら",
+    "pronunciation": "バイ"
+  },
+  {
+    "section": 23,
+    "no": 636,
+    "chapter": "[その他]",
+    "chapterNo": "⑩",
+    "english": "goodbye",
+    "japanese": "さようなら",
+    "pronunciation": "グッドバイ"
+  },
+  {
+    "section": 23,
+    "no": 637,
+    "chapter": "[その他]",
+    "chapterNo": "⑪",
+    "english": "let’s",
+    "japanese": "～しましょう",
+    "pronunciation": "レッツ"
+  },
+  {
+    "section": 23,
+    "no": 638,
+    "chapter": "[その他]",
+    "chapterNo": "⑫",
+    "english": "and",
+    "japanese": "～と…",
+    "pronunciation": "アンド"
+  },
+  {
+    "section": 23,
+    "no": 639,
+    "chapter": "[その他]",
+    "chapterNo": "⑬",
+    "english": "but",
+    "japanese": "しかし",
+    "pronunciation": "バット"
+  },
+  {
+    "section": 23,
+    "no": 640,
+    "chapter": "[その他]",
+    "chapterNo": "⑭",
+    "english": "can",
+    "japanese": "～できる",
+    "pronunciation": "キャン"
+  }
+]

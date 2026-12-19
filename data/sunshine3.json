@@ -1,0 +1,4817 @@
+[
+  {
+    "section": 1,
+    "no": 1,
+    "chapter": "[PROGRAM 1 Scenes 1]",
+    "chapterNo": "①",
+    "english": "schoolyard",
+    "japanese": "校庭",
+    "pronunciation": "スクールヤード"
+  },
+  {
+    "section": 1,
+    "no": 2,
+    "chapter": "[PROGRAM 1 Scenes 1]",
+    "chapterNo": "②",
+    "english": "suitcase",
+    "japanese": "スーツケース",
+    "pronunciation": "スーツケース"
+  },
+  {
+    "section": 1,
+    "no": 3,
+    "chapter": "[PROGRAM 1 Scenes 1]",
+    "chapterNo": "③",
+    "english": "someone",
+    "japanese": "だれか",
+    "pronunciation": "サムワン"
+  },
+  {
+    "section": 1,
+    "no": 4,
+    "chapter": "[PROGRAM 1 Scenes 1]",
+    "chapterNo": "④",
+    "english": "window",
+    "japanese": "窓、ショーウィンドー",
+    "pronunciation": "ウィンドウ"
+  },
+  {
+    "section": 1,
+    "no": 5,
+    "chapter": "[PROGRAM 1 Scenes 1]",
+    "chapterNo": "⑤",
+    "english": "chair",
+    "japanese": "いす",
+    "pronunciation": "チェア"
+  },
+  {
+    "section": 2,
+    "no": 6,
+    "chapter": "[PROGRAM 1 Scenes 2]",
+    "chapterNo": "①",
+    "english": "eel",
+    "japanese": "ウナギ",
+    "pronunciation": "イール"
+  },
+  {
+    "section": 2,
+    "no": 7,
+    "chapter": "[PROGRAM 1 Scenes 2]",
+    "chapterNo": "②",
+    "english": "musical instrument",
+    "japanese": "楽器",
+    "pronunciation": "ミュージカル インストゥルメント"
+  },
+  {
+    "section": 2,
+    "no": 8,
+    "chapter": "[PROGRAM 1 Scenes 2]",
+    "chapterNo": "③",
+    "english": "marathon",
+    "japanese": "マラソン",
+    "pronunciation": "マラソン"
+  },
+  {
+    "section": 2,
+    "no": 9,
+    "chapter": "[PROGRAM 1 Scenes 2]",
+    "chapterNo": "④",
+    "english": "run a marathon",
+    "japanese": "マラソンに出る",
+    "pronunciation": "ラン ア マラソン"
+  },
+  {
+    "section": 3,
+    "no": 10,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "①",
+    "english": "cream puff",
+    "japanese": "シュークリーム",
+    "pronunciation": "クリーム パフ"
+  },
+  {
+    "section": 3,
+    "no": 11,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "②",
+    "english": "so-so",
+    "japanese": "まあまあの、よくも悪くもない",
+    "pronunciation": "ソウ ソウ"
+  },
+  {
+    "section": 3,
+    "no": 12,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "③",
+    "english": "ever",
+    "japanese": "今までに",
+    "pronunciation": "エヴァー"
+  },
+  {
+    "section": 3,
+    "no": 13,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "④",
+    "english": "twice",
+    "japanese": "2回",
+    "pronunciation": "トワイス"
+  },
+  {
+    "section": 3,
+    "no": 14,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "⑤",
+    "english": "eaten",
+    "japanese": "eat の過去分詞",
+    "pronunciation": "イートゥン"
+  },
+  {
+    "section": 3,
+    "no": 15,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "⑥",
+    "english": "been",
+    "japanese": "be の過去分詞",
+    "pronunciation": "ビン"
+  },
+  {
+    "section": 3,
+    "no": 16,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "⑦",
+    "english": "I've",
+    "japanese": "I have の短縮形",
+    "pronunciation": "アイヴ"
+  },
+  {
+    "section": 3,
+    "no": 17,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "⑧",
+    "english": "haven't",
+    "japanese": "have not の短縮形",
+    "pronunciation": "ハヴント"
+  },
+  {
+    "section": 3,
+    "no": 18,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "⑨",
+    "english": "sell out ~",
+    "japanese": "～を売り切る、売りつくす",
+    "pronunciation": "セル アウト"
+  },
+  {
+    "section": 3,
+    "no": 19,
+    "chapter": "[PROGRAM 1 Scenes 3]",
+    "chapterNo": "⑩",
+    "english": "never",
+    "japanese": "一度も～ない、決して～ない",
+    "pronunciation": "ネヴァー"
+  },
+  {
+    "section": 4,
+    "no": 20,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "①",
+    "english": "noon",
+    "japanese": "正午",
+    "pronunciation": "ヌーン"
+  },
+  {
+    "section": 4,
+    "no": 21,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "②",
+    "english": "cherry blossom",
+    "japanese": "サクラの花",
+    "pronunciation": "チェリー ブラサム"
+  },
+  {
+    "section": 4,
+    "no": 22,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "③",
+    "english": "colorful",
+    "japanese": "カラフルな、色彩豊かな",
+    "pronunciation": "カラフル"
+  },
+  {
+    "section": 4,
+    "no": 23,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "④",
+    "english": "carrot",
+    "japanese": "ニンジン",
+    "pronunciation": "キャロット"
+  },
+  {
+    "section": 4,
+    "no": 24,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑤",
+    "english": "starving",
+    "japanese": "（死にそうなほど）おなかがすいて、餓死しそうな",
+    "pronunciation": "スターヴィン"
+  },
+  {
+    "section": 4,
+    "no": 25,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑥",
+    "english": "homemade",
+    "japanese": "自家製の",
+    "pronunciation": "ホウムメイド"
+  },
+  {
+    "section": 4,
+    "no": 26,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑦",
+    "english": "train",
+    "japanese": "列車",
+    "pronunciation": "トレイン"
+  },
+  {
+    "section": 4,
+    "no": 27,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑧",
+    "english": "travel",
+    "japanese": "旅行する",
+    "pronunciation": "トラヴァル"
+  },
+  {
+    "section": 4,
+    "no": 28,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑨",
+    "english": "variety",
+    "japanese": "種類、多様性",
+    "pronunciation": "ヴァライアティ"
+  },
+  {
+    "section": 4,
+    "no": 29,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑩",
+    "english": "cause",
+    "japanese": "原因",
+    "pronunciation": "コーズ"
+  },
+  {
+    "section": 4,
+    "no": 30,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑪",
+    "english": "food waste",
+    "japanese": "食品廃棄物",
+    "pronunciation": "フード ウェイスト"
+  },
+  {
+    "section": 4,
+    "no": 31,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑫",
+    "english": "chain",
+    "japanese": "チェーン（店）",
+    "pronunciation": "チェイン"
+  },
+  {
+    "section": 4,
+    "no": 32,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑬",
+    "english": "reduce",
+    "japanese": "減らす",
+    "pronunciation": "リデュース"
+  },
+  {
+    "section": 4,
+    "no": 33,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑭",
+    "english": "few",
+    "japanese": "(a few で)少数の、少しの",
+    "pronunciation": "フュー"
+  },
+  {
+    "section": 4,
+    "no": 34,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑮",
+    "english": "chilled",
+    "japanese": "冷却された",
+    "pronunciation": "チルド"
+  },
+  {
+    "section": 4,
+    "no": 35,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑯",
+    "english": "normal",
+    "japanese": "ふつうの",
+    "pronunciation": "ノーマル"
+  },
+  {
+    "section": 4,
+    "no": 36,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑰",
+    "english": "heard",
+    "japanese": "hear の過去形、過去分詞形",
+    "pronunciation": "ハード"
+  },
+  {
+    "section": 4,
+    "no": 37,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑱",
+    "english": "in stock",
+    "japanese": "在庫のある",
+    "pronunciation": "イン スタック"
+  },
+  {
+    "section": 4,
+    "no": 38,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑲",
+    "english": "hear of ~",
+    "japanese": "～のことを耳にする",
+    "pronunciation": "ヒー アヴ"
+  },
+  {
+    "section": 4,
+    "no": 39,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "⑳",
+    "english": "a few ~",
+    "japanese": "少しの～、いくつかの～",
+    "pronunciation": "ア フュー"
+  },
+  {
+    "section": 4,
+    "no": 40,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "㉑",
+    "english": "portion",
+    "japanese": "（食べ物の）1人前",
+    "pronunciation": "ポーション"
+  },
+  {
+    "section": 4,
+    "no": 41,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "㉒",
+    "english": "pickle",
+    "japanese": "漬物、ピクルス",
+    "pronunciation": "ピクル"
+  },
+  {
+    "section": 4,
+    "no": 42,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "㉓",
+    "english": "salmon",
+    "japanese": "サケ",
+    "pronunciation": "サモン"
+  },
+  {
+    "section": 4,
+    "no": 43,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "㉔",
+    "english": "meatball",
+    "japanese": "ミートボール",
+    "pronunciation": "ミートボール"
+  },
+  {
+    "section": 4,
+    "no": 44,
+    "chapter": "[PROGRAM 1 Scenes 4]",
+    "chapterNo": "㉕",
+    "english": "suggest",
+    "japanese": "勧める、提案する",
+    "pronunciation": "サジェスト"
+  },
+  {
+    "section": 5,
+    "no": 45,
+    "chapter": "[PROGRAM 2 Scenes 1]",
+    "chapterNo": "①",
+    "english": "hurry",
+    "japanese": "急ぐこと",
+    "pronunciation": "ハリー"
+  },
+  {
+    "section": 5,
+    "no": 46,
+    "chapter": "[PROGRAM 2 Scenes 1]",
+    "chapterNo": "②",
+    "english": "yet",
+    "japanese": "まだ（～でない）",
+    "pronunciation": "イェット"
+  },
+  {
+    "section": 5,
+    "no": 47,
+    "chapter": "[PROGRAM 2 Scenes 1]",
+    "chapterNo": "③",
+    "english": "already",
+    "japanese": "すでに、もう",
+    "pronunciation": "オールレディー"
+  },
+  {
+    "section": 5,
+    "no": 48,
+    "chapter": "[PROGRAM 2 Scenes 1]",
+    "chapterNo": "④",
+    "english": "tight",
+    "japanese": "ぐっすり、しっかり",
+    "pronunciation": "タイト"
+  },
+  {
+    "section": 5,
+    "no": 49,
+    "chapter": "[PROGRAM 2 Scenes 1]",
+    "chapterNo": "⑤",
+    "english": "done",
+    "japanese": "do の過去分詞",
+    "pronunciation": "ダン"
+  },
+  {
+    "section": 5,
+    "no": 50,
+    "chapter": "[PROGRAM 2 Scenes 1]",
+    "chapterNo": "⑥",
+    "english": "gotten",
+    "japanese": "get の過去分詞",
+    "pronunciation": "ガタン"
+  },
+  {
+    "section": 5,
+    "no": 51,
+    "chapter": "[PROGRAM 2 Scenes 1]",
+    "chapterNo": "⑦",
+    "english": "you've",
+    "japanese": "you have の短縮形",
+    "pronunciation": "ユーヴ"
+  },
+  {
+    "section": 5,
+    "no": 52,
+    "chapter": "[PROGRAM 2 Scenes 1]",
+    "chapterNo": "⑧",
+    "english": "in a hurry",
+    "japanese": "急いで",
+    "pronunciation": "イン ア ハリー"
+  },
+  {
+    "section": 6,
+    "no": 53,
+    "chapter": "[PROGRAM 2 Scenes 2]",
+    "chapterNo": "①",
+    "english": "diary",
+    "japanese": "日記",
+    "pronunciation": "ダイアリー"
+  },
+  {
+    "section": 6,
+    "no": 54,
+    "chapter": "[PROGRAM 2 Scenes 2]",
+    "chapterNo": "②",
+    "english": "base",
+    "japanese": "〔base A on Bで〕AをBに基づいて作る",
+    "pronunciation": "ベイス"
+  },
+  {
+    "section": 6,
+    "no": 55,
+    "chapter": "[PROGRAM 2 Scenes 2]",
+    "chapterNo": "③",
+    "english": "since",
+    "japanese": "～して以来、～してから",
+    "pronunciation": "シンス"
+  },
+  {
+    "section": 6,
+    "no": 56,
+    "chapter": "[PROGRAM 2 Scenes 2]",
+    "chapterNo": "④",
+    "english": "be based on ~",
+    "japanese": "～をもとに作られている",
+    "pronunciation": "ビー ベイスト オン"
+  },
+  {
+    "section": 6,
+    "no": 57,
+    "chapter": "[PROGRAM 2 Scenes 2]",
+    "chapterNo": "⑤",
+    "english": "keep a diary",
+    "japanese": "日記をつけている",
+    "pronunciation": "キープ ア ダイアリー"
+  },
+  {
+    "section": 7,
+    "no": 58,
+    "chapter": "[PROGRAM 2 Scenes 3]",
+    "chapterNo": "①",
+    "english": "hair",
+    "japanese": "髪の毛、毛",
+    "pronunciation": "ヘア"
+  },
+  {
+    "section": 7,
+    "no": 59,
+    "chapter": "[PROGRAM 2 Scenes 3]",
+    "chapterNo": "②",
+    "english": "rope",
+    "japanese": "縄、ロープ",
+    "pronunciation": "ロウプ"
+  },
+  {
+    "section": 7,
+    "no": 60,
+    "chapter": "[PROGRAM 2 Scenes 3]",
+    "chapterNo": "③",
+    "english": "title",
+    "japanese": "題、表題",
+    "pronunciation": "タイタル"
+  },
+  {
+    "section": 7,
+    "no": 61,
+    "chapter": "[PROGRAM 2 Scenes 3]",
+    "chapterNo": "④",
+    "english": "dry",
+    "japanese": "乾かす",
+    "pronunciation": "ドライ"
+  },
+  {
+    "section": 7,
+    "no": 62,
+    "chapter": "[PROGRAM 2 Scenes 3]",
+    "chapterNo": "⑤",
+    "english": "right now",
+    "japanese": "今すぐ",
+    "pronunciation": "ライト ナウ"
+  },
+  {
+    "section": 8,
+    "no": 63,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "①",
+    "english": "health",
+    "japanese": "健康（状態）、体調",
+    "pronunciation": "ヘルス"
+  },
+  {
+    "section": 8,
+    "no": 64,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "②",
+    "english": "least",
+    "japanese": "もっとも少ないもの［量］",
+    "pronunciation": "リースト"
+  },
+  {
+    "section": 8,
+    "no": 65,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "③",
+    "english": "lack",
+    "japanese": "不足、欠乏",
+    "pronunciation": "ラック"
+  },
+  {
+    "section": 8,
+    "no": 66,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "④",
+    "english": "affect",
+    "japanese": "影響を与える",
+    "pronunciation": "アフェクト"
+  },
+  {
+    "section": 8,
+    "no": 67,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑤",
+    "english": "regular",
+    "japanese": "規則正しい",
+    "pronunciation": "レギャラー"
+  },
+  {
+    "section": 8,
+    "no": 68,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑥",
+    "english": "tonight",
+    "japanese": "今夜（は）",
+    "pronunciation": "タナイト"
+  },
+  {
+    "section": 8,
+    "no": 69,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑦",
+    "english": "at least",
+    "japanese": "少なくとも、最低限",
+    "pronunciation": "アット リースト"
+  },
+  {
+    "section": 8,
+    "no": 70,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑧",
+    "english": "make up for ~",
+    "japanese": "～を補う",
+    "pronunciation": "メイク アップ フォー"
+  },
+  {
+    "section": 8,
+    "no": 71,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑨",
+    "english": "later on",
+    "japanese": "あとで",
+    "pronunciation": "レイター オン"
+  },
+  {
+    "section": 8,
+    "no": 72,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑩",
+    "english": "habit",
+    "japanese": "習慣、くせ",
+    "pronunciation": "ハビット"
+  },
+  {
+    "section": 8,
+    "no": 73,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑪",
+    "english": "concentrate",
+    "japanese": "集中する",
+    "pronunciation": "コンセントレイト"
+  },
+  {
+    "section": 8,
+    "no": 74,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑫",
+    "english": "felt",
+    "japanese": "feel の過去形、過去分詞",
+    "pronunciation": "フェルト"
+  },
+  {
+    "section": 8,
+    "no": 75,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑬",
+    "english": "kept",
+    "japanese": "keep の過去形、過去分詞",
+    "pronunciation": "ケプト"
+  },
+  {
+    "section": 8,
+    "no": 76,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑭",
+    "english": "concentrate on ~",
+    "japanese": "～に集中する",
+    "pronunciation": "コンセントレイト オン"
+  },
+  {
+    "section": 8,
+    "no": 77,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑮",
+    "english": "be full of ~",
+    "japanese": "～に満ちている、～でいっぱいである",
+    "pronunciation": "ビー フル アヴ"
+  },
+  {
+    "section": 8,
+    "no": 78,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑯",
+    "english": "screen",
+    "japanese": "画面、スクリーン",
+    "pronunciation": "スクリーン"
+  },
+  {
+    "section": 8,
+    "no": 79,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑰",
+    "english": "result",
+    "japanese": "結果",
+    "pronunciation": "リザルト"
+  },
+  {
+    "section": 8,
+    "no": 80,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑱",
+    "english": "employee",
+    "japanese": "従業員",
+    "pronunciation": "エンプロイー"
+  },
+  {
+    "section": 8,
+    "no": 81,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑲",
+    "english": "introduce",
+    "japanese": "導入する",
+    "pronunciation": "イントロデュース"
+  },
+  {
+    "section": 8,
+    "no": 82,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "⑳",
+    "english": "bright",
+    "japanese": "明るい、輝いている",
+    "pronunciation": "ブライト"
+  },
+  {
+    "section": 8,
+    "no": 83,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "㉑",
+    "english": "thus",
+    "japanese": "こうして、だから",
+    "pronunciation": "ザス"
+  },
+  {
+    "section": 8,
+    "no": 84,
+    "chapter": "[PROGRAM 2 Scenes 4]",
+    "chapterNo": "㉒",
+    "english": "as a result",
+    "japanese": "その結果として",
+    "pronunciation": "アズ ア リザルト"
+  },
+  {
+    "section": 9,
+    "no": 85,
+    "chapter": "[PROGRAM 3 Scenes 2]",
+    "chapterNo": "①",
+    "english": "wake",
+    "japanese": "目がさめる、起きる",
+    "pronunciation": "ウェイク"
+  },
+  {
+    "section": 9,
+    "no": 86,
+    "chapter": "[PROGRAM 3 Scenes 2]",
+    "chapterNo": "②",
+    "english": "dessert",
+    "japanese": "デザート",
+    "pronunciation": "ディザート"
+  },
+  {
+    "section": 9,
+    "no": 87,
+    "chapter": "[PROGRAM 3 Scenes 2]",
+    "chapterNo": "③",
+    "english": "wake up",
+    "japanese": "目をさます、起きる",
+    "pronunciation": "ウェイク アップ"
+  },
+  {
+    "section": 10,
+    "no": 88,
+    "chapter": "[PROGRAM 3 Scenes 3]",
+    "chapterNo": "①",
+    "english": "rest",
+    "japanese": "休息、睡眠",
+    "pronunciation": "レスト"
+  },
+  {
+    "section": 10,
+    "no": 89,
+    "chapter": "[PROGRAM 3 Scenes 3]",
+    "chapterNo": "②",
+    "english": "laugh",
+    "japanese": "笑う",
+    "pronunciation": "ラフ"
+  },
+  {
+    "section": 10,
+    "no": 90,
+    "chapter": "[PROGRAM 3 Scenes 3]",
+    "chapterNo": "③",
+    "english": "bake",
+    "japanese": "（パンなどを）焼く",
+    "pronunciation": "ベイク"
+  },
+  {
+    "section": 10,
+    "no": 91,
+    "chapter": "[PROGRAM 3 Scenes 3]",
+    "chapterNo": "④",
+    "english": "smile",
+    "japanese": "ほほえむ",
+    "pronunciation": "スマイル"
+  },
+  {
+    "section": 10,
+    "no": 92,
+    "chapter": "[PROGRAM 3 Scenes 3]",
+    "chapterNo": "⑤",
+    "english": "lent",
+    "japanese": "lend の過去形、過去分詞",
+    "pronunciation": "レント"
+  },
+  {
+    "section": 10,
+    "no": 93,
+    "chapter": "[PROGRAM 3 Scenes 3]",
+    "chapterNo": "⑥",
+    "english": "get rest",
+    "japanese": "休む",
+    "pronunciation": "ゲット レスト"
+  },
+  {
+    "section": 11,
+    "no": 94,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "①",
+    "english": "half-time",
+    "japanese": "ハーフタイムの",
+    "pronunciation": "ハフ タイム"
+  },
+  {
+    "section": 11,
+    "no": 95,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "②",
+    "english": "there's",
+    "japanese": "there is の短縮形",
+    "pronunciation": "デアズ"
+  },
+  {
+    "section": 11,
+    "no": 96,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "③",
+    "english": "not only ~ but also ...",
+    "japanese": "～だけでなく…も（また）",
+    "pronunciation": "ナット オウンリー バット オールソ ウ"
+  },
+  {
+    "section": 11,
+    "no": 97,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "④",
+    "english": "report",
+    "japanese": "レポート、報告書",
+    "pronunciation": "リポート"
+  },
+  {
+    "section": 11,
+    "no": 98,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑤",
+    "english": "indoor",
+    "japanese": "屋内［室内］の",
+    "pronunciation": "インドー"
+  },
+  {
+    "section": 11,
+    "no": 99,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑥",
+    "english": "basket",
+    "japanese": "バスケット、かご",
+    "pronunciation": "バスケット"
+  },
+  {
+    "section": 11,
+    "no": 100,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑦",
+    "english": "chance",
+    "japanese": "機会、チャンス",
+    "pronunciation": "チャンス"
+  },
+  {
+    "section": 11,
+    "no": 101,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑧",
+    "english": "double dribble",
+    "japanese": "ダブルドリブル",
+    "pronunciation": "ダバル ドリブル"
+  },
+  {
+    "section": 11,
+    "no": 102,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑨",
+    "english": "lap",
+    "japanese": "ひざ",
+    "pronunciation": "ラップ"
+  },
+  {
+    "section": 11,
+    "no": 103,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑩",
+    "english": "wheel",
+    "japanese": "車輪",
+    "pronunciation": "ウィール"
+  },
+  {
+    "section": 11,
+    "no": 104,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑪",
+    "english": "classification",
+    "japanese": "分類、格付け",
+    "pronunciation": "クラシフィケイション"
+  },
+  {
+    "section": 11,
+    "no": 105,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑫",
+    "english": "illustration",
+    "japanese": "イラスト、図",
+    "pronunciation": "イラストレイション"
+  },
+  {
+    "section": 11,
+    "no": 106,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑬",
+    "english": "equity",
+    "japanese": "公平、公正",
+    "pronunciation": "エクウィティ"
+  },
+  {
+    "section": 11,
+    "no": 107,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑭",
+    "english": "wheelchair",
+    "japanese": "車いす",
+    "pronunciation": "ウィールチェア"
+  },
+  {
+    "section": 11,
+    "no": 108,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑮",
+    "english": "given",
+    "japanese": "give の過去分詞",
+    "pronunciation": "ギヴァン"
+  },
+  {
+    "section": 11,
+    "no": 109,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑯",
+    "english": "have ~ in one's lap",
+    "japanese": "ひざの上に～を置く",
+    "pronunciation": "ハヴ イン ワンズ ラップ"
+  },
+  {
+    "section": 11,
+    "no": 110,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑰",
+    "english": "hoop",
+    "japanese": "ゴール、リング",
+    "pronunciation": "フープ"
+  },
+  {
+    "section": 11,
+    "no": 111,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑱",
+    "english": "throw",
+    "japanese": "投げる",
+    "pronunciation": "スロウ"
+  },
+  {
+    "section": 11,
+    "no": 112,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑲",
+    "english": "serve",
+    "japanese": "（ボールを）サーブする",
+    "pronunciation": "サーヴ"
+  },
+  {
+    "section": 11,
+    "no": 113,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "⑳",
+    "english": "instead",
+    "japanese": "その代わりに",
+    "pronunciation": "インステッド"
+  },
+  {
+    "section": 11,
+    "no": 114,
+    "chapter": "[PROGRAM 3 Scenes 4]",
+    "chapterNo": "㉑",
+    "english": "instead of ~",
+    "japanese": "～の代わりに",
+    "pronunciation": "インステッド アヴ"
+  },
+  {
+    "section": 12,
+    "no": 115,
+    "chapter": "[Power-Up 1]",
+    "chapterNo": "①",
+    "english": "change trains",
+    "japanese": "電車［列車］を乗りかえる",
+    "pronunciation": "チェインジ トレインズ"
+  },
+  {
+    "section": 13,
+    "no": 116,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "①",
+    "english": "ranking",
+    "japanese": "ランキング、格付け",
+    "pronunciation": "ランキン"
+  },
+  {
+    "section": 13,
+    "no": 117,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "②",
+    "english": "eye contact",
+    "japanese": "視線を合わすこと",
+    "pronunciation": "アイ カンタクト"
+  },
+  {
+    "section": 13,
+    "no": 118,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "③",
+    "english": "expression",
+    "japanese": "表情、表現",
+    "pronunciation": "イクスプレシャン"
+  },
+  {
+    "section": 13,
+    "no": 119,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "④",
+    "english": "explanation",
+    "japanese": "説明",
+    "pronunciation": "エクスプラネイシャン"
+  },
+  {
+    "section": 13,
+    "no": 120,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "⑤",
+    "english": "comment",
+    "japanese": "コメント、意見",
+    "pronunciation": "コメント"
+  },
+  {
+    "section": 13,
+    "no": 121,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "⑥",
+    "english": "explain",
+    "japanese": "説明する",
+    "pronunciation": "イクスプレイン"
+  },
+  {
+    "section": 13,
+    "no": 122,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "⑦",
+    "english": "collide",
+    "japanese": "衝突する、ぶつかる",
+    "pronunciation": "カライド"
+  },
+  {
+    "section": 13,
+    "no": 123,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "⑧",
+    "english": "fair",
+    "japanese": "まあまあの、普通の",
+    "pronunciation": "フェア"
+  },
+  {
+    "section": 13,
+    "no": 124,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "⑨",
+    "english": "facial",
+    "japanese": "顔の",
+    "pronunciation": "フェイシャル"
+  },
+  {
+    "section": 13,
+    "no": 125,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "⑩",
+    "english": "clearly",
+    "japanese": "はっきりと",
+    "pronunciation": "クリアリー"
+  },
+  {
+    "section": 13,
+    "no": 126,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "⑪",
+    "english": "fall over",
+    "japanese": "転ぶ、倒れる",
+    "pronunciation": "フォール オウヴァー"
+  },
+  {
+    "section": 13,
+    "no": 127,
+    "chapter": "[Step 2 / Our Project 7]",
+    "chapterNo": "⑫",
+    "english": "it is true that ~",
+    "japanese": "～はほんとうだ",
+    "pronunciation": "イット イズ トルー ザット"
+  },
+  {
+    "section": 14,
+    "no": 128,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "①",
+    "english": "meaning",
+    "japanese": "（真の）意義、意味",
+    "pronunciation": "ミーニン"
+  },
+  {
+    "section": 14,
+    "no": 129,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "②",
+    "english": "eagle",
+    "japanese": "ワシ",
+    "pronunciation": "イーガル"
+  },
+  {
+    "section": 14,
+    "no": 130,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "③",
+    "english": "owl",
+    "japanese": "フクロウ",
+    "pronunciation": "アウル"
+  },
+  {
+    "section": 14,
+    "no": 131,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "④",
+    "english": "raptor",
+    "japanese": "猛禽類",
+    "pronunciation": "ラプター"
+  },
+  {
+    "section": 14,
+    "no": 132,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑤",
+    "english": "treatment",
+    "japanese": "治療",
+    "pronunciation": "トリートマント"
+  },
+  {
+    "section": 14,
+    "no": 133,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑥",
+    "english": "cage",
+    "japanese": "鳥かご、檻",
+    "pronunciation": "ケイジ"
+  },
+  {
+    "section": 14,
+    "no": 134,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑦",
+    "english": "environment",
+    "japanese": "環境",
+    "pronunciation": "インヴァイロンメント"
+  },
+  {
+    "section": 14,
+    "no": 135,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑧",
+    "english": "death",
+    "japanese": "死、死亡",
+    "pronunciation": "デス"
+  },
+  {
+    "section": 14,
+    "no": 136,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑨",
+    "english": "human",
+    "japanese": "人、人間",
+    "pronunciation": "ユーマン"
+  },
+  {
+    "section": 14,
+    "no": 137,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑩",
+    "english": "wound",
+    "japanese": "傷、けが",
+    "pronunciation": "ウーンド"
+  },
+  {
+    "section": 14,
+    "no": 138,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑪",
+    "english": "lead",
+    "japanese": "鉛",
+    "pronunciation": "レッド"
+  },
+  {
+    "section": 14,
+    "no": 139,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑫",
+    "english": "stomach",
+    "japanese": "胃",
+    "pronunciation": "スタマック"
+  },
+  {
+    "section": 14,
+    "no": 140,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑬",
+    "english": "hunter",
+    "japanese": "狩りをする人、猟師",
+    "pronunciation": "ハンター"
+  },
+  {
+    "section": 14,
+    "no": 141,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑭",
+    "english": "bullet",
+    "japanese": "弾丸",
+    "pronunciation": "ブリット"
+  },
+  {
+    "section": 14,
+    "no": 142,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑮",
+    "english": "poisoning",
+    "japanese": "中毒",
+    "pronunciation": "ポイザニン"
+  },
+  {
+    "section": 14,
+    "no": 143,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑯",
+    "english": "limit",
+    "japanese": "制限する",
+    "pronunciation": "リミット"
+  },
+  {
+    "section": 14,
+    "no": 144,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑰",
+    "english": "compete",
+    "japanese": "競争する、競い合う",
+    "pronunciation": "カンピート"
+  },
+  {
+    "section": 14,
+    "no": 145,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑱",
+    "english": "enable",
+    "japanese": "可能にする",
+    "pronunciation": "エネイバル"
+  },
+  {
+    "section": 14,
+    "no": 146,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑲",
+    "english": "decrease",
+    "japanese": "減る、減少する",
+    "pronunciation": "ディクリース"
+  },
+  {
+    "section": 14,
+    "no": 147,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "⑳",
+    "english": "weaken",
+    "japanese": "弱める、衰弱させる",
+    "pronunciation": "ウィーカン"
+  },
+  {
+    "section": 14,
+    "no": 148,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉑",
+    "english": "spread",
+    "japanese": "広まる、広がる",
+    "pronunciation": "スプレッド"
+  },
+  {
+    "section": 14,
+    "no": 149,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉒",
+    "english": "noble",
+    "japanese": "気高い",
+    "pronunciation": "ノウブル"
+  },
+  {
+    "section": 14,
+    "no": 150,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉓",
+    "english": "injured",
+    "japanese": "傷ついた",
+    "pronunciation": "インジャード"
+  },
+  {
+    "section": 14,
+    "no": 151,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉔",
+    "english": "wild",
+    "japanese": "野生の、野生",
+    "pronunciation": "ワイルド"
+  },
+  {
+    "section": 14,
+    "no": 152,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉕",
+    "english": "sharp",
+    "japanese": "鋭い",
+    "pronunciation": "シャアプ"
+  },
+  {
+    "section": 14,
+    "no": 153,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉖",
+    "english": "huge",
+    "japanese": "巨大な、莫大な",
+    "pronunciation": "ユージ"
+  },
+  {
+    "section": 14,
+    "no": 154,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉗",
+    "english": "severe",
+    "japanese": "厳しい",
+    "pronunciation": "スィヴィア"
+  },
+  {
+    "section": 14,
+    "no": 155,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉘",
+    "english": "brought",
+    "japanese": "bring の過去形、過去分詞",
+    "pronunciation": "ブロート"
+  },
+  {
+    "section": 14,
+    "no": 156,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉙",
+    "english": "Dr.",
+    "japanese": "～博士、～先生",
+    "pronunciation": "ドクター"
+  },
+  {
+    "section": 14,
+    "no": 157,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉚",
+    "english": "take care of ~",
+    "japanese": "～の世話をする",
+    "pronunciation": "テイク ケア アヴ"
+  },
+  {
+    "section": 14,
+    "no": 158,
+    "chapter": "[Reading 1 ①]",
+    "chapterNo": "㉛",
+    "english": "die of ~",
+    "japanese": "（病気などで）死ぬ",
+    "pronunciation": "ダイ アヴ"
+  },
+  {
+    "section": 15,
+    "no": 159,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "①",
+    "english": "passion",
+    "japanese": "情熱、激しい感情",
+    "pronunciation": "パシャン"
+  },
+  {
+    "section": 15,
+    "no": 160,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "②",
+    "english": "government",
+    "japanese": "政府",
+    "pronunciation": "ガヴァメント"
+  },
+  {
+    "section": 15,
+    "no": 161,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "③",
+    "english": "disability",
+    "japanese": "障害",
+    "pronunciation": "ディサビリティー"
+  },
+  {
+    "section": 15,
+    "no": 162,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "④",
+    "english": "softness",
+    "japanese": "柔らかさ",
+    "pronunciation": "ソフトネス"
+  },
+  {
+    "section": 15,
+    "no": 163,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑤",
+    "english": "feather",
+    "japanese": "羽、羽毛",
+    "pronunciation": "フェザー"
+  },
+  {
+    "section": 15,
+    "no": 164,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑥",
+    "english": "harmony",
+    "japanese": "調和",
+    "pronunciation": "ハーモニー"
+  },
+  {
+    "section": 15,
+    "no": 165,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑦",
+    "english": "solve",
+    "japanese": "解決する、解く",
+    "pronunciation": "サルヴ"
+  },
+  {
+    "section": 15,
+    "no": 166,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑧",
+    "english": "ban",
+    "japanese": "禁止する",
+    "pronunciation": "バン"
+  },
+  {
+    "section": 15,
+    "no": 167,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑨",
+    "english": "announce",
+    "japanese": "発表する、知らせる",
+    "pronunciation": "アナウンス"
+  },
+  {
+    "section": 15,
+    "no": 168,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑩",
+    "english": "assign",
+    "japanese": "任命［指名］する",
+    "pronunciation": "アサイン"
+  },
+  {
+    "section": 15,
+    "no": 169,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑪",
+    "english": "angry",
+    "japanese": "怒って、腹を立てて",
+    "pronunciation": "アングリー"
+  },
+  {
+    "section": 15,
+    "no": 170,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑫",
+    "english": "possible",
+    "japanese": "可能な",
+    "pronunciation": "パスィブル"
+  },
+  {
+    "section": 15,
+    "no": 171,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑬",
+    "english": "meaningful",
+    "japanese": "意味のある、有意義な",
+    "pronunciation": "ミーニングフル"
+  },
+  {
+    "section": 15,
+    "no": 172,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑭",
+    "english": "valuable",
+    "japanese": "価値の高い、高価な",
+    "pronunciation": "ヴァリュアブル"
+  },
+  {
+    "section": 15,
+    "no": 173,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑮",
+    "english": "happily",
+    "japanese": "幸せ（そう）に、楽しく",
+    "pronunciation": "ハピリー"
+  },
+  {
+    "section": 15,
+    "no": 174,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑯",
+    "english": "throughout",
+    "japanese": "～のいたるところに［で］",
+    "pronunciation": "スルーアウト"
+  },
+  {
+    "section": 15,
+    "no": 175,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑰",
+    "english": "lives",
+    "japanese": "life の複数形",
+    "pronunciation": "リヴズ"
+  },
+  {
+    "section": 15,
+    "no": 176,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑱",
+    "english": "get angry with ~",
+    "japanese": "～に腹を立てる",
+    "pronunciation": "ゲット アングリー ウィズ"
+  },
+  {
+    "section": 15,
+    "no": 177,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑲",
+    "english": "little by little",
+    "japanese": "少しずつ",
+    "pronunciation": "リトル バイ リトル"
+  },
+  {
+    "section": 15,
+    "no": 178,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "⑳",
+    "english": "thanks to ~",
+    "japanese": "～のおかげで",
+    "pronunciation": "サンクス トゥ"
+  },
+  {
+    "section": 15,
+    "no": 179,
+    "chapter": "[Reading 1 ② ]",
+    "chapterNo": "㉑",
+    "english": "assign ~ to ...",
+    "japanese": "～に…するように命じる",
+    "pronunciation": "アサイン トゥ"
+  },
+  {
+    "section": 16,
+    "no": 180,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "①",
+    "english": "discussion",
+    "japanese": "話し合い、議論",
+    "pronunciation": "ディスカッション"
+  },
+  {
+    "section": 16,
+    "no": 181,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "②",
+    "english": "knife",
+    "japanese": "ナイフ",
+    "pronunciation": "ナイフ"
+  },
+  {
+    "section": 16,
+    "no": 182,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "③",
+    "english": "cooperation",
+    "japanese": "協力",
+    "pronunciation": "コウオペレイション"
+  },
+  {
+    "section": 16,
+    "no": 183,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "④",
+    "english": "ax",
+    "japanese": "おの",
+    "pronunciation": "アクス"
+  },
+  {
+    "section": 16,
+    "no": 184,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "⑤",
+    "english": "blanket",
+    "japanese": "毛布",
+    "pronunciation": "ブランケット"
+  },
+  {
+    "section": 16,
+    "no": 185,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "⑥",
+    "english": "clock",
+    "japanese": "掛け時計、置き時計",
+    "pronunciation": "クロック"
+  },
+  {
+    "section": 16,
+    "no": 186,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "⑦",
+    "english": "shovel",
+    "japanese": "シャベル、スコップ",
+    "pronunciation": "シャヴァル"
+  },
+  {
+    "section": 16,
+    "no": 187,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "⑧",
+    "english": "tent",
+    "japanese": "テント",
+    "pronunciation": "テント"
+  },
+  {
+    "section": 16,
+    "no": 188,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "⑨",
+    "english": "necessary",
+    "japanese": "必要な",
+    "pronunciation": "ネサセリ"
+  },
+  {
+    "section": 16,
+    "no": 189,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "⑩",
+    "english": "desert",
+    "japanese": "人の住まない",
+    "pronunciation": "デザート"
+  },
+  {
+    "section": 16,
+    "no": 190,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "⑪",
+    "english": "all the time",
+    "japanese": "いつでも",
+    "pronunciation": "オール ザ タイム"
+  },
+  {
+    "section": 16,
+    "no": 191,
+    "chapter": "[Step 3 ]",
+    "chapterNo": "⑫",
+    "english": "agree with ~",
+    "japanese": "～に賛成する",
+    "pronunciation": "アグリー ウィズ"
+  },
+  {
+    "section": 17,
+    "no": 192,
+    "chapter": "[PROGRAM 4 Scenes 1]",
+    "chapterNo": "①",
+    "english": "sign language",
+    "japanese": "手話",
+    "pronunciation": "サイン ラングウィッジ"
+  },
+  {
+    "section": 17,
+    "no": 193,
+    "chapter": "[PROGRAM 4 Scenes 1]",
+    "chapterNo": "②",
+    "english": "gesture",
+    "japanese": "身ぶり、ジェスチャー",
+    "pronunciation": "ジェスチャー"
+  },
+  {
+    "section": 17,
+    "no": 194,
+    "chapter": "[PROGRAM 4 Scenes 1]",
+    "chapterNo": "③",
+    "english": "waiter",
+    "japanese": "ウェイター、給仕",
+    "pronunciation": "ウェイター"
+  },
+  {
+    "section": 17,
+    "no": 195,
+    "chapter": "[PROGRAM 4 Scenes 1]",
+    "chapterNo": "④",
+    "english": "behind",
+    "japanese": "～のうしろ［背後］に［で］",
+    "pronunciation": "ビハインド"
+  },
+  {
+    "section": 18,
+    "no": 196,
+    "chapter": "[PROGRAM 4 Scenes 2]",
+    "chapterNo": "①",
+    "english": "Italy",
+    "japanese": "イタリア",
+    "pronunciation": "イタリー"
+  },
+  {
+    "section": 18,
+    "no": 197,
+    "chapter": "[PROGRAM 4 Scenes 2]",
+    "chapterNo": "②",
+    "english": "cap",
+    "japanese": "帽子",
+    "pronunciation": "キャップ"
+  },
+  {
+    "section": 19,
+    "no": 198,
+    "chapter": "[PROGRAM 4 Scenes 3]",
+    "chapterNo": "①",
+    "english": "afraid",
+    "japanese": "（I’m afraid (that)... で）残念ながら…",
+    "pronunciation": "アフレイド"
+  },
+  {
+    "section": 19,
+    "no": 199,
+    "chapter": "[PROGRAM 4 Scenes 3]",
+    "chapterNo": "②",
+    "english": "forgot",
+    "japanese": "forget の過去形",
+    "pronunciation": "ファーガット"
+  },
+  {
+    "section": 19,
+    "no": 200,
+    "chapter": "[PROGRAM 4 Scenes 3]",
+    "chapterNo": "③",
+    "english": "held",
+    "japanese": "hold の過去形、過去分詞",
+    "pronunciation": "ヘルド"
+  },
+  {
+    "section": 20,
+    "no": 201,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "①",
+    "english": "part",
+    "japanese": "部分、地域",
+    "pronunciation": "パート"
+  },
+  {
+    "section": 20,
+    "no": 202,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "②",
+    "english": "user",
+    "japanese": "使用者、利用者",
+    "pronunciation": "ユーザー"
+  },
+  {
+    "section": 20,
+    "no": 203,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "③",
+    "english": "Asia",
+    "japanese": "アジア",
+    "pronunciation": "エイジャ"
+  },
+  {
+    "section": 20,
+    "no": 204,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "④",
+    "english": "official",
+    "japanese": "公式の、公の",
+    "pronunciation": "アフィシャル"
+  },
+  {
+    "section": 20,
+    "no": 205,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑤",
+    "english": "widely",
+    "japanese": "広く",
+    "pronunciation": "ワイドリー"
+  },
+  {
+    "section": 20,
+    "no": 206,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑥",
+    "english": "according",
+    "japanese": "（according to ～ で）～の（言うところ）によれば",
+    "pronunciation": "アコーディン"
+  },
+  {
+    "section": 20,
+    "no": 207,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑦",
+    "english": "according to ~",
+    "japanese": "～によれば",
+    "pronunciation": "アコーディン トゥ"
+  },
+  {
+    "section": 20,
+    "no": 208,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑧",
+    "english": "customer",
+    "japanese": "客、顧客",
+    "pronunciation": "カスタマー"
+  },
+  {
+    "section": 20,
+    "no": 209,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑨",
+    "english": "writing",
+    "japanese": "書くこと、筆談",
+    "pronunciation": "ライティング"
+  },
+  {
+    "section": 20,
+    "no": 210,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑩",
+    "english": "type",
+    "japanese": "タイプ、種類",
+    "pronunciation": "タイプ"
+  },
+  {
+    "section": 20,
+    "no": 211,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑪",
+    "english": "realize",
+    "japanese": "はっきり理解する、わかる",
+    "pronunciation": "リアライズ"
+  },
+  {
+    "section": 20,
+    "no": 212,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑫",
+    "english": "drop by ~",
+    "japanese": "～に立ち寄る",
+    "pronunciation": "ドラップ バイ"
+  },
+  {
+    "section": 20,
+    "no": 213,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑬",
+    "english": "at first",
+    "japanese": "はじめは",
+    "pronunciation": "アット ファースト"
+  },
+  {
+    "section": 20,
+    "no": 214,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑭",
+    "english": "addition",
+    "japanese": "追加",
+    "pronunciation": "アディション"
+  },
+  {
+    "section": 20,
+    "no": 215,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑮",
+    "english": "injury",
+    "japanese": "けが、負傷",
+    "pronunciation": "インジャリ"
+  },
+  {
+    "section": 20,
+    "no": 216,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑯",
+    "english": "facility",
+    "japanese": "施設、設備",
+    "pronunciation": "ファシリティー"
+  },
+  {
+    "section": 20,
+    "no": 217,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑰",
+    "english": "hand rail",
+    "japanese": "手すり",
+    "pronunciation": "ハンド レイル"
+  },
+  {
+    "section": 20,
+    "no": 218,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑱",
+    "english": "enter",
+    "japanese": "入る、入ってくる",
+    "pronunciation": "エンター"
+  },
+  {
+    "section": 20,
+    "no": 219,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑲",
+    "english": "represent",
+    "japanese": "表す",
+    "pronunciation": "レプリゼント"
+  },
+  {
+    "section": 20,
+    "no": 220,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "⑳",
+    "english": "barrier-free",
+    "japanese": "バリアフリーの",
+    "pronunciation": "バリーアー フリー"
+  },
+  {
+    "section": 20,
+    "no": 221,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "㉑",
+    "english": "wide",
+    "japanese": "（幅が）広い",
+    "pronunciation": "ワイド"
+  },
+  {
+    "section": 20,
+    "no": 222,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "㉒",
+    "english": "elderly",
+    "japanese": "年配の、お年寄りの",
+    "pronunciation": "エルダーリー"
+  },
+  {
+    "section": 20,
+    "no": 223,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "㉓",
+    "english": "blind",
+    "japanese": "目が見えない、盲目の",
+    "pronunciation": "ブラインド"
+  },
+  {
+    "section": 20,
+    "no": 224,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "㉔",
+    "english": "automatically",
+    "japanese": "自動的に、自動で",
+    "pronunciation": "オートマティカリ"
+  },
+  {
+    "section": 20,
+    "no": 225,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "㉕",
+    "english": "along",
+    "japanese": "～に沿って",
+    "pronunciation": "アローン"
+  },
+  {
+    "section": 20,
+    "no": 226,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "㉖",
+    "english": "wall",
+    "japanese": "壁",
+    "pronunciation": "ウォール"
+  },
+  {
+    "section": 20,
+    "no": 227,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "㉗",
+    "english": "restroom",
+    "japanese": "トイレ、洗面所",
+    "pronunciation": "レストルーム"
+  },
+  {
+    "section": 20,
+    "no": 228,
+    "chapter": "[PROGRAM 4 Scenes 4]",
+    "chapterNo": "㉘",
+    "english": "in addition",
+    "japanese": "そのうえ、さらに",
+    "pronunciation": "イン アディション"
+  },
+  {
+    "section": 21,
+    "no": 229,
+    "chapter": "[PROGRAM 5 Scenes 1]",
+    "chapterNo": "①",
+    "english": "Europe",
+    "japanese": "ヨーロッパ",
+    "pronunciation": "ユーロップ"
+  },
+  {
+    "section": 21,
+    "no": 230,
+    "chapter": "[PROGRAM 5 Scenes 1]",
+    "chapterNo": "②",
+    "english": "musician",
+    "japanese": "ミュージシャン、音楽家",
+    "pronunciation": "ミューズィシャン"
+  },
+  {
+    "section": 21,
+    "no": 231,
+    "chapter": "[PROGRAM 5 Scenes 1]",
+    "chapterNo": "③",
+    "english": "comedian",
+    "japanese": "お笑い芸人、喜劇俳優",
+    "pronunciation": "カミーディアン"
+  },
+  {
+    "section": 22,
+    "no": 232,
+    "chapter": "[PROGRAM 5 Scenes 2]",
+    "chapterNo": "①",
+    "english": "male",
+    "japanese": "雄、男性",
+    "pronunciation": "メイル"
+  },
+  {
+    "section": 22,
+    "no": 233,
+    "chapter": "[PROGRAM 5 Scenes 2]",
+    "chapterNo": "②",
+    "english": "female",
+    "japanese": "雌、女性",
+    "pronunciation": "フィーメイル"
+  },
+  {
+    "section": 22,
+    "no": 234,
+    "chapter": "[PROGRAM 5 Scenes 2]",
+    "chapterNo": "③",
+    "english": "neck",
+    "japanese": "首",
+    "pronunciation": "ネック"
+  },
+  {
+    "section": 22,
+    "no": 235,
+    "chapter": "[PROGRAM 5 Scenes 2]",
+    "chapterNo": "④",
+    "english": "stripe",
+    "japanese": "しま、ストライプ",
+    "pronunciation": "ストライプ"
+  },
+  {
+    "section": 22,
+    "no": 236,
+    "chapter": "[PROGRAM 5 Scenes 2]",
+    "chapterNo": "⑤",
+    "english": "trunk",
+    "japanese": "（ゾウの）鼻",
+    "pronunciation": "トランク"
+  },
+  {
+    "section": 22,
+    "no": 237,
+    "chapter": "[PROGRAM 5 Scenes 2]",
+    "chapterNo": "⑥",
+    "english": "mountain",
+    "japanese": "山",
+    "pronunciation": "マウンタン"
+  },
+  {
+    "section": 22,
+    "no": 238,
+    "chapter": "[PROGRAM 5 Scenes 2]",
+    "chapterNo": "⑦",
+    "english": "China",
+    "japanese": "中国",
+    "pronunciation": "チャイナ"
+  },
+  {
+    "section": 23,
+    "no": 239,
+    "chapter": "[PROGRAM 5 Scenes 3]",
+    "chapterNo": "①",
+    "english": "scene",
+    "japanese": "シーン、場面",
+    "pronunciation": "シーン"
+  },
+  {
+    "section": 23,
+    "no": 240,
+    "chapter": "[PROGRAM 5 Scenes 3]",
+    "chapterNo": "②",
+    "english": "magazine",
+    "japanese": "雑誌",
+    "pronunciation": "マガズィーン"
+  },
+  {
+    "section": 23,
+    "no": 241,
+    "chapter": "[PROGRAM 5 Scenes 3]",
+    "chapterNo": "③",
+    "english": "jean",
+    "japanese": "〔jeansの形で〕ジーンズ",
+    "pronunciation": "ジーン"
+  },
+  {
+    "section": 23,
+    "no": 242,
+    "chapter": "[PROGRAM 5 Scenes 3]",
+    "chapterNo": "④",
+    "english": "dramatic",
+    "japanese": "劇的な",
+    "pronunciation": "ドラマティック"
+  },
+  {
+    "section": 24,
+    "no": 243,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "①",
+    "english": "medicine",
+    "japanese": "薬",
+    "pronunciation": "メディスン"
+  },
+  {
+    "section": 24,
+    "no": 244,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "②",
+    "english": "topic",
+    "japanese": "話題、テーマ",
+    "pronunciation": "タピック"
+  },
+  {
+    "section": 24,
+    "no": 245,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "③",
+    "english": "speech",
+    "japanese": "スピーチ、演説",
+    "pronunciation": "スピーチ"
+  },
+  {
+    "section": 24,
+    "no": 246,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "④",
+    "english": "website",
+    "japanese": "ウェブサイト",
+    "pronunciation": "ウェブサイト"
+  },
+  {
+    "section": 24,
+    "no": 247,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑤",
+    "english": "Mexico",
+    "japanese": "メキシコ",
+    "pronunciation": "メクスィコウ"
+  },
+  {
+    "section": 24,
+    "no": 248,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑥",
+    "english": "cacao",
+    "japanese": "カカオ",
+    "pronunciation": "カカオウ"
+  },
+  {
+    "section": 24,
+    "no": 249,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑦",
+    "english": "spice",
+    "japanese": "香辛料、スパイス",
+    "pronunciation": "スパイス"
+  },
+  {
+    "section": 24,
+    "no": 250,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑧",
+    "english": "crush",
+    "japanese": "押しつぶす、粉々にする",
+    "pronunciation": "クラッシュ"
+  },
+  {
+    "section": 24,
+    "no": 251,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑨",
+    "english": "regard",
+    "japanese": "みなす",
+    "pronunciation": "リガード"
+  },
+  {
+    "section": 24,
+    "no": 252,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑩",
+    "english": "original",
+    "japanese": "最初の、本来の",
+    "pronunciation": "アリジナル"
+  },
+  {
+    "section": 24,
+    "no": 253,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑪",
+    "english": "limited",
+    "japanese": "限られた",
+    "pronunciation": "リミティッド"
+  },
+  {
+    "section": 24,
+    "no": 254,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑫",
+    "english": "regard ~ as ...",
+    "japanese": "～を…とみなす",
+    "pronunciation": "リガード アズ"
+  },
+  {
+    "section": 24,
+    "no": 255,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑬",
+    "english": "century",
+    "japanese": "世紀",
+    "pronunciation": "センチュリ"
+  },
+  {
+    "section": 24,
+    "no": 256,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑭",
+    "english": "graph",
+    "japanese": "図表、グラフ",
+    "pronunciation": "グラフ"
+  },
+  {
+    "section": 24,
+    "no": 257,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑮",
+    "english": "begin",
+    "japanese": "始める",
+    "pronunciation": "ビギン"
+  },
+  {
+    "section": 24,
+    "no": 258,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑯",
+    "english": "improve",
+    "japanese": "改良[改善]する、向上させる",
+    "pronunciation": "インプルーヴ"
+  },
+  {
+    "section": 24,
+    "no": 259,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑰",
+    "english": "consume",
+    "japanese": "消費する",
+    "pronunciation": "カンスーム"
+  },
+  {
+    "section": 24,
+    "no": 260,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑱",
+    "english": "solid",
+    "japanese": "固体[固形]の",
+    "pronunciation": "サリッド"
+  },
+  {
+    "section": 24,
+    "no": 261,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑲",
+    "english": "began",
+    "japanese": "begin の過去形",
+    "pronunciation": "ビギャン"
+  },
+  {
+    "section": 24,
+    "no": 262,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "⑳",
+    "english": "side",
+    "japanese": "側、側面",
+    "pronunciation": "サイド"
+  },
+  {
+    "section": 24,
+    "no": 263,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉑",
+    "english": "price",
+    "japanese": "価格、値段",
+    "pronunciation": "プライス"
+  },
+  {
+    "section": 24,
+    "no": 264,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉒",
+    "english": "image",
+    "japanese": "イメージ、印象",
+    "pronunciation": "イミッジ"
+  },
+  {
+    "section": 24,
+    "no": 265,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉓",
+    "english": "farm",
+    "japanese": "農園、農場",
+    "pronunciation": "ファアム"
+  },
+  {
+    "section": 24,
+    "no": 266,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉔",
+    "english": "movement",
+    "japanese": "（社会的な）運動",
+    "pronunciation": "ムーヴマント"
+  },
+  {
+    "section": 24,
+    "no": 267,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉕",
+    "english": "fair trade",
+    "japanese": "フェアトレード、公正取引",
+    "pronunciation": "フェア トレイド"
+  },
+  {
+    "section": 24,
+    "no": 268,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉖",
+    "english": "mark",
+    "japanese": "標章、記号",
+    "pronunciation": "マーク"
+  },
+  {
+    "section": 24,
+    "no": 269,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉗",
+    "english": "package",
+    "japanese": "パッケージ、包装",
+    "pronunciation": "パキッジ"
+  },
+  {
+    "section": 24,
+    "no": 270,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉘",
+    "english": "force",
+    "japanese": "強いる、強制する",
+    "pronunciation": "フォース"
+  },
+  {
+    "section": 24,
+    "no": 271,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉙",
+    "english": "dark",
+    "japanese": "暗い",
+    "pronunciation": "ダーク"
+  },
+  {
+    "section": 24,
+    "no": 272,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉚",
+    "english": "unfairly",
+    "japanese": "不当に、不公平に",
+    "pronunciation": "アンフェアリー"
+  },
+  {
+    "section": 24,
+    "no": 273,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉛",
+    "english": "look for ~",
+    "japanese": "～を探す",
+    "pronunciation": "ルック フォー"
+  },
+  {
+    "section": 24,
+    "no": 274,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉜",
+    "english": "flavor",
+    "japanese": "風味、味",
+    "pronunciation": "フレイヴァー"
+  },
+  {
+    "section": 24,
+    "no": 275,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉝",
+    "english": "powder",
+    "japanese": "粉、粉末",
+    "pronunciation": "パウダー"
+  },
+  {
+    "section": 24,
+    "no": 276,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉞",
+    "english": "combination",
+    "japanese": "組み合わせ",
+    "pronunciation": "カンバネイション"
+  },
+  {
+    "section": 24,
+    "no": 277,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㉟",
+    "english": "dumpling",
+    "japanese": "だんご",
+    "pronunciation": "ダンプリン"
+  },
+  {
+    "section": 24,
+    "no": 278,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㊱",
+    "english": "wafer",
+    "japanese": "ウェハース",
+    "pronunciation": "ウェイファー"
+  },
+  {
+    "section": 24,
+    "no": 279,
+    "chapter": "[PROGRAM 5 Scenes 4]",
+    "chapterNo": "㊲",
+    "english": "perfect",
+    "japanese": "完璧な",
+    "pronunciation": "パーフェクト"
+  },
+  {
+    "section": 25,
+    "no": 280,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "①",
+    "english": "shark",
+    "japanese": "サメ",
+    "pronunciation": "シャアク"
+  },
+  {
+    "section": 25,
+    "no": 281,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "②",
+    "english": "pelican",
+    "japanese": "ペリカン",
+    "pronunciation": "ペリカン"
+  },
+  {
+    "section": 25,
+    "no": 282,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "③",
+    "english": "adult",
+    "japanese": "おとな、成人",
+    "pronunciation": "アダルト"
+  },
+  {
+    "section": 25,
+    "no": 283,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "④",
+    "english": "infant",
+    "japanese": "幼児",
+    "pronunciation": "インファント"
+  },
+  {
+    "section": 25,
+    "no": 284,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "⑤",
+    "english": "senior",
+    "japanese": "高齢者、お年寄り",
+    "pronunciation": "シーニャー"
+  },
+  {
+    "section": 25,
+    "no": 285,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "⑥",
+    "english": "business",
+    "japanese": "営業、商売",
+    "pronunciation": "ビズネス"
+  },
+  {
+    "section": 25,
+    "no": 286,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "⑦",
+    "english": "entry",
+    "japanese": "入ること、入場",
+    "pronunciation": "エントリー"
+  },
+  {
+    "section": 25,
+    "no": 287,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "⑧",
+    "english": "address",
+    "japanese": "住所、アドレス",
+    "pronunciation": "アドレス"
+  },
+  {
+    "section": 25,
+    "no": 288,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "⑨",
+    "english": "aged",
+    "japanese": "～歳の[で]",
+    "pronunciation": "エイジド"
+  },
+  {
+    "section": 25,
+    "no": 289,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "⑩",
+    "english": "additional",
+    "japanese": "追加の",
+    "pronunciation": "アディシャナル"
+  },
+  {
+    "section": 25,
+    "no": 290,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "⑪",
+    "english": "group",
+    "japanese": "一団、集団",
+    "pronunciation": "グループ"
+  },
+  {
+    "section": 25,
+    "no": 291,
+    "chapter": "[Power-Up 2 Step 4]",
+    "chapterNo": "⑫",
+    "english": "opinion",
+    "japanese": "意見",
+    "pronunciation": "オピニャン"
+  },
+  {
+    "section": 26,
+    "no": 292,
+    "chapter": "[PROGRAM 6 Scenes 1]",
+    "chapterNo": "①",
+    "english": "bottle",
+    "japanese": "ボトル、びん",
+    "pronunciation": "バトル"
+  },
+  {
+    "section": 26,
+    "no": 293,
+    "chapter": "[PROGRAM 6 Scenes 1]",
+    "chapterNo": "②",
+    "english": "skating",
+    "japanese": "スケート",
+    "pronunciation": "スケイティン"
+  },
+  {
+    "section": 26,
+    "no": 294,
+    "chapter": "[PROGRAM 6 Scenes 1]",
+    "chapterNo": "③",
+    "english": "ice",
+    "japanese": "氷",
+    "pronunciation": "アイス"
+  },
+  {
+    "section": 26,
+    "no": 295,
+    "chapter": "[PROGRAM 6 Scenes 1]",
+    "chapterNo": "④",
+    "english": "river",
+    "japanese": "川",
+    "pronunciation": "リヴァー"
+  },
+  {
+    "section": 27,
+    "no": 296,
+    "chapter": "[PROGRAM 6 Scenes 2]",
+    "chapterNo": "①",
+    "english": "balloon",
+    "japanese": "風船",
+    "pronunciation": "バルーン"
+  },
+  {
+    "section": 28,
+    "no": 297,
+    "chapter": "[PROGRAM 6 Scenes 3]",
+    "chapterNo": "①",
+    "english": "waste",
+    "japanese": "ごみ、廃棄物",
+    "pronunciation": "ウェイスト"
+  },
+  {
+    "section": 28,
+    "no": 298,
+    "chapter": "[PROGRAM 6 Scenes 3]",
+    "chapterNo": "②",
+    "english": "stew",
+    "japanese": "シチュー",
+    "pronunciation": "ストゥー"
+  },
+  {
+    "section": 28,
+    "no": 299,
+    "chapter": "[PROGRAM 6 Scenes 3]",
+    "chapterNo": "③",
+    "english": "plastic",
+    "japanese": "プラスチック［ビニール］(製)の",
+    "pronunciation": "プラスティック"
+  },
+  {
+    "section": 29,
+    "no": 300,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "①",
+    "english": "patch",
+    "japanese": "土地［海面］の一区画",
+    "pronunciation": "パッチ"
+  },
+  {
+    "section": 29,
+    "no": 301,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "②",
+    "english": "net",
+    "japanese": "網、ネット",
+    "pronunciation": "ネット"
+  },
+  {
+    "section": 29,
+    "no": 302,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "③",
+    "english": "ton",
+    "japanese": "トン",
+    "pronunciation": "タン"
+  },
+  {
+    "section": 29,
+    "no": 303,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "④",
+    "english": "jumbo jet",
+    "japanese": "ジャンボジェット機",
+    "pronunciation": "ジャンボウ ジェット"
+  },
+  {
+    "section": 29,
+    "no": 304,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑤",
+    "english": "researcher",
+    "japanese": "研究者、調査者",
+    "pronunciation": "リサーチャー"
+  },
+  {
+    "section": 29,
+    "no": 305,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑥",
+    "english": "trash",
+    "japanese": "ごみ、くず",
+    "pronunciation": "トラッシュ"
+  },
+  {
+    "section": 29,
+    "no": 306,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑦",
+    "english": "kill",
+    "japanese": "殺す",
+    "pronunciation": "キル"
+  },
+  {
+    "section": 29,
+    "no": 307,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑧",
+    "english": "contain",
+    "japanese": "含む",
+    "pronunciation": "カンテイン"
+  },
+  {
+    "section": 29,
+    "no": 308,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑨",
+    "english": "gather",
+    "japanese": "集める",
+    "pronunciation": "ギャザー"
+  },
+  {
+    "section": 29,
+    "no": 309,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑩",
+    "english": "mostly",
+    "japanese": "大部分は、おもに",
+    "pronunciation": "モウストリー"
+  },
+  {
+    "section": 29,
+    "no": 310,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑪",
+    "english": "get caught in ~",
+    "japanese": "～にとらえられる",
+    "pronunciation": "ゲット カット イン"
+  },
+  {
+    "section": 29,
+    "no": 311,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑫",
+    "english": "it is said that ~",
+    "japanese": "～だと言われている",
+    "pronunciation": "イット イズ セッド ザット"
+  },
+  {
+    "section": 29,
+    "no": 312,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑬",
+    "english": "leave ~ behind",
+    "japanese": "～を置き去りにする",
+    "pronunciation": "リーヴ ビハインド"
+  },
+  {
+    "section": 29,
+    "no": 313,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑭",
+    "english": "age",
+    "japanese": "年齢",
+    "pronunciation": "エイジ"
+  },
+  {
+    "section": 29,
+    "no": 314,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑮",
+    "english": "Greece",
+    "japanese": "ギリシア",
+    "pronunciation": "グリース"
+  },
+  {
+    "section": 29,
+    "no": 315,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑯",
+    "english": "cleanup",
+    "japanese": "大掃除、浄化",
+    "pronunciation": "クリーナップ"
+  },
+  {
+    "section": 29,
+    "no": 316,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑰",
+    "english": "system",
+    "japanese": "装置、（体系的）方法",
+    "pronunciation": "シスタム"
+  },
+  {
+    "section": 29,
+    "no": 317,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑱",
+    "english": "kilogram",
+    "japanese": "キログラム",
+    "pronunciation": "キラグラム"
+  },
+  {
+    "section": 29,
+    "no": 318,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑲",
+    "english": "collect",
+    "japanese": "集める",
+    "pronunciation": "カレクト"
+  },
+  {
+    "section": 29,
+    "no": 319,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "⑳",
+    "english": "dive",
+    "japanese": "ダイビングする、飛び込む",
+    "pronunciation": "ダイヴ"
+  },
+  {
+    "section": 29,
+    "no": 320,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "㉑",
+    "english": "hurt",
+    "japanese": "傷つける",
+    "pronunciation": "ハート"
+  },
+  {
+    "section": 29,
+    "no": 321,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "㉒",
+    "english": "shocked",
+    "japanese": "ショック［衝撃］を受けて",
+    "pronunciation": "ショクト"
+  },
+  {
+    "section": 29,
+    "no": 322,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "㉓",
+    "english": "at the age of ~",
+    "japanese": "～歳のとき",
+    "pronunciation": "アット ザ エイジ アヴ"
+  },
+  {
+    "section": 29,
+    "no": 323,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "㉔",
+    "english": "mainly",
+    "japanese": "おもに",
+    "pronunciation": "メインリー"
+  },
+  {
+    "section": 29,
+    "no": 324,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "㉕",
+    "english": "chose",
+    "japanese": "chooseの過去形",
+    "pronunciation": "チョウズ"
+  },
+  {
+    "section": 29,
+    "no": 325,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "㉖",
+    "english": "swallow",
+    "japanese": "飲み込む",
+    "pronunciation": "スワロウ"
+  },
+  {
+    "section": 29,
+    "no": 326,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "㉗",
+    "english": "remove",
+    "japanese": "取り除く",
+    "pronunciation": "リームーヴ"
+  },
+  {
+    "section": 29,
+    "no": 327,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "㉘",
+    "english": "impossible",
+    "japanese": "不可能な",
+    "pronunciation": "インパスィブル"
+  },
+  {
+    "section": 29,
+    "no": 328,
+    "chapter": "[PROGRAM 6 Scenes 4]",
+    "chapterNo": "㉙",
+    "english": "throw ~ away",
+    "japanese": "～を捨てる",
+    "pronunciation": "スロウ アウェイ"
+  },
+  {
+    "section": 30,
+    "no": 329,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "①",
+    "english": "activity",
+    "japanese": "活動",
+    "pronunciation": "アクティヴィティ"
+  },
+  {
+    "section": 30,
+    "no": 330,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "②",
+    "english": "to-go box",
+    "japanese": "持ち帰り用の箱",
+    "pronunciation": "トゥ ゴウ ボックス"
+  },
+  {
+    "section": 30,
+    "no": 331,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "③",
+    "english": "leftover",
+    "japanese": "残り物、食べ残し",
+    "pronunciation": "レフトウヴァー"
+  },
+  {
+    "section": 30,
+    "no": 332,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "④",
+    "english": "food poisoning",
+    "japanese": "食中毒",
+    "pronunciation": "フード ポイザニン"
+  },
+  {
+    "section": 30,
+    "no": 333,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑤",
+    "english": "measure",
+    "japanese": "対策、手段",
+    "pronunciation": "メジャー"
+  },
+  {
+    "section": 30,
+    "no": 334,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑥",
+    "english": "challenge",
+    "japanese": "課題、難問",
+    "pronunciation": "チャランジ"
+  },
+  {
+    "section": 30,
+    "no": 335,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑦",
+    "english": "suggestion",
+    "japanese": "提案",
+    "pronunciation": "サジェスチョン"
+  },
+  {
+    "section": 30,
+    "no": 336,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑧",
+    "english": "purpose",
+    "japanese": "目的、意図",
+    "pronunciation": "パーパス"
+  },
+  {
+    "section": 30,
+    "no": 337,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑨",
+    "english": "anyone",
+    "japanese": "だれか",
+    "pronunciation": "エニーワン"
+  },
+  {
+    "section": 30,
+    "no": 338,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑩",
+    "english": "extra",
+    "japanese": "余分の、追加の",
+    "pronunciation": "エクストラ"
+  },
+  {
+    "section": 30,
+    "no": 339,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑪",
+    "english": "announcement",
+    "japanese": "発表",
+    "pronunciation": "アナウンスメント"
+  },
+  {
+    "section": 30,
+    "no": 340,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑫",
+    "english": "opening",
+    "japanese": "開店、開業",
+    "pronunciation": "オウパニン"
+  },
+  {
+    "section": 30,
+    "no": 341,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑬",
+    "english": "sale",
+    "japanese": "特売、安売り",
+    "pronunciation": "セイル"
+  },
+  {
+    "section": 30,
+    "no": 342,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑭",
+    "english": "item",
+    "japanese": "品物",
+    "pronunciation": "アイタム"
+  },
+  {
+    "section": 30,
+    "no": 343,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑮",
+    "english": "choice",
+    "japanese": "選択(肢)",
+    "pronunciation": "チョイス"
+  },
+  {
+    "section": 30,
+    "no": 344,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑯",
+    "english": "grand",
+    "japanese": "盛大な、大々的な",
+    "pronunciation": "グランド"
+  },
+  {
+    "section": 30,
+    "no": 345,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑰",
+    "english": "compact",
+    "japanese": "小型の、こぢんまりとした",
+    "pronunciation": "カムパクト"
+  },
+  {
+    "section": 30,
+    "no": 346,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑱",
+    "english": "instant",
+    "japanese": "即時の、即席の",
+    "pronunciation": "インスタント"
+  },
+  {
+    "section": 30,
+    "no": 347,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑲",
+    "english": "yen",
+    "japanese": "円",
+    "pronunciation": "イェン"
+  },
+  {
+    "section": 30,
+    "no": 348,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "⑳",
+    "english": "go with ~",
+    "japanese": "～と合う",
+    "pronunciation": "ゴウ ウィズ"
+  },
+  {
+    "section": 30,
+    "no": 349,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "㉑",
+    "english": "on sale",
+    "japanese": "(商品が)販売されて",
+    "pronunciation": "オン セイル"
+  },
+  {
+    "section": 30,
+    "no": 350,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "㉒",
+    "english": "even if ~",
+    "japanese": "たとえ～でも",
+    "pronunciation": "イーヴィン イフ"
+  },
+  {
+    "section": 30,
+    "no": 351,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "㉓",
+    "english": "what's more",
+    "japanese": "そのうえ",
+    "pronunciation": "ワッツ モー"
+  },
+  {
+    "section": 30,
+    "no": 352,
+    "chapter": "[Our Project 8 Power-Up 3]",
+    "chapterNo": "㉔",
+    "english": "miss out on ~",
+    "japanese": "（チャンスなどを）のがす、見落とす",
+    "pronunciation": "ミス アウト オン"
+  },
+  {
+    "section": 31,
+    "no": 353,
+    "chapter": "[PROGRAM 7 Scenes 1]",
+    "chapterNo": "①",
+    "english": "dictionary",
+    "japanese": "辞書",
+    "pronunciation": "ディクショネリ"
+  },
+  {
+    "section": 31,
+    "no": 354,
+    "chapter": "[PROGRAM 7 Scenes 1]",
+    "chapterNo": "②",
+    "english": "quality",
+    "japanese": "質",
+    "pronunciation": "クウォリティ"
+  },
+  {
+    "section": 31,
+    "no": 355,
+    "chapter": "[PROGRAM 7 Scenes 1]",
+    "chapterNo": "③",
+    "english": "vacuum cleaner",
+    "japanese": "電気掃除機",
+    "pronunciation": "ヴァキューム クリーナー"
+  },
+  {
+    "section": 31,
+    "no": 356,
+    "chapter": "[PROGRAM 7 Scenes 1]",
+    "chapterNo": "④",
+    "english": "fever",
+    "japanese": "熱、発熱",
+    "pronunciation": "フィーヴァー"
+  },
+  {
+    "section": 32,
+    "no": 357,
+    "chapter": "[PROGRAM 7 Scenes 2]",
+    "chapterNo": "①",
+    "english": "rock",
+    "japanese": "ロック（ミュージック）",
+    "pronunciation": "ラック"
+  },
+  {
+    "section": 32,
+    "no": 358,
+    "chapter": "[PROGRAM 7 Scenes 2]",
+    "chapterNo": "②",
+    "english": "band",
+    "japanese": "バンド、楽団",
+    "pronunciation": "バンド"
+  },
+  {
+    "section": 32,
+    "no": 359,
+    "chapter": "[PROGRAM 7 Scenes 2]",
+    "chapterNo": "③",
+    "english": "vocalist",
+    "japanese": "ボーカリスト、ボーカル",
+    "pronunciation": "ヴォウカリスト"
+  },
+  {
+    "section": 32,
+    "no": 360,
+    "chapter": "[PROGRAM 7 Scenes 2]",
+    "chapterNo": "④",
+    "english": "musical",
+    "japanese": "ミュージカル",
+    "pronunciation": "ミュージカル"
+  },
+  {
+    "section": 32,
+    "no": 361,
+    "chapter": "[PROGRAM 7 Scenes 2]",
+    "chapterNo": "⑤",
+    "english": "belong",
+    "japanese": "属している、一員である",
+    "pronunciation": "ビロング"
+  },
+  {
+    "section": 32,
+    "no": 362,
+    "chapter": "[PROGRAM 7 Scenes 2]",
+    "chapterNo": "⑥",
+    "english": "abroad",
+    "japanese": "外国へ［に、で］",
+    "pronunciation": "アブロード"
+  },
+  {
+    "section": 32,
+    "no": 363,
+    "chapter": "[PROGRAM 7 Scenes 2]",
+    "chapterNo": "⑦",
+    "english": "wouldn't",
+    "japanese": "would not の短縮形",
+    "pronunciation": "ウドント"
+  },
+  {
+    "section": 32,
+    "no": 364,
+    "chapter": "[PROGRAM 7 Scenes 2]",
+    "chapterNo": "⑧",
+    "english": "belong to ~",
+    "japanese": "（～に）属する、（～の）一員である",
+    "pronunciation": "ビロング トゥ"
+  },
+  {
+    "section": 33,
+    "no": 365,
+    "chapter": "[PROGRAM 7 Scenes 3]",
+    "chapterNo": "①",
+    "english": "heater",
+    "japanese": "暖房器具、ヒーター",
+    "pronunciation": "ヒーター"
+  },
+  {
+    "section": 33,
+    "no": 366,
+    "chapter": "[PROGRAM 7 Scenes 3]",
+    "chapterNo": "②",
+    "english": "lift",
+    "japanese": "持ち上げる",
+    "pronunciation": "リフト"
+  },
+  {
+    "section": 33,
+    "no": 367,
+    "chapter": "[PROGRAM 7 Scenes 3]",
+    "chapterNo": "③",
+    "english": "shake",
+    "japanese": "振る、揺り動かす",
+    "pronunciation": "シェイク"
+  },
+  {
+    "section": 33,
+    "no": 368,
+    "chapter": "[PROGRAM 7 Scenes 3]",
+    "chapterNo": "④",
+    "english": "powerful",
+    "japanese": "強力な、たくましい",
+    "pronunciation": "パウアーファル"
+  },
+  {
+    "section": 33,
+    "no": 369,
+    "chapter": "[PROGRAM 7 Scenes 3]",
+    "chapterNo": "⑤",
+    "english": "classroom",
+    "japanese": "教室",
+    "pronunciation": "クラスルーム"
+  },
+  {
+    "section": 33,
+    "no": 370,
+    "chapter": "[PROGRAM 7 Scenes 3]",
+    "chapterNo": "⑥",
+    "english": "shake hands with ~",
+    "japanese": "～と握手する",
+    "pronunciation": "シェイク ハンドズ ウィズ"
+  },
+  {
+    "section": 34,
+    "no": 371,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "①",
+    "english": "patient",
+    "japanese": "患者",
+    "pronunciation": "ペイシャント"
+  },
+  {
+    "section": 34,
+    "no": 372,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "②",
+    "english": "disease",
+    "japanese": "病気",
+    "pronunciation": "ディズィーズ"
+  },
+  {
+    "section": 34,
+    "no": 373,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "③",
+    "english": "muscle",
+    "japanese": "筋肉",
+    "pronunciation": "マスル"
+  },
+  {
+    "section": 34,
+    "no": 374,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "④",
+    "english": "control",
+    "japanese": "制御する、操作する",
+    "pronunciation": "カントロウル"
+  },
+  {
+    "section": 34,
+    "no": 375,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑤",
+    "english": "weak",
+    "japanese": "弱い",
+    "pronunciation": "ウィーク"
+  },
+  {
+    "section": 34,
+    "no": 376,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑥",
+    "english": "including",
+    "japanese": "～を含めて",
+    "pronunciation": "インクルーディン"
+  },
+  {
+    "section": 34,
+    "no": 377,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑦",
+    "english": "these days",
+    "japanese": "近ごろは",
+    "pronunciation": "ディーズ デイズ"
+  },
+  {
+    "section": 34,
+    "no": 378,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑧",
+    "english": "mask",
+    "japanese": "仮面",
+    "pronunciation": "マスク"
+  },
+  {
+    "section": 34,
+    "no": 379,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑨",
+    "english": "emotion",
+    "japanese": "感情",
+    "pronunciation": "イモウシャン"
+  },
+  {
+    "section": 34,
+    "no": 380,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑩",
+    "english": "imagination",
+    "japanese": "想像（力）",
+    "pronunciation": "イマジネイション"
+  },
+  {
+    "section": 34,
+    "no": 381,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑪",
+    "english": "imagine",
+    "japanese": "想像する",
+    "pronunciation": "イマジン"
+  },
+  {
+    "section": 34,
+    "no": 382,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑫",
+    "english": "simple",
+    "japanese": "飾り気のない、単純な",
+    "pronunciation": "スィンプル"
+  },
+  {
+    "section": 34,
+    "no": 383,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑬",
+    "english": "various",
+    "japanese": "さまざまな",
+    "pronunciation": "ヴェアリアス"
+  },
+  {
+    "section": 34,
+    "no": 384,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑭",
+    "english": "probably",
+    "japanese": "たぶん、おそらく",
+    "pronunciation": "プラバブリ"
+  },
+  {
+    "section": 34,
+    "no": 385,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑮",
+    "english": "grandchildren",
+    "japanese": "grandchild（孫）の複数形",
+    "pronunciation": "グランドチルドレン"
+  },
+  {
+    "section": 34,
+    "no": 386,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑯",
+    "english": "come true",
+    "japanese": "実現する",
+    "pronunciation": "カム トルー"
+  },
+  {
+    "section": 34,
+    "no": 387,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑰",
+    "english": "take a class",
+    "japanese": "授業を受ける",
+    "pronunciation": "テイク ア クラス"
+  },
+  {
+    "section": 34,
+    "no": 388,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑱",
+    "english": "far away",
+    "japanese": "はるか遠くに",
+    "pronunciation": "ファア アウェイ"
+  },
+  {
+    "section": 34,
+    "no": 389,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑲",
+    "english": "inventor",
+    "japanese": "発明者、発明家",
+    "pronunciation": "インヴェンター"
+  },
+  {
+    "section": 34,
+    "no": 390,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "⑳",
+    "english": "loneliness",
+    "japanese": "孤独、さびしさ",
+    "pronunciation": "ロウンリーナス"
+  },
+  {
+    "section": 34,
+    "no": 391,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉑",
+    "english": "society",
+    "japanese": "社会",
+    "pronunciation": "ササイアティ"
+  },
+  {
+    "section": 34,
+    "no": 392,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉒",
+    "english": "itself",
+    "japanese": "それ自体、そのもの",
+    "pronunciation": "イットセルフ"
+  },
+  {
+    "section": 34,
+    "no": 393,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉓",
+    "english": "connect",
+    "japanese": "つながる、親しくなる",
+    "pronunciation": "カネクト"
+  },
+  {
+    "section": 34,
+    "no": 394,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉔",
+    "english": "alone",
+    "japanese": "孤独な、たったひとりの",
+    "pronunciation": "アロウン"
+  },
+  {
+    "section": 34,
+    "no": 395,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉕",
+    "english": "rather",
+    "japanese": "むしろ",
+    "pronunciation": "ラザー"
+  },
+  {
+    "section": 34,
+    "no": 396,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉖",
+    "english": "certainly",
+    "japanese": "確かに",
+    "pronunciation": "サートゥンリ"
+  },
+  {
+    "section": 34,
+    "no": 397,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉗",
+    "english": "get along with ~",
+    "japanese": "～と仲よくやっていく",
+    "pronunciation": "ゲット アローン ウィズ"
+  },
+  {
+    "section": 34,
+    "no": 398,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉘",
+    "english": "no longer ~",
+    "japanese": "もはや～でない",
+    "pronunciation": "ノウ ローンガー"
+  },
+  {
+    "section": 34,
+    "no": 399,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉙",
+    "english": "not ~ but ...",
+    "japanese": "～ではなく…",
+    "pronunciation": "ナット バット"
+  },
+  {
+    "section": 34,
+    "no": 400,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉚",
+    "english": "take part in ~",
+    "japanese": "～に参加する",
+    "pronunciation": "テイク パート イン"
+  },
+  {
+    "section": 34,
+    "no": 401,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉛",
+    "english": "trash can",
+    "japanese": "くず入れ",
+    "pronunciation": "トラッシュ カン"
+  },
+  {
+    "section": 34,
+    "no": 402,
+    "chapter": "[PROGRAM 7 Scenes 4]",
+    "chapterNo": "㉜",
+    "english": "shrink",
+    "japanese": "縮ませる、減らす",
+    "pronunciation": "シュリンク"
+  },
+  {
+    "section": 35,
+    "no": 403,
+    "chapter": "[Power-Up 4]",
+    "chapterNo": "①",
+    "english": "introduction",
+    "japanese": "紹介",
+    "pronunciation": "イントラダクシャン"
+  },
+  {
+    "section": 35,
+    "no": 404,
+    "chapter": "[Power-Up 4]",
+    "chapterNo": "②",
+    "english": "access",
+    "japanese": "接近方法、交通手段",
+    "pronunciation": "アクセス"
+  },
+  {
+    "section": 35,
+    "no": 405,
+    "chapter": "[Power-Up 4]",
+    "chapterNo": "③",
+    "english": "exhibition",
+    "japanese": "展覧会、展示会",
+    "pronunciation": "エクサビション"
+  },
+  {
+    "section": 35,
+    "no": 406,
+    "chapter": "[Power-Up 4]",
+    "chapterNo": "④",
+    "english": "race",
+    "japanese": "競走、レース",
+    "pronunciation": "レイス"
+  },
+  {
+    "section": 35,
+    "no": 407,
+    "chapter": "[Power-Up 4]",
+    "chapterNo": "⑤",
+    "english": "several",
+    "japanese": "いくつかの",
+    "pronunciation": "セヴァラル"
+  },
+  {
+    "section": 35,
+    "no": 408,
+    "chapter": "[Power-Up 4]",
+    "chapterNo": "⑥",
+    "english": "main",
+    "japanese": "おもな",
+    "pronunciation": "メイン"
+  },
+  {
+    "section": 35,
+    "no": 409,
+    "chapter": "[Power-Up 4]",
+    "chapterNo": "⑦",
+    "english": "inter-class",
+    "japanese": "クラス対抗の",
+    "pronunciation": "インター クラス"
+  },
+  {
+    "section": 35,
+    "no": 410,
+    "chapter": "[Power-Up 4]",
+    "chapterNo": "⑧",
+    "english": "against",
+    "japanese": "～に対抗して、反対して",
+    "pronunciation": "アゲンスト"
+  },
+  {
+    "section": 35,
+    "no": 411,
+    "chapter": "[Power-Up 4]",
+    "chapterNo": "⑨",
+    "english": "ball game tournament",
+    "japanese": "球技大会",
+    "pronunciation": "ボール ゲイム トーナメント"
+  },
+  {
+    "section": 36,
+    "no": 412,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "①",
+    "english": "word",
+    "japanese": "ことば、発言",
+    "pronunciation": "ワード"
+  },
+  {
+    "section": 36,
+    "no": 413,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "②",
+    "english": "schoolgirl",
+    "japanese": "女子生徒",
+    "pronunciation": "スクールガール"
+  },
+  {
+    "section": 36,
+    "no": 414,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "③",
+    "english": "gunman",
+    "japanese": "（銃を持った）殺し屋",
+    "pronunciation": "ガンマン"
+  },
+  {
+    "section": 36,
+    "no": 415,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "④",
+    "english": "Pakistan",
+    "japanese": "パキスタン",
+    "pronunciation": "パキスタン"
+  },
+  {
+    "section": 36,
+    "no": 416,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "⑤",
+    "english": "freedom",
+    "japanese": "自由",
+    "pronunciation": "フリーダム"
+  },
+  {
+    "section": 36,
+    "no": 417,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "⑥",
+    "english": "shawl",
+    "japanese": "ショール、肩掛け",
+    "pronunciation": "ショール"
+  },
+  {
+    "section": 36,
+    "no": 418,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "⑦",
+    "english": "blog",
+    "japanese": "ブログ",
+    "pronunciation": "ブローグ"
+  },
+  {
+    "section": 36,
+    "no": 419,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "⑧",
+    "english": "hide",
+    "japanese": "隠す",
+    "pronunciation": "ハイド"
+  },
+  {
+    "section": 36,
+    "no": 420,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "⑨",
+    "english": "northern",
+    "japanese": "北（部）の",
+    "pronunciation": "ノーザーン"
+  },
+  {
+    "section": 36,
+    "no": 421,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "⑩",
+    "english": "miserable",
+    "japanese": "みじめな、不幸な",
+    "pronunciation": "ミザラブル"
+  },
+  {
+    "section": 36,
+    "no": 422,
+    "chapter": "[Reading 2 Scenes 1]",
+    "chapterNo": "⑪",
+    "english": "freely",
+    "japanese": "自由に",
+    "pronunciation": "フリーリー"
+  },
+  {
+    "section": 37,
+    "no": 423,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "①",
+    "english": "prize",
+    "japanese": "賞",
+    "pronunciation": "プライズ"
+  },
+  {
+    "section": 37,
+    "no": 424,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "②",
+    "english": "gun",
+    "japanese": "銃、ピストル",
+    "pronunciation": "ガン"
+  },
+  {
+    "section": 37,
+    "no": 425,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "③",
+    "english": "soldier",
+    "japanese": "兵士",
+    "pronunciation": "ソウルジャー"
+  },
+  {
+    "section": 37,
+    "no": 426,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "④",
+    "english": "reality",
+    "japanese": "現実",
+    "pronunciation": "リアリティ"
+  },
+  {
+    "section": 37,
+    "no": 427,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "⑤",
+    "english": "hometown",
+    "japanese": "故郷",
+    "pronunciation": "ホウンタウン"
+  },
+  {
+    "section": 37,
+    "no": 428,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "⑥",
+    "english": "recover",
+    "japanese": "回復する",
+    "pronunciation": "リカヴァー"
+  },
+  {
+    "section": 37,
+    "no": 429,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "⑦",
+    "english": "raise",
+    "japanese": "（声を）張り上げる",
+    "pronunciation": "レイズ"
+  },
+  {
+    "section": 37,
+    "no": 430,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "⑧",
+    "english": "award",
+    "japanese": "与える、授与する",
+    "pronunciation": "アウォード"
+  },
+  {
+    "section": 37,
+    "no": 431,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "⑨",
+    "english": "whole",
+    "japanese": "全体の、すべての",
+    "pronunciation": "ホウル"
+  },
+  {
+    "section": 37,
+    "no": 432,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "⑩",
+    "english": "silent",
+    "japanese": "静かな、沈黙した",
+    "pronunciation": "サイラント"
+  },
+  {
+    "section": 37,
+    "no": 433,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "⑪",
+    "english": "immediately",
+    "japanese": "ただちに、すぐに",
+    "pronunciation": "イミーディアトリ"
+  },
+  {
+    "section": 37,
+    "no": 434,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "⑫",
+    "english": "miraculously",
+    "japanese": "奇跡的に",
+    "pronunciation": "ミラキュラスリ"
+  },
+  {
+    "section": 37,
+    "no": 435,
+    "chapter": "[Reading 2 Scenes 2]",
+    "chapterNo": "⑬",
+    "english": "speak out",
+    "japanese": "率直に意見を述べる",
+    "pronunciation": "スピーク アウト"
+  },
+  {
+    "section": 38,
+    "no": 436,
+    "chapter": "[Special Project]",
+    "chapterNo": "①",
+    "english": "kindness",
+    "japanese": "親切、やさしさ",
+    "pronunciation": "カインドナス"
+  },
+  {
+    "section": 38,
+    "no": 437,
+    "chapter": "[Special Project]",
+    "chapterNo": "②",
+    "english": "victory",
+    "japanese": "勝利",
+    "pronunciation": "ヴィクトリ"
+  },
+  {
+    "section": 38,
+    "no": 438,
+    "chapter": "[Special Project]",
+    "chapterNo": "③",
+    "english": "congratulation",
+    "japanese": "お祝い〔congratulationsで「おめでとう」〕",
+    "pronunciation": "コングラチュレイション"
+  },
+  {
+    "section": 38,
+    "no": 439,
+    "chapter": "[Special Project]",
+    "chapterNo": "④",
+    "english": "graduation",
+    "japanese": "卒業",
+    "pronunciation": "グラジューエイシャン"
+  },
+  {
+    "section": 38,
+    "no": 440,
+    "chapter": "[Special Project]",
+    "chapterNo": "⑤",
+    "english": "memory",
+    "japanese": "思い出、記憶",
+    "pronunciation": "メモリ"
+  },
+  {
+    "section": 38,
+    "no": 441,
+    "chapter": "[Special Project]",
+    "chapterNo": "⑥",
+    "english": "spent",
+    "japanese": "spend の過去形、過去分詞",
+    "pronunciation": "スペント"
+  },
+  {
+    "section": 38,
+    "no": 442,
+    "chapter": "[Special Project]",
+    "chapterNo": "⑦",
+    "english": "Congratulations on ~.",
+    "japanese": "～おめでとう。",
+    "pronunciation": "コングラチュレイションズ オン"
+  },
+  {
+    "section": 39,
+    "no": 443,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "①",
+    "english": "bank",
+    "japanese": "貯金箱、銀行",
+    "pronunciation": "バンク"
+  },
+  {
+    "section": 39,
+    "no": 444,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "②",
+    "english": "girlfriend",
+    "japanese": "恋人",
+    "pronunciation": "ガールフレンド"
+  },
+  {
+    "section": 39,
+    "no": 445,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "③",
+    "english": "routine",
+    "japanese": "日課、いつもの決まった仕事",
+    "pronunciation": "ルーティーン"
+  },
+  {
+    "section": 39,
+    "no": 446,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "④",
+    "english": "counter",
+    "japanese": "カウンター、勘定台",
+    "pronunciation": "カウンター"
+  },
+  {
+    "section": 39,
+    "no": 447,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑤",
+    "english": "pearl",
+    "japanese": "真珠",
+    "pronunciation": "パール"
+  },
+  {
+    "section": 39,
+    "no": 448,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑥",
+    "english": "brooch",
+    "japanese": "ブローチ、飾り留めピン",
+    "pronunciation": "ブロウチ"
+  },
+  {
+    "section": 39,
+    "no": 449,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑦",
+    "english": "tag",
+    "japanese": "札、タグ",
+    "pronunciation": "タッグ"
+  },
+  {
+    "section": 39,
+    "no": 450,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑧",
+    "english": "affection",
+    "japanese": "愛情",
+    "pronunciation": "アフェクション"
+  },
+  {
+    "section": 39,
+    "no": 451,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑨",
+    "english": "invite",
+    "japanese": "招待する",
+    "pronunciation": "インヴァイト"
+  },
+  {
+    "section": 39,
+    "no": 452,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑩",
+    "english": "marry",
+    "japanese": "結婚する",
+    "pronunciation": "メリー"
+  },
+  {
+    "section": 39,
+    "no": 453,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑪",
+    "english": "daily",
+    "japanese": "毎日の、1日の",
+    "pronunciation": "デイリー"
+  },
+  {
+    "section": 39,
+    "no": 454,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑫",
+    "english": "piggy",
+    "japanese": "ブタの形の",
+    "pronunciation": "ピギー"
+  },
+  {
+    "section": 39,
+    "no": 455,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑬",
+    "english": "worth",
+    "japanese": "～の値打ち［価値］のある",
+    "pronunciation": "ワース"
+  },
+  {
+    "section": 39,
+    "no": 456,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑭",
+    "english": "unfortunately",
+    "japanese": "不幸にも、運悪く",
+    "pronunciation": "アンフォーチュナトリ"
+  },
+  {
+    "section": 39,
+    "no": 457,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑮",
+    "english": "cheerfully",
+    "japanese": "元気よく、陽気に",
+    "pronunciation": "チアフリ"
+  },
+  {
+    "section": 39,
+    "no": 458,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑯",
+    "english": "perhaps",
+    "japanese": "ひょっとしたら、たぶん",
+    "pronunciation": "パーハプス"
+  },
+  {
+    "section": 39,
+    "no": 459,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑰",
+    "english": "come up to ~",
+    "japanese": "～のところにやって［近づいて］来る",
+    "pronunciation": "カム アップ トゥ"
+  },
+  {
+    "section": 39,
+    "no": 460,
+    "chapter": "[Further Reading 1]",
+    "chapterNo": "⑱",
+    "english": "all right",
+    "japanese": "申し分ない、問題ない",
+    "pronunciation": "オール ライト"
+  },
+  {
+    "section": 40,
+    "no": 461,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "①",
+    "english": "parody",
+    "japanese": "パロディ",
+    "pronunciation": "パラディ"
+  },
+  {
+    "section": 40,
+    "no": 462,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "②",
+    "english": "past",
+    "japanese": "過去",
+    "pronunciation": "パスト"
+  },
+  {
+    "section": 40,
+    "no": 463,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "③",
+    "english": "row",
+    "japanese": "列、並び",
+    "pronunciation": "ロウ"
+  },
+  {
+    "section": 40,
+    "no": 464,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "④",
+    "english": "ceremony",
+    "japanese": "儀式、式典",
+    "pronunciation": "セラモウニ"
+  },
+  {
+    "section": 40,
+    "no": 465,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑤",
+    "english": "audience",
+    "japanese": "観衆、聴衆",
+    "pronunciation": "オーディアンス"
+  },
+  {
+    "section": 40,
+    "no": 466,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑥",
+    "english": "presentation",
+    "japanese": "発表",
+    "pronunciation": "プレゼンテイション"
+  },
+  {
+    "section": 40,
+    "no": 467,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑦",
+    "english": "winner",
+    "japanese": "受賞者、勝者",
+    "pronunciation": "ウィナー"
+  },
+  {
+    "section": 40,
+    "no": 468,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑧",
+    "english": "discovery",
+    "japanese": "発見",
+    "pronunciation": "ディスカヴァリ"
+  },
+  {
+    "section": 40,
+    "no": 469,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑨",
+    "english": "demonstration",
+    "japanese": "実演",
+    "pronunciation": "デマンストレイション"
+  },
+  {
+    "section": 40,
+    "no": 470,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑩",
+    "english": "curiosity",
+    "japanese": "好奇心",
+    "pronunciation": "キュリアスィティ"
+  },
+  {
+    "section": 40,
+    "no": 471,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑪",
+    "english": "trillion",
+    "japanese": "1兆",
+    "pronunciation": "トリリャン"
+  },
+  {
+    "section": 40,
+    "no": 472,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑫",
+    "english": "Zimbabwe",
+    "japanese": "ジンバブエ",
+    "pronunciation": "ズィムバブウェイ"
+  },
+  {
+    "section": 40,
+    "no": 473,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑬",
+    "english": "bill",
+    "japanese": "紙幣、札",
+    "pronunciation": "ビル"
+  },
+  {
+    "section": 40,
+    "no": 474,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑭",
+    "english": "value",
+    "japanese": "価値",
+    "pronunciation": "ヴァリュー"
+  },
+  {
+    "section": 40,
+    "no": 475,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑮",
+    "english": "celebrate",
+    "japanese": "ほめたたえる、祝う",
+    "pronunciation": "セラブレイト"
+  },
+  {
+    "section": 40,
+    "no": 476,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑯",
+    "english": "bend",
+    "japanese": "曲げる、かがむ",
+    "pronunciation": "ベンド"
+  },
+  {
+    "section": 40,
+    "no": 477,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑰",
+    "english": "improbable",
+    "japanese": "ありそうもない、奇抜な",
+    "pronunciation": "インプラバブル"
+  },
+  {
+    "section": 40,
+    "no": 478,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑱",
+    "english": "unusual",
+    "japanese": "ふつうでない、めずらしい",
+    "pronunciation": "アンユージュアル"
+  },
+  {
+    "section": 40,
+    "no": 479,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑲",
+    "english": "silly",
+    "japanese": "ばかげた、くだらない",
+    "pronunciation": "シリー"
+  },
+  {
+    "section": 40,
+    "no": 480,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "⑳",
+    "english": "serious",
+    "japanese": "まじめな、真剣な",
+    "pronunciation": "スィリアス"
+  },
+  {
+    "section": 40,
+    "no": 481,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉑",
+    "english": "recent",
+    "japanese": "最近の",
+    "pronunciation": "リーセント"
+  },
+  {
+    "section": 40,
+    "no": 482,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉒",
+    "english": "scientist",
+    "japanese": "科学者",
+    "pronunciation": "サイエンティスト"
+  },
+  {
+    "section": 40,
+    "no": 483,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉓",
+    "english": "following",
+    "japanese": "次の、以下の",
+    "pronunciation": "ファロウイング"
+  },
+  {
+    "section": 40,
+    "no": 484,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉔",
+    "english": "humorous",
+    "japanese": "ユーモアのある、おかしい",
+    "pronunciation": "ヒューマラス"
+  },
+  {
+    "section": 40,
+    "no": 485,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉕",
+    "english": "surprisingly",
+    "japanese": "おどろいたことに",
+    "pronunciation": "サプライズィングリ"
+  },
+  {
+    "section": 40,
+    "no": 486,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉖",
+    "english": "afterwards",
+    "japanese": "そのあとで",
+    "pronunciation": "アフターワードズ"
+  },
+  {
+    "section": 40,
+    "no": 487,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉗",
+    "english": "scientist",
+    "japanese": "科学者",
+    "pronunciation": "サイアンティスト"
+  },
+  {
+    "section": 40,
+    "no": 488,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉘",
+    "english": "hall",
+    "japanese": "ホール、集会所、会館",
+    "pronunciation": "ホール"
+  },
+  {
+    "section": 40,
+    "no": 489,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉙",
+    "english": "kronor",
+    "japanese": "krona(クローナ)の複数形",
+    "pronunciation": "クロウナー"
+  },
+  {
+    "section": 40,
+    "no": 490,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉚",
+    "english": "in the recent past",
+    "japanese": "最近は",
+    "pronunciation": "イン ザ リーセント パスト"
+  },
+  {
+    "section": 40,
+    "no": 491,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉛",
+    "english": "in a row",
+    "japanese": "連続して",
+    "pronunciation": "イン ア ロウ"
+  },
+  {
+    "section": 40,
+    "no": 492,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉜",
+    "english": "bend over",
+    "japanese": "かがむ",
+    "pronunciation": "ベンド オウヴァー"
+  },
+  {
+    "section": 40,
+    "no": 493,
+    "chapter": "[Further Reading 2]",
+    "chapterNo": "㉝",
+    "english": "on the other hand",
+    "japanese": "一方、それに対して",
+    "pronunciation": "オン ザ アザー ハンド"
+  },
+  {
+    "section": 41,
+    "no": 494,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "①",
+    "english": "Afghanistan",
+    "japanese": "アフガニスタン",
+    "pronunciation": "アフガニスタン"
+  },
+  {
+    "section": 41,
+    "no": 495,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "②",
+    "english": "miracle",
+    "japanese": "奇跡",
+    "pronunciation": "ミラカル"
+  },
+  {
+    "section": 41,
+    "no": 496,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "③",
+    "english": "drought",
+    "japanese": "干ばつ",
+    "pronunciation": "ドラウト"
+  },
+  {
+    "section": 41,
+    "no": 497,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "④",
+    "english": "hunger",
+    "japanese": "飢え、空腹",
+    "pronunciation": "ハンガー"
+  },
+  {
+    "section": 41,
+    "no": 498,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑤",
+    "english": "canal",
+    "japanese": "運河、水路",
+    "pronunciation": "カナル"
+  },
+  {
+    "section": 41,
+    "no": 499,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑥",
+    "english": "stream",
+    "japanese": "流れ",
+    "pronunciation": "ストリーム"
+  },
+  {
+    "section": 41,
+    "no": 500,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑦",
+    "english": "disappear",
+    "japanese": "消滅する",
+    "pronunciation": "ディサピア"
+  },
+  {
+    "section": 41,
+    "no": 501,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑧",
+    "english": "shock",
+    "japanese": "ショック［衝撃］を与える",
+    "pronunciation": "シャック"
+  },
+  {
+    "section": 41,
+    "no": 502,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑨",
+    "english": "fight",
+    "japanese": "なぐり合う、争う",
+    "pronunciation": "ファイト"
+  },
+  {
+    "section": 41,
+    "no": 503,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑩",
+    "english": "suffer",
+    "japanese": "苦しむ",
+    "pronunciation": "サファー"
+  },
+  {
+    "section": 41,
+    "no": 504,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑪",
+    "english": "historic",
+    "japanese": "歴史的な",
+    "pronunciation": "ヒストリック"
+  },
+  {
+    "section": 41,
+    "no": 505,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑫",
+    "english": "technical",
+    "japanese": "専門的な、技術に関する",
+    "pronunciation": "テクニカル"
+  },
+  {
+    "section": 41,
+    "no": 506,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑬",
+    "english": "rapid",
+    "japanese": "速い、急な",
+    "pronunciation": "ラピッド"
+  },
+  {
+    "section": 41,
+    "no": 507,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑭",
+    "english": "especially",
+    "japanese": "特に、とりわけ",
+    "pronunciation": "イスペシャリ"
+  },
+  {
+    "section": 41,
+    "no": 508,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑮",
+    "english": "fought",
+    "japanese": "fight の過去形、過去分詞",
+    "pronunciation": "フォート"
+  },
+  {
+    "section": 41,
+    "no": 509,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑯",
+    "english": "understood",
+    "japanese": "understand の過去形、過去分詞",
+    "pronunciation": "アンダーストゥッド"
+  },
+  {
+    "section": 41,
+    "no": 510,
+    "chapter": "[Further Reading 3①]",
+    "chapterNo": "⑰",
+    "english": "say to oneself",
+    "japanese": "心の中で考える",
+    "pronunciation": "セイ トゥ ワンセルフ"
+  },
+  {
+    "section": 42,
+    "no": 511,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "①",
+    "english": "construction",
+    "japanese": "建設（工事）",
+    "pronunciation": "カンストラクション"
+  },
+  {
+    "section": 42,
+    "no": 512,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "②",
+    "english": "period",
+    "japanese": "時代、時期",
+    "pronunciation": "ピリアド"
+  },
+  {
+    "section": 42,
+    "no": 513,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "③",
+    "english": "technique",
+    "japanese": "技術",
+    "pronunciation": "テクニーク"
+  },
+  {
+    "section": 42,
+    "no": 514,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "④",
+    "english": "joy",
+    "japanese": "喜び",
+    "pronunciation": "ジョイ"
+  },
+  {
+    "section": 42,
+    "no": 515,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑤",
+    "english": "tear",
+    "japanese": "涙",
+    "pronunciation": "ティア"
+  },
+  {
+    "section": 42,
+    "no": 516,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑥",
+    "english": "wheat",
+    "japanese": "小麦",
+    "pronunciation": "ウィート"
+  },
+  {
+    "section": 42,
+    "no": 517,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑦",
+    "english": "insect",
+    "japanese": "昆虫、虫",
+    "pronunciation": "インセクト"
+  },
+  {
+    "section": 42,
+    "no": 518,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑧",
+    "english": "source",
+    "japanese": "みなもと",
+    "pronunciation": "ソース"
+  },
+  {
+    "section": 42,
+    "no": 519,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑨",
+    "english": "weapon",
+    "japanese": "武器、兵器",
+    "pronunciation": "ウェパン"
+  },
+  {
+    "section": 42,
+    "no": 520,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑩",
+    "english": "notice",
+    "japanese": "気づく",
+    "pronunciation": "ノウティス"
+  },
+  {
+    "section": 42,
+    "no": 521,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑪",
+    "english": "repair",
+    "japanese": "修理［修繕］する",
+    "pronunciation": "リペア"
+  },
+  {
+    "section": 42,
+    "no": 522,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑫",
+    "english": "shout",
+    "japanese": "叫ぶ",
+    "pronunciation": "シャウト"
+  },
+  {
+    "section": 42,
+    "no": 523,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑬",
+    "english": "shed",
+    "japanese": "（涙を）流す",
+    "pronunciation": "シェッド"
+  },
+  {
+    "section": 42,
+    "no": 524,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑭",
+    "english": "guess",
+    "japanese": "推測する、思う",
+    "pronunciation": "ゲス"
+  },
+  {
+    "section": 42,
+    "no": 525,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑮",
+    "english": "achieve",
+    "japanese": "達成する、成し遂げる",
+    "pronunciation": "アチーヴ"
+  },
+  {
+    "section": 42,
+    "no": 526,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑯",
+    "english": "aim",
+    "japanese": "目ざす",
+    "pronunciation": "エイム"
+  },
+  {
+    "section": 42,
+    "no": 527,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑰",
+    "english": "publish",
+    "japanese": "出版する",
+    "pronunciation": "パブリッシュ"
+  },
+  {
+    "section": 42,
+    "no": 528,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑱",
+    "english": "gently",
+    "japanese": "穏やかに、優しく",
+    "pronunciation": "ジェントリー"
+  },
+  {
+    "section": 42,
+    "no": 529,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑲",
+    "english": "forever",
+    "japanese": "永遠に",
+    "pronunciation": "フォレヴァー"
+  },
+  {
+    "section": 42,
+    "no": 530,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "⑳",
+    "english": "women",
+    "japanese": "woman の複数形",
+    "pronunciation": "ウィミン"
+  },
+  {
+    "section": 42,
+    "no": 531,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "㉑",
+    "english": "lots of ~",
+    "japanese": "たくさんの〜",
+    "pronunciation": "ラッツ アヴ"
+  },
+  {
+    "section": 42,
+    "no": 532,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "㉒",
+    "english": "hundreds of ~",
+    "japanese": "何百もの〜、たくさんの〜",
+    "pronunciation": "ハンドレッズ アヴ"
+  },
+  {
+    "section": 42,
+    "no": 533,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "㉓",
+    "english": "live on",
+    "japanese": "生き続ける",
+    "pronunciation": "リヴ オン"
+  },
+  {
+    "section": 42,
+    "no": 534,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "㉔",
+    "english": "feel like ~",
+    "japanese": "〜のように感じる",
+    "pronunciation": "フィール ライク"
+  },
+  {
+    "section": 42,
+    "no": 535,
+    "chapter": "[Further Reading 3②]",
+    "chapterNo": "㉕",
+    "english": "as a result of ~",
+    "japanese": "〜の結果として",
+    "pronunciation": "アズ ア リザルト アヴ"
+  }
+]
