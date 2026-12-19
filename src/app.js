@@ -8,6 +8,8 @@ import { makeQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, 
 import { WordbookSession } from './core/wordbook.js';
 import { paginateWords, pairColumns, balanceLastPage } from './core/print.js';
 import { esc, nl } from './ui/html.js';
+import { sounds, speak, canSpeak, hasEnglishVoice } from './ui/feedback.js';
+import { CardCheck, canCheck } from './core/check.js';
 
 const library = createLibrary(fetchLoader(new URL('./data/', document.baseURI)));
 const QUICK_COUNTS = [10, 20, 30, 50];
@@ -163,7 +165,7 @@ function render(opts = {}) {
   if (!state.scope) { app.innerHTML = `<p class="shell loading">${esc(state.message || '読み込み中…')}</p>`; return; }
   const view = { setup: renderSetup, quiz: renderQuiz, result: renderResult, wordbook: renderWordbook, testPreview: renderTestPreview }[state.screen];
   app.innerHTML = view();
-  if (state.screen === 'wordbook') afterWordbookRender();
+  if (state.screen === 'wordbook') { afterWordbookRender(); autoSpeak(); }
   if (state.screen === 'testPreview' || state.wordbook?.preview) fitPapers();
   const key = opts.focus ?? (opts.focusMain ? null : active);
   if (opts.focusMain) { app.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
@@ -489,21 +491,77 @@ function renderResult() {
 }
 
 // ---------- 単語カード ----------
-const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+// 発音の自動再生と効果音のオン・オフ（このページを開いている間だけ覚える）
+const cardPrefs = { autoVoice: true, sound: true };
+const sfx = (name, ...args) => { if (cardPrefs.sound) sounds[name](...args); };
+let lastSpoken = '';
 
-/** 英語を読み上げる（ブラウザー内蔵の音声。外部には送らない）。 */
-function speak(text) {
-  if (!canSpeak || !text) return;
-  const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, ' '));
-  u.lang = 'en-US';
-  u.rate = 0.9;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
+/** 今の画面で英語が見えていれば、一度だけ自動で読み上げる。 */
+function autoSpeak() {
+  const wb = state.wordbook;
+  if (!cardPrefs.autoVoice || !wb || wb.preview) return;
+  const dir = state.direction;
+  let key = '';
+  let text = '';
+  const check = wb.check && !wb.check.complete ? wb.check : null;
+  if (check) {
+    const it = check.current;
+    if (dir === 'en-ja' && !check.answered) { key = `c${check.index}`; text = it.word.english; }
+    if (dir === 'ja-en' && check.answered) { key = `c${check.index}a`; text = it.word.english; }
+  } else if (!wb.session.complete) {
+    const s = wb.session;
+    if (dir === 'en-ja') { key = `w${s.current.no}|${s.batchStart}|${s.visited.length}`; text = s.current.english; }
+    else if (s.revealed) { key = `w${s.current.no}|${s.batchStart}|${s.visited.length}r`; text = s.current.english; }
+  }
+  if (key && key !== lastSpoken) { lastSpoken = key; speak(text); }
+  if (!key) lastSpoken = '';
+}
+
+/** 5語（または復習の語）を見終わったら、4択の即チェックを始める。選択肢を作れない範囲ではしない。 */
+function startCheck() {
+  const wb = state.wordbook;
+  const s = wb.session;
+  if (!canCheck(s.words, state.direction)) return false;
+  wb.checkCount = (wb.checkCount ?? 0) + 1;
+  wb.check = new CardCheck(s.round, s.words, state.direction, `${state.dataset}|${state.direction}|${testNo()}|check|${s.round.map((w) => w.no).join(',')}|${wb.checkCount}`);
+  return true;
+}
+
+/** 即チェックの結果を「覚えた／もう一度」に反映する（1回目で正解した語だけが「覚えた」）。 */
+function finishCheck() {
+  const wb = state.wordbook;
+  const check = wb.check;
+  const marks = { ...wb.session.marks };
+  for (const [no, ok] of check.firstTry) marks[no] = ok ? 'known' : 'review';
+  wb.session.marks = marks;
+  wb.totalScore = (wb.totalScore ?? 0) + check.score;
+  wb.bestCombo = Math.max(wb.bestCombo ?? 0, check.maxCombo);
+  sfx('finish');
+}
+
+let checkTimer = null;
+function checkAnswer(index) {
+  const check = state.wordbook?.check;
+  if (!check || check.complete || check.answered) return;
+  const ok = check.answer(check.current.choices[Number(index)]);
+  if (ok) sfx('correct', check.combo); else sfx('wrong');
+  render();
+  clearTimeout(checkTimer);
+  checkTimer = setTimeout(checkNext, ok ? 700 : 1500);
+}
+function checkNext() {
+  clearTimeout(checkTimer);
+  const wb = state.wordbook;
+  const check = wb?.check;
+  if (!check || !check.answered || state.screen !== 'wordbook') return;
+  check.next();
+  if (check.complete) finishCheck();
+  render(check.complete ? { focusMain: true } : { focus: 'chk-0' });
 }
 
 /**
- * 「覚えた／もう一度」。答えを見ないまま選んだときは、答えを少し見せてから次へ進む
- * （「もう一度」の語の答えを必ず目にするため）。
+ * 「覚えた／もう一度」。答えを見ないまま「もう一度」を選んだときは、答えを少し見せてから次へ進む
+ * （覚えていない語の答えを必ず目にするため）。
  */
 function markCard(status) {
   const wb = state.wordbook;
@@ -511,14 +569,70 @@ function markCard(status) {
   if (!s || s.complete || wb.flash) return;
   const finish = () => {
     wb.flash = null;
+    if (!s.revealed) s.reveal(); // 記録は「答えを見た」状態でしか受け付けない
     s.mark(status);
+    if (s.complete) startCheck();
     render(s.complete ? { focusMain: true } : { focus: 'wb-reveal' });
   };
-  if (s.revealed) { finish(); return; }
+  sfx(status === 'known' ? 'known' : 'review');
+  if (s.revealed || status === 'known') { finish(); return; }
   s.reveal();
   wb.flash = status;
   render();
-  setTimeout(() => { if (state.wordbook === wb && wb.flash) finish(); }, 750);
+  setTimeout(() => { if (state.wordbook === wb && wb.flash) finish(); }, 800);
+}
+
+function prefButtons() {
+  return `<div class="fc-prefs" role="group" aria-label="音の設定">
+    ${hasEnglishVoice() ? btn('pref-voice', `<span aria-hidden="true">🔊</span>自動発音 ${cardPrefs.autoVoice ? 'オン' : 'オフ'}`, { cls: 'fc-chip', pressed: cardPrefs.autoVoice }) : ''}
+    ${btn('pref-sound', `<span aria-hidden="true">♪</span>効果音 ${cardPrefs.sound ? 'オン' : 'オフ'}`, { cls: 'fc-chip', pressed: cardPrefs.sound })}
+  </div>`;
+}
+
+function cardTop(center) {
+  return `<div class="fc-top">
+      ${btn('home', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: 'aria-label="やめて設定に戻る"' })}
+      <div class="fc-top-center">${center}</div>
+      ${btn('wb-preview', '印刷', { cls: 'fc-icon fc-print', attrs: 'aria-label="範囲表・練習プリントを印刷"' })}
+    </div>`;
+}
+
+const speakButton = () => (hasEnglishVoice() ? btn('speak', '<span aria-hidden="true">🔊</span>', { cls: 'fc-speak', attrs: 'aria-label="もう一度、発音を聞く"' }) : '');
+
+function renderCheck() {
+  const wb = state.wordbook;
+  const check = wb.check;
+  const dir = state.direction;
+  const it = check.current;
+  const firstRound = check.index < check.size;
+  const dots = check.queue.slice(0, check.size).map((q, i) => {
+    const r = check.firstTry.get(q.word.no);
+    return `<li class="${i === check.index ? 'is-now ' : ''}${r === true ? 'is-ok' : r === false ? 'is-ng' : ''}"></li>`;
+  }).join('');
+  const comboBadge = check.combo >= 2 ? `<p class="fc-combo" aria-live="polite"><b>${check.combo}</b> コンボ！</p>` : '';
+  return `<div class="shell fc fc-check">
+    ${cardTop(`<span class="fc-count">${firstRound ? `チェック ${check.index + 1} / ${check.size}` : `もう一度 あと${check.remaining}問`}</span><ol class="fc-dots" aria-hidden="true">${dots}</ol>`)}
+    <p class="fc-range"><span>覚えたか4択でチェック</span><span>得点 <b>${(wb.totalScore ?? 0) + check.score}</b></span></p>
+    ${prefButtons()}
+    <section class="fc-card fc-quiz${check.answered ? (check.correct ? ' is-flash is-ok' : ' is-flash is-ng') : ''}" aria-labelledby="chk-word">
+      ${comboBadge}
+      ${check.answered && check.correct ? `<p class="fc-points" aria-hidden="true">+${check.lastPoints}</p>` : ''}
+      <p class="fc-meta"><span>No. ${it.word.no}</span><span>${dir === 'en-ja' ? '意味はどれ？' : '英単語はどれ？'}</span></p>
+      <div class="fc-face">
+        <h1 id="chk-word" class="fc-word" lang="${dir === 'en-ja' ? 'en' : 'ja'}">${nl(promptOf(it.word, dir))}</h1>
+        ${dir === 'en-ja' && it.word.pronunciation ? `<p class="fc-pron">${esc(it.word.pronunciation)}</p>` : ''}
+        ${dir === 'en-ja' || check.answered ? speakButton() : ''}
+      </div>
+      ${check.answered ? `<p class="fc-verdict ${check.correct ? 'is-ok' : 'is-ng'}" role="status">${check.correct ? '○ 正解！' : `✕ 正解は「${esc(it.answer)}」　あとでもう一度出ます`}</p>` : ''}
+    </section>
+    <div class="fc-bottom">
+      <ol class="fc-choices">${it.choices.map((c, i) => {
+        const cls = !check.answered ? '' : c === it.answer ? ' is-correct' : c === check.picked ? ' is-wrong' : ' is-dim';
+        return `<li>${btn('check-answer', `<span class="fc-choice-key" aria-hidden="true">${i + 1}</span><span lang="${dir === 'en-ja' ? 'ja' : 'en'}">${nl(c)}</span>`, { value: i, key: `chk-${i}`, cls: `fc-choice${cls}`, disabled: check.answered })}</li>`;
+      }).join('')}</ol>
+      ${check.answered ? btn('check-next', '次へ →', { cls: 'primary big fc-next', key: 'chk-next' }) : '<p class="fc-help">答えを選ぶと、自動で次へ進みます<span class="fc-kbd">キーボード：<kbd>1</kbd>〜<kbd>4</kbd> で選ぶ</span></p>'}
+    </div>
+  </div>`;
 }
 
 function renderWordbook() {
@@ -527,26 +641,25 @@ function renderWordbook() {
   const s = wb.session;
   const dir = state.direction;
   const total = s.words.length;
-  const top = (center) => `<div class="fc-top">
-      ${btn('home', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: 'aria-label="やめて設定に戻る"' })}
-      <div class="fc-top-center">${center}</div>
-      ${btn('wb-preview', '印刷', { cls: 'fc-icon fc-print', attrs: 'aria-label="範囲表・練習プリントを印刷"' })}
-    </div>`;
+  if (wb.check && !wb.check.complete) return renderCheck();
   if (s.complete) {
     const studied = s.studied;
     const canTest = canMakeQuiz(studied, dir);
     const missed = s.missed.length;
     const known = s.batch.length - missed;
+    const check = wb.check;
+    const perfect = check && check.missedNos.length === 0;
     return `<div class="shell fc fc-done">
-      ${top(`<span class="fc-count">${s.batchStart + 1}〜${s.batchEnd}語目</span>`)}
+      ${cardTop(`<span class="fc-count">${s.batchStart + 1}〜${s.batchEnd}語目</span>`)}
       <section class="fc-summary" aria-labelledby="wb-done">
-        <h1 id="wb-done">${s.isLastBatch ? '最後まで確認しました！' : 'この5語が終わりました'}</h1>
+        <h1 id="wb-done">${perfect ? '全問正解！' : s.isLastBatch ? '最後まで確認しました！' : 'この5語が終わりました'}</h1>
+        ${check ? `<div class="fc-result"><p><span>今回の得点</span><b>${check.score}</b></p><p><span>最大コンボ</span><b>${check.maxCombo}</b></p><p><span>合計</span><b>${wb.totalScore ?? 0}</b></p></div>` : ''}
         <div class="fc-score"><p class="is-ok"><b>${known}</b><span>覚えた</span></p><p class="is-ng"><b>${missed}</b><span>もう一度</span></p></div>
         <ul class="fc-list">${s.batch.map((w) => {
           const m = s.marks[w.no];
           return `<li class="${m === 'known' ? 'is-ok' : 'is-ng'}"><span class="fc-list-mark" aria-label="${m === 'known' ? '覚えた' : 'もう一度'}">${m === 'known' ? '○' : '✕'}</span><b lang="en">${nl(w.english)}</b><span>${nl(w.japanese)}</span></li>`;
         }).join('')}</ul>
-        <p class="note">ここまでに学習した語：先頭から${s.batchEnd}語（全${total}語）</p>
+        <p class="note">${check ? '4択のチェックで1回目に正解した語が「覚えた」になります。' : ''}ここまでに学習した語：先頭から${s.batchEnd}語（全${total}語）</p>
       </section>
       <div class="fc-bottom wb-actions">
         ${missed ? btn('wb-review', `「もう一度」の${missed}語を復習`, { cls: s.isLastBatch ? 'primary big' : 'secondary big' }) : ''}
@@ -557,7 +670,6 @@ function renderWordbook() {
           ${btn('wb-test', `${s.batchEnd}語でテスト`, { cls: 'secondary', disabled: !canTest })}
           ${btn('wb-repeat', 'この5語をもう一度', { cls: 'secondary' })}
         </div>
-        ${canTest ? '' : `<p class="note" role="status">4択テストには、ちがう答えが${REQUIRED_CHOICES}つ以上必要です。</p>`}
       </div>
     </div>`;
   }
@@ -565,33 +677,37 @@ function renderWordbook() {
   const prompt = promptOf(word, dir);
   const mark = s.marks[word.no];
   const flash = wb.flash;
+  const enter = wb.lastCard !== `${word.no}|${s.visited.length}|${s.batchStart}`;
+  wb.lastCard = `${word.no}|${s.visited.length}|${s.batchStart}`;
   const dots = s.round.map((w, i) => {
     const done = s.visited.includes(w.no);
     const m = done ? s.marks[w.no] : null;
     return `<li class="${i === s.index ? 'is-now ' : ''}${m === 'known' ? 'is-ok' : m === 'review' ? 'is-ng' : ''}"></li>`;
   }).join('');
-  const english = dir === 'en-ja' ? word.english : (s.revealed ? word.english : null);
-  const speakBtn = canSpeak && english ? btn('speak', '<span aria-hidden="true">🔊</span>', { cls: 'fc-speak', attrs: 'aria-label="英語の発音を聞く"' }) : '';
   const answer = dir === 'en-ja' ? word.japanese : word.english;
+  const left = s.round.length - s.visited.length;
   return `<div class="shell fc">
-    ${top(`<span class="fc-count">${s.reviewWords ? '復習 ' : ''}${s.index + 1} / ${s.round.length}</span><ol class="fc-dots" aria-hidden="true">${dots}</ol>`)}
-    <p class="fc-range"><span>${s.reviewWords ? '「もう一度」の語' : `${s.batchStart + 1}〜${s.batchEnd}語目`}</span><span>全体 ${s.reviewedCount} / ${total}語・覚えた ${s.knownCount}</span></p>
-    <section class="fc-card${s.revealed ? ' is-revealed' : ''}${flash ? ` is-flash is-${flash === 'known' ? 'ok' : 'ng'}` : ''}" data-card aria-labelledby="wb-word">
+    ${cardTop(`<span class="fc-count">${s.reviewWords ? '復習 ' : ''}${s.index + 1} / ${s.round.length}</span><ol class="fc-dots" aria-hidden="true">${dots}</ol>`)}
+    <p class="fc-range"><span>${s.reviewWords ? '「もう一度」の語' : `${s.batchStart + 1}〜${s.batchEnd}語目`}</span><span>得点 <b>${wb.totalScore ?? 0}</b>・覚えた ${s.knownCount} / ${total}</span></p>
+    ${prefButtons()}
+    <div class="fc-stack${left > 1 ? ' has-next' : ''}">
+    <section class="fc-card${enter ? ' is-enter' : ''}${s.revealed ? ' is-revealed' : ''}${flash ? ` is-flash is-${flash === 'known' ? 'ok' : 'ng'}` : ''}" data-card aria-labelledby="wb-word">
       <p class="fc-meta"><span>No. ${word.no}</span><span>${esc(word.chapter)}</span></p>
       ${mark ? `<p class="fc-prev ${mark === 'known' ? 'is-ok' : 'is-ng'}">前回：${mark === 'known' ? '覚えた' : 'もう一度'}</p>` : ''}
       <div class="fc-face">
         <h1 id="wb-word" class="fc-word" lang="${dir === 'en-ja' ? 'en' : 'ja'}">${nl(prompt)}</h1>
         ${dir === 'en-ja' && word.pronunciation ? `<p class="fc-pron">${esc(word.pronunciation)}</p>` : ''}
-        ${dir === 'en-ja' ? speakBtn : ''}
+        ${dir === 'en-ja' ? speakButton() : ''}
       </div>
       ${s.revealed ? `<div class="fc-answer" role="status">
           <p class="fc-answer-text" lang="${dir === 'en-ja' ? 'ja' : 'en'}">${nl(answer)}</p>
           ${dir === 'ja-en' && word.pronunciation ? `<p class="fc-pron">${esc(word.pronunciation)}</p>` : ''}
-          ${dir === 'ja-en' ? speakBtn : ''}
+          ${dir === 'ja-en' ? speakButton() : ''}
         </div>`
         : `<p class="fc-tap">${dir === 'en-ja' ? '意味' : '英単語'}を思い出したら<br><b>タップして答えを見る</b></p>`}
       ${flash ? `<p class="fc-stamp">${flash === 'known' ? '○ 覚えた' : '✕ もう一度'}</p>` : `<p class="fc-stamp fc-stamp-ok" aria-hidden="true">○ 覚えた</p><p class="fc-stamp fc-stamp-ng" aria-hidden="true">✕ もう一度</p>`}
     </section>
+    </div>
     <div class="fc-bottom">
       <div class="fc-actions">
         ${btn('wb-mark', '<b aria-hidden="true">✕</b><span>もう一度</span>', { value: 'review', key: 'mark-review', cls: 'fc-btn fc-ng', disabled: !!flash })}
@@ -599,17 +715,18 @@ function renderWordbook() {
           : btn('wb-reveal', '<span>答え</span>', { cls: 'fc-btn fc-mid fc-flip', disabled: !!flash })}
         ${btn('wb-mark', '<b aria-hidden="true">○</b><span>覚えた</span>', { value: 'known', key: 'mark-known', cls: 'fc-btn fc-ok', disabled: !!flash })}
       </div>
-      <p class="fc-help">カードを右へ払うと「覚えた」、左へ払うと「もう一度」<span class="fc-kbd">キーボード：<kbd>Space</kbd> 答え・<kbd>←</kbd><kbd>1</kbd> もう一度・<kbd>→</kbd><kbd>2</kbd> 覚えた</span></p>
+      <p class="fc-help">← 左へ払う：もう一度　｜　右へ払う：覚えた →<span class="fc-kbd">キーボード：<kbd>Space</kbd> 答え・<kbd>←</kbd> もう一度・<kbd>→</kbd> 覚えた</span></p>
     </div>
   </div>`;
 }
 
-/** カードを指で左右に払う・タップで答えを見る。 */
+/** カードを指で左右に払う（払ったカードは画面の外へ飛んでいく）・タップで答えを見る。 */
 let swipe = null;
 app.addEventListener('pointerdown', (event) => {
   const card = event.target.closest('[data-card]');
   if (!card || event.target.closest('button') || state.wordbook?.flash) return;
   swipe = { card, x: event.clientX, y: event.clientY, dx: 0, id: event.pointerId, moved: false };
+  card.style.transition = 'none';
   card.setPointerCapture?.(event.pointerId);
 });
 app.addEventListener('pointermove', (event) => {
@@ -617,26 +734,36 @@ app.addEventListener('pointermove', (event) => {
   const dx = event.clientX - swipe.x;
   const dy = event.clientY - swipe.y;
   if (!swipe.moved && Math.abs(dx) < 8) return;
-  if (!swipe.moved && Math.abs(dy) > Math.abs(dx)) { swipe = null; return; } // 縦のスクロールを優先
+  if (!swipe.moved && Math.abs(dy) > Math.abs(dx)) { swipe.card.style.transition = ''; swipe = null; return; } // 縦のスクロールを優先
   swipe.moved = true;
   swipe.dx = dx;
-  swipe.card.style.transform = `translateX(${dx}px) rotate(${dx / 24}deg)`;
-  swipe.card.style.setProperty('--swipe-ok', String(Math.max(0, Math.min(1, dx / 100))));
-  swipe.card.style.setProperty('--swipe-ng', String(Math.max(0, Math.min(1, -dx / 100))));
+  swipe.card.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+  swipe.card.style.setProperty('--swipe-ok', String(Math.max(0, Math.min(1, dx / 90))));
+  swipe.card.style.setProperty('--swipe-ng', String(Math.max(0, Math.min(1, -dx / 90))));
 });
 const endSwipe = (event) => {
   if (!swipe || event.pointerId !== swipe.id) return;
   const { card, dx, moved } = swipe;
   swipe = null;
-  card.style.transform = '';
-  card.style.removeProperty('--swipe-ok');
-  card.style.removeProperty('--swipe-ng');
-  if (event.type === 'pointercancel') return;
-  if (moved && Math.abs(dx) > 90) { markCard(dx > 0 ? 'known' : 'review'); return; }
-  if (!moved && !state.wordbook.session.revealed) { state.wordbook.session.reveal(); render({ focus: 'mark-known' }); }
+  card.style.transition = '';
+  const reset = () => { card.style.transform = ''; card.style.removeProperty('--swipe-ok'); card.style.removeProperty('--swipe-ng'); };
+  if (event.type === 'pointercancel') { reset(); return; }
+  const s = state.wordbook.session;
+  if (moved && Math.abs(dx) > 80) {
+    const status = dx > 0 ? 'known' : 'review';
+    if (status === 'review' && !s.revealed) { reset(); markCard(status); return; } // 答えを見せてから
+    card.style.transition = 'transform .22s ease-in, opacity .22s ease-in';
+    card.style.transform = `translateX(${dx > 0 ? 130 : -130}vw) rotate(${dx > 0 ? 28 : -28}deg)`;
+    card.style.opacity = '0';
+    setTimeout(() => markCard(status), 200);
+    return;
+  }
+  reset();
+  if (!moved && !s.revealed) { s.reveal(); sfx('flip'); render({ focus: 'mark-known' }); }
 };
 app.addEventListener('pointerup', endSwipe);
 app.addEventListener('pointercancel', endSwipe);
+if (canSpeak) speechSynthesis.addEventListener?.('voiceschanged', () => { if (state.screen === 'wordbook' && !state.wordbook?.preview) render(); });
 
 // ---------- 単語帳プリント ----------
 function sheetHtml(words, mode, page, pageCount) {
@@ -844,14 +971,22 @@ const actions = {
     if (state.run?.origin.type === 'wordbook' && state.wordbook) { state.run = null; state.screen = 'wordbook'; render({ focusMain: true }); }
     else goSetup();
   },
-  'wb-reveal': () => { state.wordbook.session.reveal(); return { focus: 'mark-known' }; },
+  'wb-reveal': () => { state.wordbook.session.reveal(); sfx('flip'); return { focus: 'mark-known' }; },
   'wb-mark': (v) => markCard(v),
-  speak: () => { const s = state.wordbook?.session; if (s?.current) speak(s.current.english); },
+  speak: () => {
+    const wb = state.wordbook;
+    const word = wb?.check && !wb.check.complete ? wb.check.current.word : wb?.session.current;
+    if (word) speak(word.english);
+  },
+  'check-answer': (v) => checkAnswer(v),
+  'check-next': () => checkNext(),
+  'pref-voice': () => { cardPrefs.autoVoice = !cardPrefs.autoVoice; if (!cardPrefs.autoVoice && canSpeak) speechSynthesis.cancel(); lastSpoken = ''; },
+  'pref-sound': () => { cardPrefs.sound = !cardPrefs.sound; },
   'wb-move': (v) => { state.wordbook.session.move(Number(v)); },
-  'wb-next': () => { state.wordbook.session.nextBatch(); return { focus: 'wb-reveal' }; },
-  'wb-repeat': () => { state.wordbook.session.repeatBatch(); return { focus: 'wb-reveal' }; },
-  'wb-review': () => { state.wordbook.session.reviewMissed(); return { focus: 'wb-reveal' }; },
-  'wb-restart-all': () => { state.wordbook.session.restartAll(); return { focus: 'wb-reveal' }; },
+  'wb-next': () => { state.wordbook.check = null; state.wordbook.session.nextBatch(); return { focus: 'wb-reveal' }; },
+  'wb-repeat': () => { state.wordbook.check = null; state.wordbook.session.repeatBatch(); return { focus: 'wb-reveal' }; },
+  'wb-review': () => { state.wordbook.check = null; state.wordbook.session.reviewMissed(); return { focus: 'wb-reveal' }; },
+  'wb-restart-all': () => { state.wordbook.check = null; state.wordbook.session.restartAll(); return { focus: 'wb-reveal' }; },
   'wb-test': startWordbookTest,
   'wb-preview': () => { Object.assign(state.wordbook, { preview: true, page: 0 }); return { focusMain: true }; },
   'wb-close-preview': () => { state.wordbook.preview = false; return { focusMain: true }; },
@@ -862,7 +997,7 @@ const actions = {
   'wb-print': printWordbook,
 };
 // 自分で描画する操作（非同期・画面遷移を含む）
-const selfRendering = new Set(['home', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak']);
+const selfRendering = new Set(['home', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
 
 document.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');
@@ -937,6 +1072,11 @@ document.addEventListener('keydown', (event) => {
     const n = '1234'.indexOf(event.key);
     if (!answered && n >= 0) { event.preventDefault(); answer(run.results[run.index].item.choices[n]); }
     else if (answered && event.key === 'Enter' && !event.target.matches?.('button')) { event.preventDefault(); next(); }
+  } else if (state.screen === 'wordbook' && !state.wordbook.preview && state.wordbook.check && !state.wordbook.check.complete) {
+    const check = state.wordbook.check;
+    const n = '1234'.indexOf(event.key);
+    if (!check.answered && n >= 0) { event.preventDefault(); checkAnswer(n); }
+    else if (check.answered && event.key === 'Enter' && !event.target.matches?.('button')) { event.preventDefault(); checkNext(); }
   } else if (state.screen === 'wordbook' && !state.wordbook.preview && !state.wordbook.session.complete) {
     const s = state.wordbook.session;
     if ((event.key === ' ' || event.key === 'Enter') && !s.revealed && !event.target.matches?.('button')) { event.preventDefault(); s.reveal(); render({ focus: 'mark-known' }); }
