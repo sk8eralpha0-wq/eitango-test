@@ -550,18 +550,32 @@ function printWordbook() {
 function renderTestPrint(items, bank) {
   const dir = state.direction;
   const pron = showPron();
-  const header = `<dl><div><dt>テスト番号</dt><dd>${esc(testNo())}</dd></div><div><dt>範囲</dt><dd>${esc(label())}</dd></div><div><dt>出題</dt><dd>${dirLabel()}</dd></div></dl>`;
+  const total = items.length;
+  const bankOn = state.printHint === 'wordbank';
+  const instruction = (dir === 'en-ja' ? '次の英単語の意味を日本語で書きなさい。' : '次の日本語を英語で書きなさい。')
+    + (bankOn ? '（下の語群から選んで書くこと）' : '');
+  const meta = `<p class="pt-meta">${esc(info().label)}　${esc(label())}　${dirLabel()}　テスト番号 ${esc(testNo())}</p>`;
+  const prompt = (it) => `<span class="pt-word">${nl(promptOf(it.word, dir))}</span>${pron && dir === 'en-ja' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}`;
+  // 罫線の表。印刷では2段に流し込み、各ページで左の段 → 右の段の順に並ぶ。
+  const table = (cell) => `<ol class="pt-table">${items.map((it, i) => `<li><span class="pt-n">${i + 1}</span><span class="pt-q">${prompt(it)}</span><span class="pt-a">${cell(it)}</span></li>`).join('')}</ol>`;
   const questions = state.printOutput === 'answers' ? '' : `
     <div class="pt-sheet">
-      <header class="pt-header"><div><p>${esc(info().label)}</p><h1>英単語テスト</h1></div>${header}</header>
-      <div class="pt-name">名前<span></span><em>／ ${items.length}</em></div>
-      <ol class="pt-questions">${items.map((it, i) => `<li><span class="pt-index">${i + 1}.</span><span class="pt-no">No. ${it.word.no}</span><b>${nl(promptOf(it.word, dir))}${pron && dir === 'en-ja' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}</b><span class="pt-line"></span></li>`).join('')}</ol>
-      ${state.printHint === 'wordbank' ? `<aside class="pt-bank"><p><b>語群</b>下の語群から選んで書きましょう。</p><ul>${bank.map((a) => `<li>${nl(a)}</li>`).join('')}</ul></aside>` : ''}
+      <header class="pt-header">
+        <div class="pt-title"><h1>英単語テスト</h1>${meta}<p class="pt-name">名前<span></span></p></div>
+        <div class="pt-score" aria-label="得点"><span>得点</span><b></b><em>／ ${total}</em></div>
+      </header>
+      <p class="pt-instruction">${instruction}</p>
+      ${table(() => '')}
+      ${bankOn ? `<aside class="pt-bank"><p><b>語群</b></p><ul>${bank.map((a) => `<li>${nl(a)}</li>`).join('')}</ul></aside>` : ''}
     </div>`;
   const answers = state.printOutput === 'questions' ? '' : `
     <div class="pt-sheet pt-answers-sheet ${state.printOutput === 'answers' ? 'first' : ''}">
-      <header class="pt-header compact"><div><p>${esc(info().label)}　テスト番号 ${esc(testNo())}</p><h1>解答</h1></div><strong>${esc(label())}</strong></header>
-      <ol class="pt-answers">${items.map((it, i) => `<li><span>${i + 1}</span><b>${nl(promptOf(it.word, dir))}</b><em>${nl(it.answer)}${pron && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}</em></li>`).join('')}</ol>
+      <header class="pt-header">
+        <div class="pt-title"><h1>英単語テスト　解答</h1>${meta}</div>
+        <div class="pt-score is-key"><span>満点</span><em>${total}点</em></div>
+      </header>
+      <p class="pt-instruction">各1点。</p>
+      ${table((it) => `<span class="keep-lines">${esc(it.answer)}</span>${pron && dir === 'ja-en' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}`)}
     </div>`;
   return questions + answers;
 }

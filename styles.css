@@ -287,36 +287,33 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
   .wb-sheet:last-child { break-after: auto; }
   .wb-sheet-table tr, .wb-sheet-header, .wb-sheet-footer { break-inside: avoid; }
 
-  #print-test { font-size: 10pt; }
+  #print-test { font-size: 10pt; color: #000; }
   .pt-answers-sheet { break-before: page; }
   .pt-answers-sheet.first { break-before: auto; }
-  .pt-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm; padding-bottom: 3mm; border-bottom: 2px solid #111; }
-  .pt-header p { margin: 0 0 1mm; font-size: 8pt; font-weight: 800; }
-  .pt-header h1 { margin: 0; font-size: 20pt; }
-  .pt-header dl { margin: 0; display: grid; gap: .5mm; max-width: 65%; }
-  .pt-header dl div { display: flex; gap: 3mm; }
-  .pt-header dt { flex: none; color: #555; font-size: 8pt; }
-  .pt-header dd { margin: 0; font-size: 8.5pt; font-weight: 700; overflow-wrap: anywhere; }
-  .pt-header.compact { align-items: center; margin-bottom: 5mm; }
-  .pt-header.compact strong { font-size: 9pt; max-width: 60%; overflow-wrap: anywhere; text-align: right; }
-  .pt-name { display: flex; align-items: flex-end; gap: 3mm; width: 90mm; margin: 5mm 0 4mm auto; font-weight: 700; }
-  .pt-name span { flex: 1; height: 7mm; border-bottom: 1px solid #333; }
-  .pt-name em { font-style: normal; }
-  .pt-questions { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; }
-  .pt-questions li { display: grid; grid-template-columns: 9mm 1fr; grid-template-rows: auto auto 9mm; padding: 2mm 0; border-bottom: .4px solid #bbb; break-inside: avoid; }
-  .pt-index { grid-row: 1 / 3; font-weight: 800; }
-  .pt-no { color: #777; font-size: 7pt; }
-  .pt-questions b { font-size: 11pt; overflow-wrap: anywhere; }
-  .pt-questions small, .pt-answers small { display: block; color: #444; font-size: 7.5pt; font-weight: 500; }
-  .pt-line { grid-column: 2; border-bottom: 1px solid #777; }
-  .pt-bank { margin-top: 6mm; padding: 3mm 4mm; border: 1.5px solid #333; border-radius: 2mm; break-inside: avoid; }
-  .pt-bank p { margin: 0 0 2mm; font-size: 8pt; color: #555; }
-  .pt-bank p b { background: #111; color: #fff; padding: .5mm 2.5mm; border-radius: 1mm; margin-right: 3mm; font-size: 9pt; }
-  .pt-bank ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2mm 6mm; }
+  .pt-header { display: flex; justify-content: space-between; align-items: stretch; gap: 6mm; padding-bottom: 3mm; border-bottom: 2px solid #000; }
+  .pt-title { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+  .pt-title h1 { margin: 0; font-size: 18pt; letter-spacing: .05em; }
+  .pt-meta { margin: 1mm 0 0; font-size: 8.5pt; overflow-wrap: anywhere; }
+  .pt-name { display: flex; align-items: flex-end; gap: 3mm; width: 95mm; margin: 4mm 0 0; font-size: 10.5pt; font-weight: 700; }
+  .pt-name span { flex: 1; height: 7mm; border-bottom: 1px solid #000; }
+  .pt-score { flex: none; display: grid; grid-template-columns: auto; grid-template-rows: auto 1fr auto; width: 34mm; min-height: 24mm; border: 1.5px solid #000; }
+  .pt-score span { padding: .8mm 2mm; border-bottom: 1px solid #000; font-size: 8.5pt; font-weight: 700; background: #f0f0f0; }
+  .pt-score em { font-style: normal; text-align: right; padding: 0 2.5mm 1.5mm; font-size: 12pt; font-weight: 700; }
+  .pt-score.is-key { min-height: 0; grid-template-rows: auto auto; }
+  .pt-score.is-key em { padding-top: 2mm; }
+  .pt-instruction { margin: 4mm 0 2.5mm; font-size: 10.5pt; font-weight: 700; }
+  /* 罫線の表：2段に流し込む。各行は 番号｜問題｜解答欄 */
+  .pt-table { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 6mm; column-fill: balance; }
+  .pt-table li { display: grid; grid-template-columns: 8mm minmax(0, 1fr) minmax(0, 1.15fr); min-height: 11mm; border: 1px solid #000; margin-top: -1px; break-inside: avoid; }
+  .pt-table li > span { padding: 1.2mm 1.8mm; display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere; }
+  .pt-n { align-items: center; border-right: 1px solid #000; font-weight: 700; font-size: 9.5pt; padding-inline: 0 !important; }
+  .pt-q { border-right: 1px solid #000; }
+  .pt-word { font-size: 10.5pt; font-weight: 700; }
+  .pt-table small { display: block; color: #333; font-size: 7pt; font-weight: 500; }
+  .pt-answers-sheet .pt-a { font-weight: 700; font-size: 10pt; }
+  .pt-bank { margin-top: 5mm; padding: 2.5mm 4mm; border: 1.5px solid #000; break-inside: avoid; }
+  .pt-bank p { margin: 0 0 1.5mm; }
+  .pt-bank p b { background: #000; color: #fff; padding: .3mm 2.5mm; font-size: 9pt; }
+  .pt-bank ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5mm 6mm; }
   .pt-bank li { font-size: 9.5pt; font-weight: 700; }
-  .pt-answers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
-  .pt-answers li { display: grid; grid-template-columns: 7mm minmax(22mm, .8fr) 1.2fr; gap: 2mm; padding: 1.5mm 0; border-bottom: .4px solid #bbb; break-inside: avoid; }
-  .pt-answers li > span { color: #555; font-weight: 700; }
-  .pt-answers b, .pt-answers em { font-style: normal; overflow-wrap: anywhere; }
-  .pt-answers em { font-weight: 700; }
 }
