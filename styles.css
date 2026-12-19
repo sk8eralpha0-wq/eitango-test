@@ -250,19 +250,28 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .wb-sheet-instruction { margin: 0 0 3mm; font-size: 8.5pt; }
 .wb-sheet-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
 .wb-sheet-table .c-no { width: 12mm; }
-.wb-sheet-list .c-en { width: 42%; }
 .wb-sheet-table th, .wb-sheet-table td { border: 1px solid #888; padding: 2mm; text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
 .wb-sheet-table th { background: #f0f2f5; font-size: 9pt; }
 .wb-sheet-table strong { font-size: 12pt; }
 .wb-sheet-table small { display: block; margin-top: 1mm; font-size: 8pt; }
 .wb-sheet-table .no { text-align: center; font-size: 8pt; padding-inline: 1mm; }
 .wb-sheet-table .no span { display: block; margin-top: 1.5mm; font-size: 11pt; }
-.wb-sheet-list tbody tr { height: 13mm; }
-.wb-sheet-list .c-no { width: 15mm; }
-.wb-sheet-list .no { white-space: nowrap; }
-.wb-sheet-list .no span { display: inline; margin: 0 0 0 1mm; }
 .wb-direction { margin: 8px 0; max-width: 620px; }
 .wb-sheet-footer { text-align: right; font-size: 8pt; margin-top: 3mm; }
+/* 範囲表（2段組） */
+.rl-note { margin: 2mm 0; font-size: 8pt; }
+.rl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+.rl-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.rl-table .r-no { width: 11mm; }
+.rl-table .r-en { width: 42%; }
+.rl-table th, .rl-table td { border: 1px solid #000; padding: .8mm 1.2mm; text-align: left; vertical-align: middle; overflow-wrap: anywhere; line-height: 1.25; }
+.rl-table th { padding-block: .6mm; font-size: 7pt; background: #f0f0f0; }
+.rl-table tbody tr { height: 6.4mm; }
+.rl-table td { font-size: 8.5pt; }
+.rl-table td.no { font-size: 6.5pt; white-space: nowrap; padding-inline: .8mm; }
+.rl-table td.no span { margin-right: .8mm; font-size: 8pt; }
+.rl-table strong { font-size: 9pt; }
+.rl-table small { margin-left: 1.2mm; font-size: 6pt; color: #333; }
 /* 練習プリント */
 .pr-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; padding-bottom: 2mm; border-bottom: 2px solid #000; }
 .pr-title { min-width: 0; }

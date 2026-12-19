@@ -6,7 +6,7 @@ import { defaultScope, selectPool, plannedCount, rangeLabel, sortedUnique } from
 import { canMakeQuiz, promptOf, REQUIRED_CHOICES } from './core/normalize.js';
 import { makeQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
 import { WordbookSession } from './core/wordbook.js';
-import { paginateWords } from './core/print.js';
+import { paginateWords, pairColumns, balanceLastPage } from './core/print.js';
 import { esc, nl } from './ui/html.js';
 
 const library = createLibrary(fetchLoader(new URL('./data/', document.baseURI)));
@@ -546,22 +546,25 @@ function sheetHtml(words, mode, page, pageCount) {
   return mode === 'practice' ? practiceSheetHtml(words, page, pageCount) : listSheetHtml(words, page, pageCount);
 }
 
-function listSheetHtml(words, page, pageCount) {
+/** 範囲表：練習欄なしの2段組。columns は [左の段の語, 右の段の語]。 */
+function listSheetHtml(columns, page, pageCount) {
   const total = state.wordbook.session.words.length;
   const pron = hasPronunciation(state.dataset);
-  return `<article class="wb-sheet wb-sheet-list">
-    <header class="wb-sheet-header">
-      <p>${esc(info().label)}</p>
-      <h2>英単語テスト 範囲表</h2>
-      <p class="wb-sheet-meta">テスト範囲：${esc(label())} ／ ${total}語 ／ テスト番号：${esc(testNo())}</p>
-    </header>
-    <div class="wb-sheet-name"><span>日付：　　月　　日</span><span>名前：<i></i></span></div>
-    <p class="wb-sheet-instruction">テストに出る単語の一覧です。覚えた単語の□にチェックしましょう。</p>
-    <table class="wb-sheet-table">
-      <colgroup><col class="c-no"><col class="c-en"><col class="c-ja"></colgroup>
+  const table = (words) => `<table class="rl-table">
+      <colgroup><col class="r-no"><col class="r-en"><col class="r-ja"></colgroup>
       <thead><tr><th scope="col">No.</th><th scope="col">英単語${pron ? '・発音' : ''}</th><th scope="col">日本語の意味</th></tr></thead>
-      <tbody>${words.map((w) => `<tr><td class="no">${w.no}<span>□</span></td><td><strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}</td><td>${nl(w.japanese)}</td></tr>`).join('')}</tbody>
-    </table>
+      <tbody>${words.map((w) => `<tr><td class="no"><span>□</span>${w.no}</td><td><strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}</td><td>${nl(w.japanese)}</td></tr>`).join('')}</tbody>
+    </table>`;
+  return `<article class="wb-sheet wb-sheet-list">
+    <header class="pr-header">
+      <div class="pr-title">
+        <h2>英単語テスト 範囲表</h2>
+        <p>${esc(info().label)}　テスト範囲：${esc(label())}　${total}語　テスト番号 ${esc(testNo())}</p>
+      </div>
+      <p class="pr-name">名前<i></i></p>
+    </header>
+    <p class="rl-note">テストに出る単語の一覧です（左の段 → 右の段の順）。覚えた単語の□に印を付けましょう。</p>
+    <div class="rl-cols">${columns.map(table).join('')}</div>
     <footer class="wb-sheet-footer">${page + 1} / ${pageCount} ページ</footer>
   </article>`;
 }
@@ -605,7 +608,7 @@ function measurePages() {
   const wb = state.wordbook;
   const words = wb.session.words;
   const box = document.getElementById('measure');
-  box.innerHTML = sheetHtml(words, wb.mode, 0, 1);
+  box.innerHTML = sheetHtml(wb.mode === 'list' ? [words] : words, wb.mode, 0, 1);
   const sheet = box.querySelector('.wb-sheet');
   const rows = [...sheet.querySelectorAll('tbody tr')];
   const footer = sheet.querySelector('.wb-sheet-footer');
@@ -615,20 +618,22 @@ function measurePages() {
   const footerH = footer.getBoundingClientRect().height + parseFloat(getComputedStyle(footer).marginTop);
   // 印刷領域の高さ 297 - 13×2 = 271mm。端数の丸めに 3mm の余裕を取る（文字を切らない）。
   const available = (271 - 3) * pxPerMm - prefix - footerH;
-  const pages = paginateWords(words, wb.mode, rows.map((r) => r.getBoundingClientRect().height), available);
+  const split = paginateWords(words, wb.mode, rows.map((r) => r.getBoundingClientRect().height), available);
+  const heights = new Map(words.map((w, i) => [w, rows[i].getBoundingClientRect().height]));
+  const pages = wb.mode === 'list' ? balanceLastPage(pairColumns(split), (w) => heights.get(w), available) : split;
   box.innerHTML = '';
   return pages;
 }
 
 function renderWordbookPreview() {
   const wb = state.wordbook;
-  const pages = wb.pages ?? paginateWords(wb.session.words, wb.mode);
+  const pages = wb.pages ?? (wb.mode === 'list' ? pairColumns(paginateWords(wb.session.words, 'list')) : paginateWords(wb.session.words, wb.mode));
   const page = Math.min(wb.page, pages.length - 1);
   return `<div class="shell wb-preview">
     <div class="toolbar">${wb.fromSetup ? btn('home', '← 設定に戻る', { cls: 'ghost' }) : btn('wb-close-preview', '← カード学習へ', { cls: 'ghost' })}${btn('wb-print', `全${pages.length}ページを印刷`, { cls: 'primary', disabled: !wb.pages })}</div>
     <h1 class="page-title">範囲表・練習プリント <small>${esc(info().label)}・${esc(label())}・${wb.session.words.length}語</small></h1>
     <div class="segmented" role="group" aria-label="プリントの種類">
-      ${btn('wb-mode', '範囲表（1ページ14語まで）', { value: 'list', key: 'wbm-l', pressed: wb.mode === 'list' })}
+      ${btn('wb-mode', '範囲表（2段組・1ページ80語まで）', { value: 'list', key: 'wbm-l', pressed: wb.mode === 'list' })}
       ${btn('wb-mode', '練習プリント（1ページ20語まで）', { value: 'practice', key: 'wbm-p', pressed: wb.mode === 'practice' })}
     </div>
     ${wb.mode === 'practice' ? `<div class="opt-row wb-direction"><span class="opt-label" id="wbd-label">練習の向き（テストと同じ）</span>
