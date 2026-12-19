@@ -140,11 +140,6 @@ input:focus-visible { border-color: var(--blue); outline: 3px solid rgba(31, 75,
 .summary-list div { display: grid; grid-template-columns: 3em 1fr; gap: 8px; }
 .summary-list dt { color: var(--muted); }
 .summary-list dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.print-box { border-top: 1px solid var(--line); padding-top: 8px; }
-.print-box summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; color: var(--muted); }
-.print-options { display: grid; gap: 8px; }
-.print-options .segmented { margin: 0; }
-.opt-label { margin: 8px 0 0; font-size: 13px; font-weight: 800; }
 
 /* テスト */
 .quiz, .wordbook, .result { padding-bottom: 48px; max-width: 760px; }
@@ -254,6 +249,57 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .writing span:last-child { border-bottom: 0; }
 .wb-sheet-footer { text-align: right; font-size: 8pt; margin-top: 3mm; }
 
+/* テスト用紙（印刷と確認画面で同じ組版） */
+.pt-sheet { font-size: 10pt; line-height: 1.45; color: #000; }
+.pt-header { display: flex; justify-content: space-between; align-items: stretch; gap: 6mm; padding-bottom: 3mm; border-bottom: 2px solid #000; }
+.pt-title { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.pt-title h1 { margin: 0; font-size: 18pt; letter-spacing: .05em; }
+.pt-meta { margin: 1mm 0 0; font-size: 8.5pt; overflow-wrap: anywhere; }
+.pt-name { display: flex; align-items: flex-end; gap: 3mm; width: 95mm; margin: 4mm 0 0; font-size: 10.5pt; font-weight: 700; }
+.pt-name span { flex: 1; height: 7mm; border-bottom: 1px solid #000; }
+.pt-score { flex: none; display: grid; grid-template-columns: auto; grid-template-rows: auto 1fr auto; width: 34mm; min-height: 24mm; border: 1.5px solid #000; }
+.pt-score span { padding: .8mm 2mm; border-bottom: 1px solid #000; font-size: 8.5pt; font-weight: 700; background: #f0f0f0; }
+.pt-score em { font-style: normal; text-align: right; padding: 0 2.5mm 1.5mm; font-size: 12pt; font-weight: 700; }
+.pt-score.is-key { min-height: 0; grid-template-rows: auto auto; }
+.pt-score.is-key em { padding-top: 2mm; }
+.pt-instruction { margin: 4mm 0 2.5mm; font-size: 10.5pt; font-weight: 700; }
+/* 罫線の表：2段に流し込む。各行は 番号｜問題｜解答欄 */
+.pt-table { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 6mm; column-fill: balance; }
+.pt-table li { display: grid; grid-template-columns: 8mm minmax(0, 1fr) minmax(0, 1.15fr); min-height: 11mm; border: 1px solid #000; margin-top: -1px; break-inside: avoid; }
+.pt-table li > span { padding: 1.2mm 1.8mm; display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere; }
+.pt-n { align-items: center; border-right: 1px solid #000; font-weight: 700; font-size: 9.5pt; padding-inline: 0 !important; }
+.pt-q { border-right: 1px solid #000; }
+.pt-word { font-size: 10.5pt; font-weight: 700; }
+.pt-table small { display: block; color: #333; font-size: 7pt; font-weight: 500; }
+.pt-answers-sheet .pt-a { font-weight: 700; font-size: 10pt; }
+.pt-bank { margin-top: 5mm; padding: 2.5mm 4mm; border: 1.5px solid #000; break-inside: avoid; }
+.pt-bank p { margin: 0 0 1.5mm; }
+.pt-bank p b { background: #000; color: #fff; padding: .3mm 2.5mm; font-size: 9pt; }
+.pt-bank ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5mm 6mm; }
+.pt-bank li { font-size: 9.5pt; font-weight: 700; }
+
+/* 右側の欄（印刷が主役） */
+.summary-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.summary-pool { margin: 0; color: var(--muted); font-weight: 700; }
+.summary-print, .summary-screen { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.summary-print h2, .summary-screen h2 { margin: 0; font-size: 16px; }
+.summary-screen h2 { color: var(--muted); font-size: 14px; }
+.screen-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.screen-actions button { padding-inline: 8px; font-size: 14px; }
+.print-options { display: grid; gap: 8px; }
+.opt-row { display: grid; gap: 4px; }
+.opt-row .segmented { margin: 0; }
+.opt-label { font-size: 13px; font-weight: 800; color: var(--muted); }
+
+/* テスト用紙の確認画面 */
+.test-preview { padding-bottom: 48px; }
+.test-preview .print-options { max-width: 520px; margin: 8px 0; }
+.test-preview .opt-row { grid-template-columns: 7em 1fr; align-items: center; }
+.test-preview .sheet-scroll { display: grid; gap: 20px; justify-content: start; }
+.test-preview .paper { margin: 0; }
+@media (min-width: 900px) { .test-preview .sheet-scroll { justify-content: center; } }
+@media (max-width: 640px) { .test-preview .opt-row { grid-template-columns: 1fr; } .test-preview .segmented button { padding-inline: 4px; } }
+
 /* 狭い画面 */
 @media (max-width: 900px) {
   .setup-grid { grid-template-columns: 1fr; }
@@ -290,30 +336,4 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
   #print-test { font-size: 10pt; color: #000; }
   .pt-answers-sheet { break-before: page; }
   .pt-answers-sheet.first { break-before: auto; }
-  .pt-header { display: flex; justify-content: space-between; align-items: stretch; gap: 6mm; padding-bottom: 3mm; border-bottom: 2px solid #000; }
-  .pt-title { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
-  .pt-title h1 { margin: 0; font-size: 18pt; letter-spacing: .05em; }
-  .pt-meta { margin: 1mm 0 0; font-size: 8.5pt; overflow-wrap: anywhere; }
-  .pt-name { display: flex; align-items: flex-end; gap: 3mm; width: 95mm; margin: 4mm 0 0; font-size: 10.5pt; font-weight: 700; }
-  .pt-name span { flex: 1; height: 7mm; border-bottom: 1px solid #000; }
-  .pt-score { flex: none; display: grid; grid-template-columns: auto; grid-template-rows: auto 1fr auto; width: 34mm; min-height: 24mm; border: 1.5px solid #000; }
-  .pt-score span { padding: .8mm 2mm; border-bottom: 1px solid #000; font-size: 8.5pt; font-weight: 700; background: #f0f0f0; }
-  .pt-score em { font-style: normal; text-align: right; padding: 0 2.5mm 1.5mm; font-size: 12pt; font-weight: 700; }
-  .pt-score.is-key { min-height: 0; grid-template-rows: auto auto; }
-  .pt-score.is-key em { padding-top: 2mm; }
-  .pt-instruction { margin: 4mm 0 2.5mm; font-size: 10.5pt; font-weight: 700; }
-  /* 罫線の表：2段に流し込む。各行は 番号｜問題｜解答欄 */
-  .pt-table { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 6mm; column-fill: balance; }
-  .pt-table li { display: grid; grid-template-columns: 8mm minmax(0, 1fr) minmax(0, 1.15fr); min-height: 11mm; border: 1px solid #000; margin-top: -1px; break-inside: avoid; }
-  .pt-table li > span { padding: 1.2mm 1.8mm; display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere; }
-  .pt-n { align-items: center; border-right: 1px solid #000; font-weight: 700; font-size: 9.5pt; padding-inline: 0 !important; }
-  .pt-q { border-right: 1px solid #000; }
-  .pt-word { font-size: 10.5pt; font-weight: 700; }
-  .pt-table small { display: block; color: #333; font-size: 7pt; font-weight: 500; }
-  .pt-answers-sheet .pt-a { font-weight: 700; font-size: 10pt; }
-  .pt-bank { margin-top: 5mm; padding: 2.5mm 4mm; border: 1.5px solid #000; break-inside: avoid; }
-  .pt-bank p { margin: 0 0 1.5mm; }
-  .pt-bank p b { background: #000; color: #fff; padding: .3mm 2.5mm; font-size: 9pt; }
-  .pt-bank ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.5mm 6mm; }
-  .pt-bank li { font-size: 9.5pt; font-weight: 700; }
 }

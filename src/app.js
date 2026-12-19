@@ -28,6 +28,7 @@ const state = {
   printHint: 'none', // none | wordbank
   run: null, // テストの進行
   wordbook: null, // { session, preview, mode, page, pages, pagesReady }
+  preview: null, // テスト用紙の確認画面 { items, bank }
   message: '',
 };
 
@@ -59,6 +60,7 @@ function goSetup() {
   state.screen = 'setup';
   state.run = null;
   state.wordbook = null; // 設定へ戻ると単語帳の進捗はリセット
+  state.preview = null;
   render({ focusMain: true });
 }
 
@@ -127,14 +129,22 @@ function openWordbook(preview = false) {
   render({ focusMain: true });
 }
 
-function printTest() {
+function openTestPreview() {
   const words = pool();
   if (!words.length) return;
   const n = count();
   const key = testKey(state.scope, state.direction, n, testNo());
   // 印刷では選択肢を使わないので、出題順だけを作る（1語でも印刷できる）。
   const items = makeQuiz(words, n, key, state.direction).items;
-  $print.test.innerHTML = renderTestPrint(items, wordBank(items, key));
+  state.preview = { items, bank: wordBank(items, key) };
+  state.screen = 'testPreview';
+  render({ focusMain: true });
+}
+
+function printTest() {
+  const pv = state.preview;
+  if (!pv) return;
+  $print.test.innerHTML = renderTestPrint(pv.items, pv.bank);
   printNow('test');
 }
 
@@ -151,9 +161,10 @@ function render(opts = {}) {
   document.getElementById('header-stat').textContent = state.words.length
     ? `${info().label}・${state.words.length}語・${state.sections.length}${info().unit}` : '';
   if (!state.scope) { app.innerHTML = `<p class="shell loading">${esc(state.message || '読み込み中…')}</p>`; return; }
-  const view = { setup: renderSetup, quiz: renderQuiz, result: renderResult, wordbook: renderWordbook }[state.screen];
+  const view = { setup: renderSetup, quiz: renderQuiz, result: renderResult, wordbook: renderWordbook, testPreview: renderTestPreview }[state.screen];
   app.innerHTML = view();
   if (state.screen === 'wordbook') afterWordbookRender();
+  if (state.screen === 'testPreview') fitPapers();
   const key = opts.focus ?? (opts.focusMain ? null : active);
   if (opts.focusMain) { app.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
   if (key) app.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: !opts.focus });
@@ -295,42 +306,81 @@ function renderCountButtons() {
 function renderSummary() {
   const words = pool();
   const canQuiz = canMakeQuiz(words, state.direction);
-  let status;
-  if (!words.length) status = `<p class="warn" role="status">条件に合う単語がありません。${state.dataset === 'integrated' ? '学年・レベル・範囲' : '範囲'}を選び直してください。</p>`;
-  else if (!canQuiz) status = `<p class="warn" role="status">4択テストには、ちがう答えが${REQUIRED_CHOICES}つ以上ある範囲が必要です。単語帳と印刷は使えます。</p>`;
-  else status = '';
-  return `<aside class="summary" aria-label="テストの内容と開始" data-region="summary">
-    <p class="summary-count"><b>${count()}</b><span>問</span></p>
+  const empty = !words.length
+    ? `<p class="warn" role="status">条件に合う単語がありません。${state.dataset === 'integrated' ? '学年・レベル・範囲' : '範囲'}を選び直してください。</p>` : '';
+  return `<aside class="summary" aria-label="印刷とテストの開始" data-region="summary">
+    <div class="summary-head">
+      <p class="summary-count"><b>${count()}</b><span>問</span></p>
+      <p class="summary-pool">対象 ${words.length}語</p>
+    </div>
     <dl class="summary-list">
       <div><dt>教材</dt><dd>${esc(info().label)}</dd></div>
       <div><dt>範囲</dt><dd>${esc(label())}</dd></div>
-      <div><dt>対象</dt><dd>${words.length}語</dd></div>
-      <div><dt>向き</dt><dd>${dirLabel()}（4択）</dd></div>
+      <div><dt>向き</dt><dd>${dirLabel()}</dd></div>
       <div><dt>番号</dt><dd>${esc(testNo())}</dd></div>
     </dl>
-    ${status}
-    ${btn('start-test', 'テストを始める', { cls: 'primary big', disabled: !canQuiz })}
-    ${btn('open-wordbook', '単語帳で学習する（5語ずつ）', { cls: 'secondary big', disabled: !words.length })}
-    <details class="print-box">
-      <summary>先生用：印刷する</summary>
-      <div class="print-options">
-        <p class="opt-label">テスト用紙</p>
-        <div class="segmented small" role="group" aria-label="印刷する内容">
+    ${empty}
+    <section class="summary-print" aria-labelledby="print-title">
+      <h2 id="print-title">テストを印刷</h2>
+      ${renderPrintOptions()}
+      ${btn('preview-test', `用紙を確認して印刷（${count()}問）`, { cls: 'primary big', disabled: !words.length })}
+      ${btn('open-wordbook-print', `単語帳プリントを作る（${words.length}語）`, { cls: 'secondary', disabled: !words.length })}
+    </section>
+    <section class="summary-screen" aria-labelledby="screen-title">
+      <h2 id="screen-title">画面で使う</h2>
+      <div class="screen-actions">
+        ${btn('start-test', '4択テストを始める', { cls: 'secondary', disabled: !canQuiz })}
+        ${btn('open-wordbook', '単語カード', { cls: 'secondary', disabled: !words.length })}
+      </div>
+      ${words.length && !canQuiz ? `<p class="note" role="status">4択テストには、ちがう答えが${REQUIRED_CHOICES}つ以上ある範囲が必要です（印刷と単語カードは使えます）。</p>` : ''}
+    </section>
+  </aside>`;
+}
+
+/** 印刷する内容と語群の選択（設定画面と用紙の確認画面で共通）。 */
+function renderPrintOptions() {
+  return `<div class="print-options">
+      <div class="opt-row"><span class="opt-label" id="po-label">印刷する内容</span>
+        <div class="segmented small" role="group" aria-labelledby="po-label">
           ${btn('print-output', '問題のみ', { value: 'questions', key: 'po-q', pressed: state.printOutput === 'questions' })}
           ${btn('print-output', '問題＋解答', { value: 'both', key: 'po-b', pressed: state.printOutput === 'both' })}
           ${btn('print-output', '解答のみ', { value: 'answers', key: 'po-a', pressed: state.printOutput === 'answers' })}
-        </div>
-        <div class="segmented small" role="group" aria-label="語群">
-          ${btn('print-hint', '語群なし', { value: 'none', key: 'ph-n', pressed: state.printHint === 'none', disabled: state.printOutput === 'answers' })}
-          ${btn('print-hint', '語群あり', { value: 'wordbank', key: 'ph-w', pressed: state.printHint === 'wordbank', disabled: state.printOutput === 'answers' })}
-        </div>
-        ${btn('print-test', `テストを印刷（${count()}問）`, { cls: 'secondary', disabled: !words.length })}
-        <p class="opt-label">単語帳プリント</p>
-        ${btn('open-wordbook-print', `単語帳を印刷（${words.length}語）`, { cls: 'secondary', disabled: !words.length })}
-        <p class="note">A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。</p>
-      </div>
-    </details>
-  </aside>`;
+        </div></div>
+      <div class="opt-row"><span class="opt-label" id="ph-label">語群</span>
+        <div class="segmented small" role="group" aria-labelledby="ph-label">
+          ${btn('print-hint', 'なし', { value: 'none', key: 'ph-n', pressed: state.printHint === 'none', disabled: state.printOutput === 'answers' })}
+          ${btn('print-hint', 'あり', { value: 'wordbank', key: 'ph-w', pressed: state.printHint === 'wordbank', disabled: state.printOutput === 'answers' })}
+        </div></div>
+    </div>`;
+}
+
+/** 狭い画面では用紙見本を縮小して、1枚全体が見えるようにする（印刷には影響しない）。 */
+function fitPapers() {
+  const box = app.querySelector('.test-preview .sheet-scroll');
+  if (!box) return;
+  for (const paper of box.querySelectorAll('.paper')) {
+    paper.style.zoom = '';
+    paper.style.zoom = String(Math.min(1, box.clientWidth / paper.offsetWidth));
+  }
+}
+window.addEventListener('resize', () => { if (state.screen === 'testPreview') fitPapers(); });
+
+/** B：印刷前に、印刷と同じ組版の用紙を画面で確かめる。 */
+function renderTestPreview() {
+  const pv = state.preview;
+  const sheets = testSheets(pv.items, pv.bank);
+  return `<div class="shell test-preview">
+    <div class="toolbar">
+      ${btn('home', '← 設定に戻る', { cls: 'ghost' })}
+      ${btn('print-test', 'この用紙を印刷', { cls: 'primary' })}
+    </div>
+    <h1 class="page-title">テスト用紙の確認 <small>${esc(info().label)}・${esc(label())}・${pv.items.length}問・テスト番号 ${esc(testNo())}</small></h1>
+    ${renderPrintOptions()}
+    <p class="note">A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。問題が多いときは、印刷で自動的にページが分かれます。</p>
+    <div class="sheet-scroll" tabindex="0" role="region" aria-label="用紙の見本（横にスクロールできます）">
+      ${sheets.map((html) => `<div class="paper">${html}</div>`).join('')}
+    </div>
+  </div>`;
 }
 
 function renderQuiz() {
@@ -547,7 +597,8 @@ function printWordbook() {
 }
 
 // ---------- テスト印刷 ----------
-function renderTestPrint(items, bank) {
+/** テストの用紙（問題用紙・解答用紙）を1枚ずつのHTMLで返す。 */
+function testSheets(items, bank) {
   const dir = state.direction;
   const pron = showPron();
   const total = items.length;
@@ -577,8 +628,10 @@ function renderTestPrint(items, bank) {
       <p class="pt-instruction">各1点。</p>
       ${table((it) => `<span class="keep-lines">${esc(it.answer)}</span>${pron && dir === 'ja-en' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}`)}
     </div>`;
-  return questions + answers;
+  return [questions, answers].filter(Boolean);
 }
+
+const renderTestPrint = (items, bank) => testSheets(items, bank).join('');
 
 // ---------- 操作 ----------
 const toggle = (list, id) => sortedUnique(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -600,6 +653,7 @@ const actions = {
   'new-number': () => { state.testNumber = newTestNumber(); },
   'print-output': (v) => { state.printOutput = v; },
   'print-hint': (v) => { state.printHint = v; },
+  'preview-test': openTestPreview,
   'print-test': printTest,
   'start-test': startTest,
   'open-wordbook': () => openWordbook(false),
@@ -625,7 +679,7 @@ const actions = {
   'wb-print': printWordbook,
 };
 // 自分で描画する操作（非同期・画面遷移を含む）
-const selfRendering = new Set(['home', 'dataset', 'print-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print']);
+const selfRendering = new Set(['home', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print']);
 
 document.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');
