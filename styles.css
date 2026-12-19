@@ -103,6 +103,21 @@ button.link { border: 0; background: none; color: var(--blue); font-weight: 700;
 .section-item[aria-pressed="true"] .check { background: var(--blue); border-color: var(--blue); }
 .section-item[aria-pressed="true"] .check::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -1px); }
 .sec-text { min-width: 0; }
+.section-group { margin-top: 10px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: #f8f9fc; }
+.section-group .section-list { margin-top: 6px; }
+.section-list.is-loose { margin-top: 10px; }
+.group-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 4px 8px; border: 0; background: transparent; text-align: left; border-radius: 8px; }
+.group-head:hover { background: #eef1f8; }
+.group-head b { font-size: 14px; }
+.group-head small { color: var(--muted); font-size: 12px; font-weight: 700; }
+.group-head .check { flex: none; width: 18px; height: 18px; border-radius: 6px; border: 2px solid #b8bfd3; background: #fff; display: grid; place-items: center; }
+.group-head[aria-pressed="true"] .check { background: var(--blue); border-color: var(--blue); }
+.group-head[aria-pressed="true"] .check::after { content: ""; width: 5px; height: 9px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.group-head[aria-pressed="mixed"] .check { background: var(--blue); border-color: var(--blue); }
+.group-head[aria-pressed="mixed"] .check::after { content: ""; width: 9px; height: 3px; background: #fff; border-radius: 2px; }
+.section-toolbar .row-actions { display: inline-flex; gap: 12px; }
+.summary-names { overflow-wrap: anywhere; }
+.pt-table small.pt-src { margin-top: .5mm; text-align: right; color: #555; font-size: 6.5pt; }
 .sec-text b { display: block; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
 .sec-no { display: inline-block; min-width: 2.2em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .section-item[aria-pressed="true"] .sec-no { color: var(--blue); }

@@ -1,6 +1,6 @@
 // 画面。状態を1か所に持ち、変更のたびに今の画面を描き直す。
 // 出題・採点・範囲・改ページの規則は src/core/ にあり、ここでは使うだけ。
-import { DATASETS, datasetInfo, LEVELS, ALL_LEVELS, SCHOOL_GRADES, ALL_GRADES, sectionsOf, createLibrary, fetchLoader, hasPronunciation, integratedVolumeOf, targetParts } from './core/datasets.js';
+import { DATASETS, datasetInfo, LEVELS, ALL_LEVELS, SCHOOL_GRADES, ALL_GRADES, sectionsOf, createLibrary, fetchLoader, hasPronunciation, integratedVolumeOf, groupSections, targetParts } from './core/datasets.js';
 import { START_TOOL, datasetOfInput, planFromInput } from './core/webmcp.js';
 import { defaultScope, selectPool, plannedCount, rangeLabel, sortedUnique } from './core/range.js';
 import { canMakeQuiz, promptOf, REQUIRED_CHOICES } from './core/normalize.js';
@@ -219,19 +219,33 @@ function renderSetup() {
     </fieldset>` : '';
 
   const allSelected = s.sections.length === state.sections.length;
+  const sectionButton = (sec) => {
+    const vol = state.dataset === 'integrated' ? integratedVolumeOf(sec.id) : null;
+    return btn('section', `<span class="check" aria-hidden="true"></span><span class="sec-text"><b><span class="sec-no">${String(sec.id).padStart(2, '0')}</span>${esc(sec.labels.join('・'))}</b><small>${sec.first}〜${sec.last}番・${sec.count}語${vol ? `・第${vol.volume}巻` : ''}</small></span>`,
+      { value: sec.id, key: `section-${sec.id}`, pressed: s.sections.includes(sec.id), cls: 'section-item' });
+  };
+  const groups = groupSections(state.sections);
+  const grouped = groups.some((g) => g.key);
   const sectionPicker = `
     <div class="section-toolbar">
       <span><b>${s.sections.length}</b> / ${state.sections.length} ${unit}を選択中</span>
-      ${btn('sections-all', allSelected ? '選択を解除' : 'すべて選ぶ', { cls: 'link' })}
+      <span class="row-actions">
+        ${btn('sections-all', 'すべて選ぶ', { cls: 'link', disabled: allSelected })}
+        ${btn('sections-none', 'すべて解除', { cls: 'link', disabled: !s.sections.length })}
+      </span>
     </div>
-    <div class="section-list" role="group" aria-label="${unit}（複数選択）">
-      ${state.sections.map((sec) => {
-        const vol = state.dataset === 'integrated' ? integratedVolumeOf(sec.id) : null;
-        return btn('section', `<span class="check" aria-hidden="true"></span><span class="sec-text"><b><span class="sec-no">${String(sec.id).padStart(2, '0')}</span>${esc(sec.labels.join('・'))}</b><small>${sec.first}〜${sec.last}番・${sec.count}語${vol ? `・第${vol.volume}巻` : ''}</small></span>`,
-          { value: sec.id, key: `section-${sec.id}`, pressed: s.sections.includes(sec.id), cls: 'section-item' });
-      }).join('')}
-    </div>
-    ${s.sections.length ? '' : `<p class="warn" role="status">${unit}を1つ以上選んでください。</p>`}`;
+    ${groups.map((g) => {
+      if (!g.key) return `<div class="section-list${grouped ? ' is-loose' : ''}" role="group" aria-label="${unit}（複数選択）">${g.sections.map(sectionButton).join('')}</div>`;
+      const ids = g.sections.map((sec) => sec.id);
+      const picked = ids.filter((id) => s.sections.includes(id)).length;
+      const state3 = picked === ids.length ? 'true' : picked ? 'mixed' : 'false';
+      return `<div class="section-group" role="group" aria-label="${esc(g.key)}">
+        ${btn('section-group', `<span class="check" aria-hidden="true"></span><b>${esc(g.key)}</b><small>${picked ? `${picked}/${ids.length}を選択` : `${ids.length}${unit}をまとめて選ぶ`}</small>`,
+          { value: ids.join(','), key: `group-${ids[0]}`, pressed: state3, cls: 'group-head' })}
+        <div class="section-list">${g.sections.map(sectionButton).join('')}</div>
+      </div>`;
+    }).join('')}
+    ${s.sections.length ? '' : `<p class="note" role="status">出題する${unit}を選んでください。</p>`}`;
   const max = state.words.at(-1)?.no ?? 1;
   const numberPicker = `<div class="number-range">
     <label><span>はじめの番号</span><input type="number" inputmode="numeric" min="1" max="${max}" value="${s.startNo}" data-input="startNo" data-key="startNo"></label>
@@ -267,12 +281,12 @@ function renderSetup() {
 
   return `<div class="shell setup">
     <h1 class="page-title">テストを作る</h1>
-    <p class="lead">教材・出題の形・範囲を選ぶと、右の欄から用紙を確認して印刷できます。</p>
+    <p class="lead">教材・範囲・出題の形を選ぶと、右の欄から用紙を確認して印刷できます。</p>
     <div class="setup-grid">
       <div class="steps">
         ${step(1, '教材', '使う単語集', datasets)}
-        ${step(2, '出題の形', '向き・問題数・テスト番号', direction + options)}
-        ${step(3, '範囲', `${unit}か、通し番号で選びます`, range)}
+        ${step(2, '範囲', `${unit}か、通し番号で選びます`, range)}
+        ${step(3, '出題の形', '向き・問題数・テスト番号', direction + options)}
       </div>
       ${renderSummary()}
     </div>
@@ -310,8 +324,14 @@ function renderCountButtons() {
 function renderSummary() {
   const words = pool();
   const canQuiz = canMakeQuiz(words, state.direction);
+  const noSection = state.scope.rangeMode === 'section' && !state.scope.sections.length;
   const empty = !words.length
-    ? `<p class="warn" role="status">条件に合う単語がありません。${state.dataset === 'integrated' ? '学年・レベル・範囲' : '範囲'}を選び直してください。</p>` : '';
+    ? (noSection ? `<p class="note" role="status">左の「範囲」で出題する${info().unit}を選んでください。</p>`
+      : `<p class="warn" role="status">条件に合う単語がありません。${state.dataset === 'integrated' ? '学年・レベル・範囲' : '範囲'}を選び直してください。</p>`) : '';
+  const picked = state.scope.rangeMode === 'section' && state.dataset !== 'exam800'
+    ? state.sections.filter((sec) => state.scope.sections.includes(sec.id)) : [];
+  const names = picked.length && picked.length < state.sections.length
+    ? `<div><dt>内容</dt><dd class="summary-names">${picked.slice(0, 4).map((sec) => esc(sec.labels.join('・'))).join('、')}${picked.length > 4 ? ` ほか${picked.length - 4}` : ''}</dd></div>` : '';
   return `<aside class="summary" aria-label="印刷とテストの開始" data-region="summary">
     <div class="summary-head">
       <p class="summary-count"><b>${count()}</b><span>問</span></p>
@@ -320,6 +340,7 @@ function renderSummary() {
     <dl class="summary-list">
       <div><dt>教材</dt><dd>${esc(info().label)}</dd></div>
       <div><dt>範囲</dt><dd>${esc(label())}</dd></div>
+      ${names}
       <div><dt>向き</dt><dd>${dirLabel()}</dd></div>
       <div><dt>番号</dt><dd>${esc(testNo())}</dd></div>
     </dl>
@@ -629,8 +650,8 @@ function testSheets(items, bank) {
         <div class="pt-title"><h1>英単語テスト　解答</h1>${meta}</div>
         <div class="pt-score is-key"><span>満点</span><em>${total}点</em></div>
       </header>
-      <p class="pt-instruction">各1点。</p>
-      ${table((it) => `<span class="keep-lines">${esc(it.answer)}</span>${pron && dir === 'ja-en' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}`)}
+      <p class="pt-instruction">各1点。答えの下の「No.」は単語帳の番号です（復習用）。</p>
+      ${table((it) => `<span class="keep-lines">${esc(it.answer)}</span>${pron && dir === 'ja-en' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}<small class="pt-src">No.${it.word.no}</small>`)}
     </div>`;
   return [questions, answers].filter(Boolean);
 }
@@ -651,7 +672,13 @@ const actions = {
   'levels-all': () => { state.scope.levels = state.scope.levels.length === 5 ? [] : [...ALL_LEVELS]; },
   'range-mode': (v) => { state.scope.rangeMode = v; },
   section: (v) => { state.scope.sections = toggle(state.scope.sections, Number(v)); },
-  'sections-all': () => { state.scope.sections = state.scope.sections.length === state.sections.length ? [] : state.sections.map((s) => s.id); },
+  'sections-all': () => { state.scope.sections = state.sections.map((s) => s.id); },
+  'sections-none': () => { state.scope.sections = []; },
+  'section-group': (value) => {
+    const ids = value.split(',').map(Number);
+    const all = ids.every((id) => state.scope.sections.includes(id));
+    state.scope.sections = all ? state.scope.sections.filter((id) => !ids.includes(id)) : sortedUnique([...state.scope.sections, ...ids]);
+  },
   direction: (v) => { state.direction = v; },
   count: (v) => { state.requested = v === 'all' ? 'all' : Number(v); },
   'new-number': () => { state.testNumber = newTestNumber(); },
@@ -716,6 +743,19 @@ app.addEventListener('input', (event) => {
   refreshSummary();
 });
 
+// 押している間は描き直しを待ち、クリックが届いてから描き直す。
+let pointerHeld = false;
+let pendingRender = false;
+document.addEventListener('pointerdown', () => { pointerHeld = true; }, true);
+const releasePointer = () => {
+  pointerHeld = false;
+  if (!pendingRender) return;
+  pendingRender = false;
+  setTimeout(() => { if (state.screen === 'setup') render(); }, 0); // click の処理のあと
+};
+document.addEventListener('pointerup', releasePointer, true);
+document.addEventListener('pointercancel', releasePointer, true);
+
 app.addEventListener('change', (event) => {
   const field = event.target.dataset.input;
   if (field === 'testNumber' && !state.testNumber) state.testNumber = DEFAULT_TEST_NUMBER;
@@ -724,7 +764,16 @@ app.addEventListener('change', (event) => {
     const max = state.words.at(-1)?.no ?? 1;
     state.scope[field] = Math.max(1, Math.min(state.scope[field], max));
   }
-  if (field && field !== 'pronunciation') render();
+  if (!field || field === 'pronunciation') return;
+  if (pointerHeld) {
+    // 値だけ先にそろえ、画面の描き直しはクリックのあと
+    if (field === 'requested') event.target.value = state.requested;
+    if (field === 'startNo' || field === 'endNo') event.target.value = state.scope[field];
+    if (field === 'testNumber') event.target.value = state.testNumber;
+    pendingRender = true;
+    return;
+  }
+  render();
 });
 
 document.addEventListener('keydown', (event) => {

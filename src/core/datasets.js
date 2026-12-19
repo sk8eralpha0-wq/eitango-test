@@ -57,6 +57,39 @@ export function targetParts(words) {
 export const hasPronunciation = (id) => id !== 'target1900';
 
 /** 区分一覧（data/catalog.json と同じ構造を語の配列から作る）。 */
+/**
+ * 区分名から、まとめて選ぶためのグループ名を返す（PROGRAM 1、Reading 2、Part1 など）。まとめないものは null。
+ * 同じグループ名でも、連続していない区分は別のまとまりとして扱う（groupSections）。
+ */
+export function sectionGroupKey(label) {
+  const text = String(label).replace(/^[[［]\s*|\s*[\]］]$/g, '').trim();
+  let m;
+  if ((m = text.match(/^PROGRAM (\d+)/))) return `PROGRAM ${m[1]}`;
+  if ((m = text.match(/^(Further Reading|Reading) (\d+)/))) return `${m[1]} ${m[2]}`;
+  if ((m = text.match(/^Part ?(\d+)$/))) return `Part${m[1]}`;
+  if (/^Get Ready/.test(text)) return 'Get Ready';
+  return null;
+}
+
+/** 区分を配列順のまま、連続する同じグループにまとめる。[{ key, sections }]（key が null は単独の区分の並び）。 */
+export function groupSections(sections) {
+  const groups = [];
+  for (const sec of sections) {
+    const key = sectionGroupKey(sec.labels[0]);
+    const last = groups.at(-1);
+    if (last && last.key === key) last.sections.push(sec);
+    else groups.push({ key, sections: [sec] });
+  }
+  // 1区分だけのグループは、まとめて選ぶ意味がないので単独扱いにする
+  for (const g of groups) if (g.key && g.sections.length < 2) g.key = null;
+  return groups.reduce((out, g) => {
+    const last = out.at(-1);
+    if (!g.key && last && !last.key) last.sections.push(...g.sections);
+    else out.push(g);
+    return out;
+  }, []);
+}
+
 export function sectionsOf(words) {
   const map = new Map();
   for (const word of words) {

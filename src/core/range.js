@@ -18,7 +18,7 @@ export function defaultScope(dataset, words) {
   return {
     dataset,
     rangeMode: 'section',
-    sections: [words[0]?.section ?? 1],
+    sections: [], // 意図しない区分が混ざらないよう、はじめは何も選ばない
     startNo: 1,
     endNo: Math.min(40, words.length),
     levels: [...ALL_LEVELS],
