@@ -1,6 +1,7 @@
 // 画面。状態を1か所に持ち、変更のたびに今の画面を描き直す。
 // 出題・採点・範囲・改ページの規則は src/core/ にあり、ここでは使うだけ。
-import { DATASETS, datasetInfo, LEVELS, ALL_LEVELS, SCHOOL_GRADES, ALL_GRADES, sectionsOf, createLibrary, fetchLoader, hasPronunciation, integratedVolumeOf } from './core/datasets.js';
+import { DATASETS, datasetInfo, LEVELS, ALL_LEVELS, SCHOOL_GRADES, ALL_GRADES, sectionsOf, createLibrary, fetchLoader, hasPronunciation, integratedVolumeOf, targetParts } from './core/datasets.js';
+import { START_TOOL, datasetOfInput, planFromInput } from './core/webmcp.js';
 import { defaultScope, selectPool, plannedCount, rangeLabel, sortedUnique } from './core/range.js';
 import { canMakeQuiz, promptOf, REQUIRED_CHOICES } from './core/normalize.js';
 import { makeQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
@@ -230,6 +231,7 @@ function renderSetup() {
   const range = `${state.dataset === 'exam800' ? '<p class="note">全21ジャンル。単語帳と同じジャンル・番号で出題できます。</p>' : ''}
     ${state.dataset === 'integrated' ? '<p class="note">セクションは先頭のジャンルに対応します。学年・レベル・範囲のすべてに当てはまる語が対象です。</p>' : ''}
     ${integrated}
+    ${state.dataset === 'target1900' ? renderTargetParts() : ''}
     <div class="segmented" role="group" aria-label="範囲の選び方">
       ${btn('range-mode', `${unit}で選ぶ`, { value: 'section', key: 'mode-section', pressed: s.rangeMode === 'section' })}
       ${btn('range-mode', '番号で選ぶ', { value: 'number', key: 'mode-number', pressed: s.rangeMode === 'number' })}
@@ -265,6 +267,21 @@ function renderSetup() {
       ${renderSummary()}
     </div>
   </div>`;
+}
+
+function renderTargetParts() {
+  const s = state.scope;
+  const parts = targetParts(state.words);
+  return `<fieldset class="filter">
+    <legend>パート全体を選ぶ</legend>
+    <div class="chips" role="group" aria-label="ターゲット1900のパート">
+      ${parts.map((p, i) => {
+        const selected = s.rangeMode === 'section' && s.sections.length === p.sections.length && p.sections.every((id) => s.sections.includes(id));
+        return btn('target-part', `${p.label} 全範囲<small>${p.start}〜${p.end}番・${p.count}語</small>`, { value: i, key: `part-${i}`, pressed: selected, cls: 'chip' });
+      }).join('')}
+    </div>
+    <p class="note">パートの全単語を出題するときは、問題数を「すべて」にしてください。</p>
+  </fieldset>`;
 }
 
 function renderCountButtons() {
@@ -558,6 +575,7 @@ const actions = {
   grade: (v) => { state.scope.grades = toggle(state.scope.grades, Number(v)); },
   'grades-all': () => { state.scope.grades = state.scope.grades.length === 5 ? [] : [...ALL_GRADES]; },
   'grade-full-range': () => { Object.assign(state.scope, { rangeMode: 'section', sections: state.sections.map((s) => s.id), levels: [...ALL_LEVELS] }); },
+  'target-part': (v) => { Object.assign(state.scope, { rangeMode: 'section', sections: [...targetParts(state.words)[Number(v)].sections] }); },
   level: (v) => { state.scope.levels = toggle(state.scope.levels, Number(v)); },
   'levels-all': () => { state.scope.levels = state.scope.levels.length === 5 ? [] : [...ALL_LEVELS]; },
   'range-mode': (v) => { state.scope.rangeMode = v; },
@@ -656,6 +674,31 @@ document.addEventListener('keydown', (event) => {
     }
   }
 });
+
+// ---------- WebMCP（対応ブラウザーだけ） ----------
+// 外部から start_vocabulary_test で条件を受け取り、設定画面と同じ状態にしてから通常の startTest で始める。
+function registerWebMcp() {
+  const context = document.modelContext;
+  if (!context?.registerTool) return;
+  const execute = async (input) => {
+    const dataset = datasetOfInput(input);
+    const words = await library.load(dataset);
+    const plan = planFromInput(input, words);
+    Object.assign(state, {
+      dataset, words, sections: sectionsOf(words), scope: plan.scope, direction: plan.direction,
+      requested: plan.requested, testNumber: plan.testNumber, pronunciation: plan.pronunciation, wordbook: null,
+    });
+    startTest();
+    return { status: 'started', questions: state.run.items.length, direction: plan.direction, test_number: plan.testNumber };
+  };
+  try {
+    Promise.resolve(context.registerTool({ ...START_TOOL, execute }))
+      .catch((error) => console.warn('WebMCP registration failed', error));
+  } catch (error) {
+    console.warn('WebMCP registration failed', error);
+  }
+}
+registerWebMcp();
 
 window.addEventListener('afterprint', () => { delete document.body.dataset.print; });
 

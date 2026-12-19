@@ -39,6 +39,20 @@ export const INTEGRATED_VOLUMES = [
 export const integratedVolumeOf = (section) =>
   INTEGRATED_VOLUMES.find((v) => section >= v.sections[0] && section <= v.sections[1]);
 
+/** ターゲット1900のパート（chapter が Part1〜3）。各パートの区分と番号範囲。 */
+export function targetParts(words) {
+  return ['Part1', 'Part2', 'Part3'].map((chapter, index) => {
+    const rows = words.filter((w) => w.chapter === chapter);
+    return {
+      label: `Part ${index + 1}`,
+      sections: [...new Set(rows.map((w) => w.section))],
+      count: rows.length,
+      start: rows[0]?.no,
+      end: rows.at(-1)?.no,
+    };
+  });
+}
+
 /** 発音データの有無（ターゲット1900は空文字）。 */
 export const hasPronunciation = (id) => id !== 'target1900';
 
