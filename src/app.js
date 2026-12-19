@@ -678,24 +678,28 @@ function testSheets(items, bank) {
   const bankOn = state.printHint === 'wordbank';
   const instruction = (dir === 'en-ja' ? '次の英単語の意味を日本語で書きなさい。' : '次の日本語を英語で書きなさい。')
     + (bankOn ? '（下の語群から選んで書くこと）' : '');
-  const meta = `<p class="pt-meta">${esc(info().label)}　${esc(label())}　${dirLabel()}　テスト番号 ${esc(testNo())}</p>`;
+  const meta = `<p><span>${esc(info().label)}</span>　<span>テスト範囲：${esc(label())}</span>　<span>${total}問</span>　<span>テスト番号 ${esc(testNo())}</span></p>`;
+  const title = (text) => `<div class="pr-title"><h2>${text} <span>${dirLabel()}</span></h2>${meta}</div>`;
+  // 日→英の解答欄は英語ノートの4本線（3本目が基線）。英→日は大きめの空欄。
+  const blank = () => (dir === 'ja-en' ? '<i class="eng-lines" aria-hidden="true"></i>' : '');
   const prompt = (it) => `<span class="pt-word">${nl(promptOf(it.word, dir))}</span>${pron && dir === 'en-ja' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}`;
   // 罫線の表。印刷では2段に流し込み、各ページで左の段 → 右の段の順に並ぶ。
-  const table = (cell) => `<ol class="pt-table">${items.map((it, i) => `<li><span class="pt-n">${i + 1}</span><span class="pt-q">${prompt(it)}</span><span class="pt-a">${cell(it)}</span></li>`).join('')}</ol>`;
+  const table = (cell) => `<ol class="pt-table${dir === 'ja-en' ? ' is-ja-en' : ''}">${items.map((it, i) => `<li><span class="pt-n">${i + 1}</span><span class="pt-q">${prompt(it)}</span><span class="pt-a">${cell(it)}</span></li>`).join('')}</ol>`;
   const questions = state.printOutput === 'answers' ? '' : `
     <div class="pt-sheet">
-      <header class="pt-header">
-        <div class="pt-title"><h1>英単語テスト</h1>${meta}<p class="pt-name">名前<span></span></p></div>
-        <div class="pt-score" aria-label="得点"><span>得点</span><b></b><em>／ ${total}</em></div>
+      <header class="pr-header pt-header">
+        ${title('英単語テスト')}
+        <p class="pr-name">名前<i></i></p>
+        <div class="pt-score" aria-label="得点"><span>得点</span><em>／ ${total}</em></div>
       </header>
       <p class="pt-instruction">${instruction}</p>
-      ${table(() => '')}
+      ${table(blank)}
       ${bankOn ? `<aside class="pt-bank"><p><b>語群</b></p><ul>${bank.map((a) => `<li>${nl(a)}</li>`).join('')}</ul></aside>` : ''}
     </div>`;
   const answers = state.printOutput === 'questions' ? '' : `
     <div class="pt-sheet pt-answers-sheet ${state.printOutput === 'answers' ? 'first' : ''}">
-      <header class="pt-header">
-        <div class="pt-title"><h1>英単語テスト　解答</h1>${meta}</div>
+      <header class="pr-header pt-header">
+        ${title('英単語テスト　解答')}
         <div class="pt-score is-key"><span>満点</span><em>${total}点</em></div>
       </header>
       <p class="pt-instruction">各1点。答えの下の「No.」は単語帳の番号です（復習用）。</p>
