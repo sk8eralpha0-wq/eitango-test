@@ -193,7 +193,7 @@ function renderSetup() {
   const s = state.scope;
   const unit = info().unit;
   const datasets = `<div class="dataset-grid" role="group" aria-label="教材">
-    ${DATASETS.map((d) => btn('dataset', `<span class="badge">${esc(d.badge)}</span><b>${esc(d.label)}</b>`, { value: d.id, key: `dataset-${d.id}`, pressed: d.id === state.dataset, cls: 'tile' })).join('')}
+    ${DATASETS.map((d) => btn('dataset', `<span class="badge">${esc(d.badge)}</span><b>${softBreaks(d.label)}</b>`, { value: d.id, key: `dataset-${d.id}`, pressed: d.id === state.dataset, cls: 'tile' })).join('')}
   </div>`;
 
   const integrated = state.dataset === 'integrated' ? `
@@ -227,7 +227,7 @@ function renderSetup() {
     <div class="section-list" role="group" aria-label="${unit}（複数選択）">
       ${state.sections.map((sec) => {
         const vol = state.dataset === 'integrated' ? integratedVolumeOf(sec.id) : null;
-        return btn('section', `<span class="check" aria-hidden="true"></span><span class="sec-text"><b>${String(sec.id).padStart(2, '0')}　${esc(sec.labels.join('・'))}</b><small>${sec.first}〜${sec.last}番・${sec.count}語${vol ? `・第${vol.volume}巻` : ''}</small></span>`,
+        return btn('section', `<span class="check" aria-hidden="true"></span><span class="sec-text"><b><span class="sec-no">${String(sec.id).padStart(2, '0')}</span>${esc(sec.labels.join('・'))}</b><small>${sec.first}〜${sec.last}番・${sec.count}語${vol ? `・第${vol.volume}巻` : ''}</small></span>`,
           { value: sec.id, key: `section-${sec.id}`, pressed: s.sections.includes(sec.id), cls: 'section-item' });
       }).join('')}
     </div>
@@ -250,8 +250,8 @@ function renderSetup() {
     ${s.rangeMode === 'section' ? sectionPicker : numberPicker}`;
 
   const direction = `<div class="direction-grid" role="group" aria-label="出題の向き">
-    ${btn('direction', '<b>English → 日本語</b><small>英単語を見て、意味を選ぶ</small>', { value: 'en-ja', key: 'dir-en-ja', pressed: state.direction === 'en-ja', cls: 'tile' })}
-    ${btn('direction', '<b>日本語 → English</b><small>意味を見て、英単語を選ぶ</small>', { value: 'ja-en', key: 'dir-ja-en', pressed: state.direction === 'ja-en', cls: 'tile' })}
+    ${btn('direction', '<b>English → 日本語</b><small>英単語を見て、意味を答える</small>', { value: 'en-ja', key: 'dir-en-ja', pressed: state.direction === 'en-ja', cls: 'tile' })}
+    ${btn('direction', '<b>日本語 → English</b><small>意味を見て、英単語を答える</small>', { value: 'ja-en', key: 'dir-ja-en', pressed: state.direction === 'ja-en', cls: 'tile' })}
   </div>`;
 
   const options = `
@@ -260,24 +260,28 @@ function renderSetup() {
       <label class="field"><span>問題数を入力</span><span class="with-unit"><input type="number" inputmode="numeric" min="1" value="${count() || ''}" data-input="requested" data-key="requested" aria-describedby="count-note"><b>問</b></span></label>
       <label class="field"><span>テスト番号</span><span class="with-unit"><input type="text" inputmode="numeric" maxlength="8" value="${esc(state.testNumber)}" data-input="testNumber" data-key="testNumber" aria-describedby="number-note">${btn('new-number', '新しい番号', { cls: 'secondary small' })}</span></label>
     </div>
-    <p class="note" id="count-note">問題数は通常のテスト用です。単語帳は範囲の全語を学習します。</p>
-    <p class="note" id="number-note">同じ条件と番号なら、紙でも画面でも同じ問題・同じ選択肢になります。</p>
+    <p class="note" id="count-note">単語カードと単語帳プリントは、問題数にかかわらず範囲の全語を使います。</p>
+    <p class="note" id="number-note">同じ条件と番号なら、紙でも画面でも同じ問題になります。別の問題にしたいときは「新しい番号」を押します。</p>
     <label class="switch-row"><input type="checkbox" role="switch" data-input="pronunciation" data-key="pronunciation" ${showPron() ? 'checked' : ''} ${hasPronunciation(state.dataset) ? '' : 'disabled'}>
       <span><b>カタカナ発音を表示</b><small>${hasPronunciation(state.dataset) ? '英→日では問題の英単語に、日→英では答えたあとに表示します。単語帳は常に表示します。' : 'この教材には発音データがありません。'}</small></span></label>`;
 
   return `<div class="shell setup">
-    <h1 class="page-title">テストの準備</h1>
-    <p class="lead">上から順に選んで、最後に「テストを始める」か「単語帳で学習する」を押します。</p>
+    <h1 class="page-title">テストを作る</h1>
+    <p class="lead">教材・出題の形・範囲を選ぶと、右の欄から用紙を確認して印刷できます。</p>
     <div class="setup-grid">
       <div class="steps">
-        ${step(1, '教材を選ぶ', 'どの単語集を使うか', datasets)}
-        ${step(2, '範囲を選ぶ', `${unit}か、通し番号で選びます`, range)}
-        ${step(3, '出題の向き', '答えるのは日本語か英語か', direction)}
-        ${step(4, '問題数・テスト番号', '先生から番号を指定されたら入力します', options)}
+        ${step(1, '教材', '使う単語集', datasets)}
+        ${step(2, '出題の形', '向き・問題数・テスト番号', direction + options)}
+        ${step(3, '範囲', `${unit}か、通し番号で選びます`, range)}
       </div>
       ${renderSummary()}
     </div>
   </div>`;
+}
+
+/** 英数字と日本語の境目にだけ改行の候補を入れる（「SUNSHINE｜中学1年生」のように折れる）。 */
+function softBreaks(text) {
+  return esc(text).replace(/([A-Za-z0-9])(?=[^\x00-\x7F])|([^\x00-\x7F])(?=[A-Za-z0-9])/g, '$1$2<wbr>');
 }
 
 function renderTargetParts() {
