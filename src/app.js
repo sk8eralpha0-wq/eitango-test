@@ -124,7 +124,7 @@ function retry() {
 function openWordbook(preview = false) {
   const words = pool();
   if (!words.length) return;
-  state.wordbook = { session: new WordbookSession(words), preview, mode: 'practice', page: 0, pages: null };
+  state.wordbook = { session: new WordbookSession(words), preview, fromSetup: preview, mode: 'list', page: 0, pages: null };
   state.screen = 'wordbook';
   render({ focusMain: true });
 }
@@ -164,7 +164,7 @@ function render(opts = {}) {
   const view = { setup: renderSetup, quiz: renderQuiz, result: renderResult, wordbook: renderWordbook, testPreview: renderTestPreview }[state.screen];
   app.innerHTML = view();
   if (state.screen === 'wordbook') afterWordbookRender();
-  if (state.screen === 'testPreview') fitPapers();
+  if (state.screen === 'testPreview' || state.wordbook?.preview) fitPapers();
   const key = opts.focus ?? (opts.focusMain ? null : active);
   if (opts.focusMain) { app.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
   if (key) app.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: !opts.focus });
@@ -274,7 +274,7 @@ function renderSetup() {
       <label class="field"><span>問題数を入力</span><span class="with-unit"><input type="number" inputmode="numeric" min="1" value="${count() || ''}" data-input="requested" data-key="requested" aria-describedby="count-note"><b>問</b></span></label>
       <label class="field"><span>テスト番号</span><span class="with-unit"><input type="text" inputmode="numeric" maxlength="8" value="${esc(state.testNumber)}" data-input="testNumber" data-key="testNumber" aria-describedby="number-note">${btn('new-number', '新しい番号', { cls: 'secondary small' })}</span></label>
     </div>
-    <p class="note" id="count-note">単語カードと単語帳プリントは、問題数にかかわらず範囲の全語を使います。</p>
+    <p class="note" id="count-note">単語カードと範囲表・練習プリントは、問題数にかかわらず範囲の全語を使います。</p>
     <p class="note" id="number-note">同じ条件と番号なら、紙でも画面でも同じ問題になります。別の問題にしたいときは「新しい番号」を押します。</p>
     <label class="switch-row"><input type="checkbox" role="switch" data-input="pronunciation" data-key="pronunciation" ${showPron() ? 'checked' : ''} ${hasPronunciation(state.dataset) ? '' : 'disabled'}>
       <span><b>カタカナ発音を表示</b><small>${hasPronunciation(state.dataset) ? '英→日では問題の英単語に、日→英では答えたあとに表示します。単語帳は常に表示します。' : 'この教材には発音データがありません。'}</small></span></label>`;
@@ -349,7 +349,7 @@ function renderSummary() {
       <h2 id="print-title">テストを印刷</h2>
       ${renderPrintOptions()}
       ${btn('preview-test', `用紙を確認して印刷（${count()}問）`, { cls: 'primary big', disabled: !words.length })}
-      ${btn('open-wordbook-print', `単語帳プリントを作る（${words.length}語）`, { cls: 'secondary', disabled: !words.length })}
+      ${btn('open-wordbook-print', `範囲表・練習プリントを作る（${words.length}語）`, { cls: 'secondary', disabled: !words.length })}
     </section>
     <section class="summary-screen" aria-labelledby="screen-title">
       <h2 id="screen-title">画面で使う</h2>
@@ -381,14 +381,14 @@ function renderPrintOptions() {
 
 /** 狭い画面では用紙見本を縮小して、1枚全体が見えるようにする（印刷には影響しない）。 */
 function fitPapers() {
-  const box = app.querySelector('.test-preview .sheet-scroll');
+  const box = app.querySelector('.test-preview .sheet-scroll, .wb-preview .sheet-scroll');
   if (!box) return;
   for (const paper of box.querySelectorAll('.paper')) {
     paper.style.zoom = '';
     paper.style.zoom = String(Math.min(1, box.clientWidth / paper.offsetWidth));
   }
 }
-window.addEventListener('resize', () => { if (state.screen === 'testPreview') fitPapers(); });
+window.addEventListener('resize', () => { if (state.screen === 'testPreview' || state.wordbook?.preview) fitPapers(); });
 
 /** B：印刷前に、印刷と同じ組版の用紙を画面で確かめる。 */
 function renderTestPreview() {
@@ -494,7 +494,7 @@ function renderWordbook() {
   const s = wb.session;
   const dir = state.direction;
   const total = s.words.length;
-  const toolbar = `<div class="toolbar">${btn('home', '← 設定に戻る', { cls: 'ghost' })}${btn('wb-preview', '単語帳プリントを確認・印刷', { cls: 'secondary small' })}</div>
+  const toolbar = `<div class="toolbar">${btn('home', '← 設定に戻る', { cls: 'ghost' })}${btn('wb-preview', '範囲表・練習プリントを印刷', { cls: 'secondary small' })}</div>
     <h1 class="page-title">単語帳 <small>${esc(info().label)}・${esc(label())}</small></h1>`;
   if (s.complete) {
     const studied = s.studied;
@@ -545,18 +545,33 @@ function renderWordbook() {
 function sheetHtml(words, mode, page, pageCount) {
   const total = state.wordbook.session.words.length;
   const pron = hasPronunciation(state.dataset);
+  const practice = mode === 'practice';
+  const jaEn = state.direction === 'ja-en';
+  const en = (w) => `<strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}`;
+  const ja = (w) => nl(w.japanese);
+  // 練習プリント：左がテストで出る側、まん中が答え（折って隠せる）、右が書く欄。向きはテストと同じ。
+  const columns = practice
+    ? (jaEn
+      ? [['日本語の意味', ja, 'c-q'], [`英単語${pron ? '・発音' : ''}`, en, 'c-ans']]
+      : [[`英単語${pron ? '・発音' : ''}`, en, 'c-q'], ['日本語の意味', ja, 'c-ans']])
+    : [[`英単語${pron ? '・発音' : ''}`, en, 'c-en'], ['日本語の意味', ja, 'c-ja']];
+  const writeHead = jaEn ? '英単語を書く（3回）' : '意味を書く（2回）';
+  const writeCell = `<td class="writing${jaEn ? '' : ' is-two'}">${'<span></span>'.repeat(jaEn ? 3 : 2)}</td>`;
+  const instruction = practice
+    ? `まん中の「${jaEn ? '英単語' : '日本語の意味'}」の列を折って隠し、左を見て右の欄に${jaEn ? '英単語' : '意味'}を書いて練習しましょう。テスト（${dirLabel()}）と同じ向きです。`
+    : 'テストに出る単語の一覧です。覚えた単語の□にチェックしましょう。';
   return `<article class="wb-sheet wb-sheet-${mode}">
     <header class="wb-sheet-header">
       <p>${esc(info().label)}</p>
-      <h2>${mode === 'practice' ? '英単語 書き取り練習' : '英単語 単語帳'}</h2>
-      <p class="wb-sheet-meta">範囲：${esc(label())} ／ ${total}語 ／ テスト番号：${esc(testNo())}</p>
+      <h2>${practice ? `英単語テスト 練習プリント（${dirLabel()}）` : '英単語テスト 範囲表'}</h2>
+      <p class="wb-sheet-meta">テスト範囲：${esc(label())} ／ ${total}語 ／ テスト番号：${esc(testNo())}</p>
     </header>
     <div class="wb-sheet-name"><span>日付：　　月　　日</span><span>名前：<i></i></span></div>
-    <p class="wb-sheet-instruction">${mode === 'practice' ? '英単語と意味を確認し、右の欄に英単語を3回書いて練習しましょう。' : '英単語と意味を確認し、覚えた単語の□にチェックしましょう。'}</p>
+    <p class="wb-sheet-instruction">${instruction}</p>
     <table class="wb-sheet-table">
-      <colgroup><col class="c-no"><col class="c-en"><col class="c-ja">${mode === 'practice' ? '<col class="c-pr">' : ''}</colgroup>
-      <thead><tr><th scope="col">No.</th><th scope="col">英単語${pron ? '・発音' : ''}</th><th scope="col">日本語の意味</th>${mode === 'practice' ? '<th scope="col">書き取り練習（3回）</th>' : ''}</tr></thead>
-      <tbody>${words.map((w) => `<tr><td class="no">${w.no}<span>□</span></td><td><strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}</td><td>${nl(w.japanese)}</td>${mode === 'practice' ? '<td class="writing"><span></span><span></span><span></span></td>' : ''}</tr>`).join('')}</tbody>
+      <colgroup><col class="c-no">${columns.map(([, , c]) => `<col class="${c}">`).join('')}${practice ? '<col class="c-pr">' : ''}</colgroup>
+      <thead><tr><th scope="col">No.</th>${columns.map(([h]) => `<th scope="col">${h}</th>`).join('')}${practice ? `<th scope="col">${writeHead}</th>` : ''}</tr></thead>
+      <tbody>${words.map((w) => `<tr><td class="no">${w.no}<span>□</span></td>${columns.map(([, cell, c]) => `<td class="${c === 'c-ans' ? 'ans' : ''}">${cell(w)}</td>`).join('')}${practice ? writeCell : ''}</tr>`).join('')}</tbody>
     </table>
     <footer class="wb-sheet-footer">${page + 1} / ${pageCount} ページ</footer>
   </article>`;
@@ -587,12 +602,17 @@ function renderWordbookPreview() {
   const pages = wb.pages ?? paginateWords(wb.session.words, wb.mode);
   const page = Math.min(wb.page, pages.length - 1);
   return `<div class="shell wb-preview">
-    <div class="toolbar">${btn('wb-close-preview', '← カード学習へ', { cls: 'ghost' })}${btn('wb-print', `全${pages.length}ページを印刷`, { cls: 'primary', disabled: !wb.pages })}</div>
-    <h1 class="page-title">単語帳プリント <small>${esc(info().label)}・${esc(label())}・${wb.session.words.length}語</small></h1>
-    <div class="segmented" role="group" aria-label="プリントの形式">
-      ${btn('wb-mode', '書き取り練習（1ページ8語まで）', { value: 'practice', key: 'wbm-p', pressed: wb.mode === 'practice' })}
-      ${btn('wb-mode', '単語一覧（1ページ14語まで）', { value: 'list', key: 'wbm-l', pressed: wb.mode === 'list' })}
+    <div class="toolbar">${wb.fromSetup ? btn('home', '← 設定に戻る', { cls: 'ghost' }) : btn('wb-close-preview', '← カード学習へ', { cls: 'ghost' })}${btn('wb-print', `全${pages.length}ページを印刷`, { cls: 'primary', disabled: !wb.pages })}</div>
+    <h1 class="page-title">範囲表・練習プリント <small>${esc(info().label)}・${esc(label())}・${wb.session.words.length}語</small></h1>
+    <div class="segmented" role="group" aria-label="プリントの種類">
+      ${btn('wb-mode', '範囲表（1ページ14語まで）', { value: 'list', key: 'wbm-l', pressed: wb.mode === 'list' })}
+      ${btn('wb-mode', '練習プリント（1ページ8語まで）', { value: 'practice', key: 'wbm-p', pressed: wb.mode === 'practice' })}
     </div>
+    ${wb.mode === 'practice' ? `<div class="opt-row wb-direction"><span class="opt-label" id="wbd-label">練習の向き（テストと同じ）</span>
+      <div class="segmented small" role="group" aria-labelledby="wbd-label">
+        ${btn('wb-direction', '英語 → 日本語（意味を書く）', { value: 'en-ja', key: 'wbd-en', pressed: state.direction === 'en-ja' })}
+        ${btn('wb-direction', '日本語 → 英語（英単語を書く）', { value: 'ja-en', key: 'wbd-ja', pressed: state.direction === 'ja-en' })}
+      </div></div>` : ''}
     <p class="note">A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。「PDFに保存」も選べます。</p>
     <nav class="page-nav" aria-label="ページ">
       ${btn('wb-page', '← 前のページ', { value: page - 1, key: 'pg-prev', cls: 'ghost', disabled: page === 0 })}
@@ -706,6 +726,8 @@ const actions = {
   'wb-preview': () => { Object.assign(state.wordbook, { preview: true, page: 0 }); return { focusMain: true }; },
   'wb-close-preview': () => { state.wordbook.preview = false; return { focusMain: true }; },
   'wb-mode': (v) => { if (state.wordbook.mode !== v) Object.assign(state.wordbook, { mode: v, page: 0, pages: null }); },
+  // 練習の向きはテストの向きと共通（設定画面の「出題の形」も変わる）
+  'wb-direction': (v) => { if (state.direction !== v) { state.direction = v; Object.assign(state.wordbook, { page: 0, pages: null }); } },
   'wb-page': (v) => { state.wordbook.page = Number(v); },
   'wb-print': printWordbook,
 };

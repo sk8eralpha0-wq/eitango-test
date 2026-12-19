@@ -250,7 +250,8 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .wb-sheet-instruction { margin: 0 0 3mm; font-size: 8.5pt; }
 .wb-sheet-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
 .wb-sheet-table .c-no { width: 12mm; }
-.wb-sheet-practice .c-en { width: 26%; } .wb-sheet-practice .c-ja { width: 26%; }
+.wb-sheet-practice .c-q { width: 26%; } .wb-sheet-practice .c-ans { width: 26%; }
+.wb-sheet-practice td.ans { border-right: 1px dashed #555; }
 .wb-sheet-list .c-en { width: 42%; }
 .wb-sheet-table th, .wb-sheet-table td { border: 1px solid #888; padding: 2mm; text-align: left; vertical-align: middle; overflow-wrap: anywhere; }
 .wb-sheet-table th { background: #f0f2f5; font-size: 9pt; }
@@ -266,6 +267,8 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .writing { padding: 0 !important; }
 .writing span { display: block; height: 8mm; border-bottom: 1px dashed #aaa; }
 .writing span:last-child { border-bottom: 0; }
+.writing.is-two span { height: 12mm; }
+.wb-direction { margin: 8px 0; max-width: 620px; }
 .wb-sheet-footer { text-align: right; font-size: 8pt; margin-top: 3mm; }
 
 /* テスト用紙（印刷と確認画面で同じ組版） */
