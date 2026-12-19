@@ -217,19 +217,77 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .review .yours { color: var(--ng); font-weight: 600; font-size: 13px; }
 
 /* 単語帳 */
-.wb-card { margin-top: 4px; text-align: center; }
-.wb-card .q-meta { text-align: left; }
-.wb-card .q-word { margin-bottom: 8px; }
-.wb-mark { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
-.wb-answer { margin: 16px 0; padding: 14px; border-radius: 12px; background: var(--blue-soft); }
-.wb-answer span { font-size: 12px; font-weight: 800; color: var(--blue-dark); }
-.wb-answer p { margin: 2px 0 0; font-size: 22px; font-weight: 700; }
-.wb-answer small { display: block; color: var(--muted); }
-.wb-card > button.big { margin-top: 18px; }
 .wb-actions { display: grid; gap: 10px; margin-top: 12px; }
-.wb-actions.two { grid-template-columns: 1fr 1fr; }
-.wb-nav { display: flex; justify-content: space-between; margin-top: 14px; }
-.wb-complete h2 { margin-top: 0; }
+
+/* 単語カード（スマホで片手で練習しやすい形） */
+.fc { max-width: 560px; display: flex; flex-direction: column; min-height: calc(100dvh - 61px); padding-top: 8px; }
+.fc-top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; }
+.fc-icon { min-height: 44px; width: 44px; padding: 0; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--muted); font-size: 18px; display: grid; place-items: center; }
+.fc-print { font-size: 12px; font-weight: 800; }
+.fc-top-center { display: grid; justify-items: center; gap: 6px; }
+.fc-count { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+.fc-dots { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.fc-dots li { width: 28px; height: 6px; border-radius: 99px; background: #dfe4ef; }
+.fc-dots li.is-now { background: var(--blue); }
+.fc-dots li.is-ok { background: var(--ok); }
+.fc-dots li.is-ng { background: var(--ng); }
+.fc-range { display: flex; justify-content: space-between; gap: 8px; margin: 10px 2px 8px; font-size: 12px; color: var(--muted); font-weight: 700; }
+.fc-card { position: relative; flex: 1; min-height: 320px; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 10px 28px rgba(23, 32, 58, .10); padding: 16px 18px 20px; text-align: center; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer; transition: transform .18s ease; --swipe-ok: 0; --swipe-ng: 0; }
+.fc-card.is-revealed { cursor: grab; }
+.fc-meta { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 12px; color: var(--muted); text-align: left; }
+.fc-prev { position: absolute; top: 40px; left: 18px; margin: 0; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; }
+.fc-prev.is-ok { color: var(--ok); background: var(--ok-soft); }
+.fc-prev.is-ng { color: var(--ng); background: var(--ng-soft); }
+.fc-face { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; padding: 18px 0 8px; }
+.fc-word { margin: 0; font-size: clamp(34px, 10vw, 52px); line-height: 1.2; overflow-wrap: anywhere; }
+.fc-word[lang="ja"] { font-size: clamp(24px, 7vw, 34px); }
+.fc-pron { margin: 0; color: var(--muted); font-size: 16px; }
+.fc-speak { min-height: 44px; width: 44px; padding: 0; border-radius: 50%; background: var(--blue-soft); font-size: 18px; margin-top: 4px; }
+.fc-answer { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 4px 4px; border-top: 2px dashed var(--line); }
+.fc-answer-text { margin: 0; font-size: clamp(22px, 6.4vw, 30px); font-weight: 800; color: var(--blue-dark); line-height: 1.35; overflow-wrap: anywhere; }
+.fc-answer-text[lang="en"] { font-size: clamp(30px, 9vw, 44px); }
+.fc-tap { margin: 0; padding: 14px 0 4px; border-top: 2px dashed var(--line); color: var(--muted); font-size: 13px; line-height: 1.6; }
+.fc-tap b { color: var(--blue); font-size: 15px; }
+.fc-stamp { position: absolute; top: 46%; left: 50%; margin: 0; padding: 6px 16px; border: 3px solid; border-radius: 12px; font-size: 24px; font-weight: 900; background: #fff; pointer-events: none; transform: translate(-50%, -50%) rotate(-8deg); }
+.fc-stamp-ok { color: var(--ok); opacity: var(--swipe-ok); }
+.fc-stamp-ng { color: var(--ng); opacity: var(--swipe-ng); }
+.fc-card.is-flash.is-ok { border-color: var(--ok); box-shadow: 0 0 0 4px var(--ok-soft); }
+.fc-card.is-flash.is-ng { border-color: var(--ng); box-shadow: 0 0 0 4px var(--ng-soft); }
+.fc-card.is-flash .fc-stamp { top: 52px; left: auto; right: 14px; font-size: 16px; transform: rotate(6deg); }
+.fc-card.is-flash.is-ok .fc-stamp { color: var(--ok); }
+.fc-card.is-flash.is-ng .fc-stamp { color: var(--ng); }
+.fc-bottom { position: sticky; bottom: 0; padding: 12px 0 calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 80%, transparent); }
+.fc-actions { display: grid; grid-template-columns: 1fr 76px 1fr; gap: 10px; }
+.fc-btn { min-height: 64px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 6px; font-size: 15px; line-height: 1.2; }
+.fc-btn b { font-size: 22px; line-height: 1; }
+.fc-ng { background: var(--ng-soft); color: var(--ng); border-color: #f3c3c8; }
+.fc-ok { background: var(--ok-soft); color: var(--ok); border-color: #b8e3cb; }
+.fc-mid { background: #fff; border-color: var(--line); color: var(--muted); }
+.fc-mid small { font-size: 11px; }
+.fc-flip { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 800; }
+.fc-btn:disabled { opacity: .45; }
+.fc-help { margin: 8px 0 0; text-align: center; font-size: 11px; color: var(--muted); }
+.fc-kbd { display: block; margin-top: 2px; }
+@media (hover: none) { .fc-kbd { display: none; } }
+
+/* 5語が終わったとき */
+.fc-summary { flex: 1; text-align: center; padding: 12px 0; }
+.fc-summary h1 { margin: 8px 0 14px; font-size: 22px; }
+.fc-score { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fc-score p { margin: 0; padding: 12px; border-radius: 16px; display: grid; }
+.fc-score b { font-size: 34px; line-height: 1.1; }
+.fc-score span { font-size: 13px; font-weight: 800; }
+.fc-score .is-ok { background: var(--ok-soft); color: var(--ok); }
+.fc-score .is-ng { background: var(--ng-soft); color: var(--ng); }
+.fc-list { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; gap: 6px; text-align: left; }
+.fc-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 8px; padding: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+.fc-list b { font-size: 16px; overflow-wrap: anywhere; }
+.fc-list-mark { font-weight: 900; font-size: 18px; text-align: center; }
+.fc-list .is-ok .fc-list-mark, .fc-list li.is-ok .fc-list-mark { color: var(--ok); }
+.fc-list li.is-ng .fc-list-mark { color: var(--ng); }
+.fc-done .fc-bottom { display: grid; gap: 10px; margin: 0; }
+.fc-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.fc-split button { font-size: 14px; padding-inline: 8px; }
 .next-hint { margin: 16px 0 0; font-weight: 800; }
 
 /* 単語帳プリントの見本 */
