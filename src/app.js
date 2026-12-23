@@ -7,6 +7,8 @@ import { canMakeQuiz, promptOf, REQUIRED_CHOICES } from './core/normalize.js';
 import { makeQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
 import { WordbookSession } from './core/wordbook.js';
 import { paginateWords, pairColumns, balanceLastPage } from './core/print.js';
+import { PUBLIC_URL, decodeShare, encodeShare, shareBase, sharedDataset } from './core/share.js';
+import { qrSvg } from './core/qr.js';
 import { esc, nl } from './ui/html.js';
 import { sounds, speak, canSpeak, hasEnglishVoice } from './ui/feedback.js';
 import { CardCheck, canCheck, pointsFor } from './core/check.js';
@@ -17,7 +19,11 @@ const app = document.getElementById('app');
 const $print = { test: document.getElementById('print-test'), wordbook: document.getElementById('print-wordbook') };
 
 const state = {
-  screen: 'setup', // setup | quiz | result | wordbook
+  screen: 'setup', // setup | quiz | result | wordbook | testPreview | share（配る画面）| linked（配られたリンクの入口）
+  mode: window.matchMedia('(max-width: 640px)').matches ? 'student' : 'teacher', // 設定画面の使い方。スマホでは生徒向けから始める
+  linked: false, // 配られたリンクで開いているか
+  notice: '', // リンクを開けなかったときのお知らせ
+  practiceNumber: newTestNumber(), // 生徒が自分で練習するときの番号（毎回ちがう問題にする）
   dataset: 'base',
   words: [],
   sections: [],
@@ -37,7 +43,8 @@ const state = {
 // ---------- 派生値 ----------
 const pool = () => selectPool(state.words, state.scope);
 const count = () => plannedCount(state.requested, pool().length);
-const testNo = () => normalizeTestNumber(state.testNumber);
+const isStudent = () => state.linked || state.mode === 'student';
+const testNo = () => normalizeTestNumber(state.mode === 'student' && !state.linked ? state.practiceNumber : state.testNumber);
 const label = () => rangeLabel(state.scope, state.sections);
 const info = () => datasetInfo(state.dataset);
 const showPron = () => state.pronunciation && hasPronunciation(state.dataset);
@@ -58,8 +65,36 @@ async function selectDataset(id) {
   render();
 }
 
+/** 配られたリンクを開く。リンクでなければ false。 */
+async function openLink() {
+  let dataset;
+  try {
+    dataset = sharedDataset(location.hash);
+    if (!dataset) return false;
+    const words = await library.load(dataset);
+    Object.assign(state, { ...decodeShare(location.hash, words), dataset, words, sections: sectionsOf(words) });
+    if (!pool().length) throw new Error('リンクの範囲に単語がありません。');
+  } catch (error) {
+    state.notice = `${error.message} 先生にリンクを確認するか、下で範囲を選んでください。`;
+    Object.assign(state, { linked: false, mode: 'student', screen: 'setup', run: null, wordbook: null, preview: null });
+    await selectDataset('base');
+    return true;
+  }
+  state.linked = true;
+  state.notice = '';
+  goSetup();
+  return true;
+}
+
+/** 配られたリンクをやめて、自分で範囲を選ぶ。 */
+function leaveLink() {
+  history.replaceState(null, '', location.pathname + location.search);
+  Object.assign(state, { linked: false, mode: 'student' });
+  goSetup();
+}
+
 function goSetup() {
-  state.screen = 'setup';
+  state.screen = state.linked ? 'linked' : 'setup';
   state.run = null;
   state.wordbook = null; // 設定へ戻ると単語帳の進捗はリセット
   state.preview = null;
@@ -77,6 +112,7 @@ function newRun(items, seedKey, origin) {
 function startTest() {
   const words = pool();
   if (!canMakeQuiz(words, state.direction)) return;
+  if (state.mode === 'student' && !state.linked) state.practiceNumber = newTestNumber();
   const n = count();
   const key = testKey(state.scope, state.direction, n, testNo());
   newRun(makeQuiz(words, n, key, state.direction, info()).items, key, { type: 'test', direction: state.direction });
@@ -181,7 +217,7 @@ function render(opts = {}) {
   document.getElementById('header-stat').textContent = state.words.length
     ? `${info().label}・${state.words.length}語・${state.sections.length}${info().unit}` : '';
   if (!state.scope) { app.innerHTML = `<p class="shell loading">${esc(state.message || '読み込み中…')}</p>`; return; }
-  const view = { setup: renderSetup, quiz: renderQuiz, result: renderResult, wordbook: renderWordbook, testPreview: renderTestPreview }[state.screen];
+  const view = { setup: renderSetup, quiz: renderQuiz, result: renderResult, wordbook: renderWordbook, testPreview: renderTestPreview, share: renderShare, linked: renderLinked }[state.screen];
   app.innerHTML = view();
   if (state.screen === 'wordbook') afterWordbookRender();
   if (state.screen === 'wordbook' || state.screen === 'quiz') autoSpeak();
@@ -289,7 +325,10 @@ function renderSetup() {
     ${btn('direction', '<b>日本語 → English</b><small>意味を見て、英単語を答える</small>', { value: 'ja-en', key: 'dir-ja-en', pressed: state.direction === 'ja-en', cls: 'tile' })}
   </div>`;
 
-  const options = `
+  const student = state.mode === 'student';
+  const pronSwitch = `<label class="switch-row"><input type="checkbox" role="switch" data-input="pronunciation" data-key="pronunciation" ${showPron() ? 'checked' : ''} ${hasPronunciation(state.dataset) ? '' : 'disabled'}>
+      <span><b>カタカナ発音を表示</b><small>${hasPronunciation(state.dataset) ? '英→日では問題の英単語に、日→英では答えたあとに表示します。単語カードは常に表示します。' : 'この教材には発音データがありません。'}</small></span></label>`;
+  const options = student ? `<p class="field-title">4択テストの問題数</p>${renderCountButtons()}${pronSwitch}` : `
     ${renderCountButtons()}
     <div class="field-row">
       <label class="field"><span>問題数を入力</span><span class="with-unit"><input type="number" inputmode="numeric" min="1" value="${count() || ''}" data-input="requested" data-key="requested" aria-describedby="count-note"><b>問</b></span></label>
@@ -297,17 +336,21 @@ function renderSetup() {
     </div>
     <p class="note" id="count-note">単語カードと範囲表・練習プリントは、問題数にかかわらず範囲の全語を使います。</p>
     <p class="note" id="number-note">同じ条件と番号なら、紙でも画面でも同じ問題になります。別の問題にしたいときは「新しい番号」を押します。</p>
-    <label class="switch-row"><input type="checkbox" role="switch" data-input="pronunciation" data-key="pronunciation" ${showPron() ? 'checked' : ''} ${hasPronunciation(state.dataset) ? '' : 'disabled'}>
-      <span><b>カタカナ発音を表示</b><small>${hasPronunciation(state.dataset) ? '英→日では問題の英単語に、日→英では答えたあとに表示します。単語カードは常に表示します。' : 'この教材には発音データがありません。'}</small></span></label>`;
+${pronSwitch}`;
 
-  return `<div class="shell setup">
-    <h1 class="page-title">テストを作る</h1>
-    <p class="lead">教材・範囲・出題の形を選ぶと、右の欄から用紙を確認して印刷できます。</p>
+  return `<div class="shell setup${student ? ' is-student' : ''}">
+    <div class="segmented mode-switch" role="group" aria-label="使い方">
+      ${btn('mode', '練習する', { value: 'student', key: 'mode-student', pressed: student })}
+      ${btn('mode', '印刷する・配る', { value: 'teacher', key: 'mode-teacher', pressed: !student })}
+    </div>
+    ${state.notice ? `<p class="warn" role="alert">${esc(state.notice)}</p>` : ''}
+    <h1 class="page-title">${student ? '単語を練習する' : 'テストを作る'}</h1>
+    <p class="lead">${student ? '教材と範囲を選んで、下のボタンで始めます。' : '教材・範囲・出題の形を選ぶと、用紙の印刷と、生徒に配るリンクの作成ができます。'}</p>
     <div class="setup-grid">
       <div class="steps">
         ${step(1, '教材', '使う単語集', datasets)}
         ${step(2, '範囲', `${unit}か、通し番号で選びます`, range)}
-        ${step(3, '出題の形', '向き・問題数・テスト番号', direction + options)}
+        ${step(3, '出題の形', student ? '向き・問題数' : '向き・問題数・テスト番号', direction + options)}
       </div>
       ${renderSummary()}
     </div>
@@ -342,6 +385,104 @@ function renderCountButtons() {
   </div>`;
 }
 
+/** 生徒向けの始めるボタン（カードと4択テスト）。 */
+function startButtons() {
+  const words = pool();
+  const canQuiz = canMakeQuiz(words, state.direction);
+  return `<div class="start-buttons">
+      ${btn('open-wordbook', `単語カード<small>${words.length ? `${words.length}語を5語ずつ` : '5語ずつ覚える'}</small>`, { cls: 'primary big', disabled: !words.length })}
+      ${btn('start-test', `4択テスト<small>${words.length ? `${count()}問` : '覚えたか確かめる'}</small>`, { cls: 'secondary big', disabled: !canQuiz })}
+    </div>
+    ${words.length && !canQuiz ? '<p class="note" role="status">この範囲は語が少ないので、4択テストは使えません。</p>' : ''}`;
+}
+
+/** 選んだ区分の名前（多いときは先頭だけ）。 */
+function pickedNames(limit) {
+  const names = [...new Set(state.sections.filter((sec) => state.scope.sections.includes(sec.id)).map((sec) => sec.labels.join('・')))];
+  return names.slice(0, limit).join('、') + (names.length > limit ? ` ほか${names.length - limit}` : '');
+}
+
+function conditionList() {
+  const names = state.scope.rangeMode === 'section' && state.dataset !== 'exam800' && state.scope.sections.length < state.sections.length ? pickedNames(4) : '';
+  return `<dl class="summary-list">
+      <div><dt>教材</dt><dd>${esc(info().label)}</dd></div>
+      <div><dt>範囲</dt><dd>${esc(label())}（${pool().length}語）</dd></div>
+      ${names ? `<div><dt>内容</dt><dd class="summary-names">${esc(names)}</dd></div>` : ''}
+      <div><dt>向き</dt><dd>${dirLabel()}</dd></div>`;
+}
+
+/** 配られたリンクを開いた生徒の画面。範囲は決まっているので、始めるだけ。 */
+function renderLinked() {
+  return `<div class="shell linked">
+    <section class="card linked-card" aria-labelledby="linked-title">
+      <h1 id="linked-title">今回の範囲</h1>
+      ${conditionList()}</dl>
+      ${startButtons()}
+      <p class="note">まず単語カードで覚えて、4択テストで確かめましょう。</p>
+    </section>
+    ${btn('leave-link', '自分で範囲を選んで練習する', { cls: 'link' })}
+  </div>`;
+}
+
+const shareHash = () => `#${encodeShare({ ...state, testNumber: testNo(), pronunciation: showPron() })}`;
+const shareUrl = () => shareBase(location) + shareHash();
+
+/** 講師が生徒に配るリンクとQRコードの画面。 */
+function renderShare() {
+  const url = shareUrl();
+  const local = location.protocol !== 'https:';
+  return `<div class="shell share">
+    <div class="toolbar">${btn('home', '← 設定に戻る', { cls: 'ghost' })}</div>
+    <h1 class="page-title">生徒に配る</h1>
+    <p class="lead">スマホのカメラでQRコードを読み取ると、この範囲の単語カードと4択テストがすぐに始められます。</p>
+    <div class="share-grid">
+      <div class="share-qr">${qrSvg(url, 'この範囲を開くQRコード')}</div>
+      <section class="card share-side" aria-label="配る内容">
+        ${conditionList()}
+          <div><dt>問題</dt><dd>${count()}問・テスト番号 ${esc(testNo())}</dd></div></dl>
+        <p class="note">4択テストは、同じ条件で印刷した用紙と同じ問題になります。</p>
+        <label class="field"><span>リンク</span><input type="text" readonly value="${esc(url)}" data-key="share-url" id="share-url"></label>
+        <div class="share-actions">
+          ${btn('copy-link', 'リンクをコピー', { cls: 'primary' })}
+          ${btn('save-qr', 'QRコードを画像で保存', { cls: 'secondary' })}
+          <a class="button-link" href="${esc(shareHash())}" target="_blank" rel="noopener" data-key="open-link">生徒の画面を確認</a>
+        </div>
+        <p class="note" id="share-status" role="status"></p>
+        ${local ? `<p class="note">手元のアプリで作ったリンクも、公開ページ（${esc(PUBLIC_URL)}）を開きます。</p>` : ''}
+      </section>
+    </div>
+  </div>`;
+}
+
+const shareStatus = (text) => { const el = document.getElementById('share-status'); if (el) el.textContent = text; };
+
+async function copyLink() {
+  const input = document.getElementById('share-url');
+  try {
+    await navigator.clipboard.writeText(input.value);
+    shareStatus('リンクをコピーしました。');
+  } catch {
+    input.focus();
+    input.select();
+    shareStatus('コピーできませんでした。選択されているリンクを、手動でコピーしてください。');
+  }
+}
+
+async function saveQr() {
+  const image = new Image();
+  image.src = `data:image/svg+xml,${encodeURIComponent(qrSvg(shareUrl()).replace('<svg ', '<svg width="1000" height="1000" '))}`;
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = 1000;
+  canvas.height = 1000;
+  canvas.getContext('2d').drawImage(image, 0, 0, 1000, 1000);
+  const link = document.createElement('a');
+  link.href = canvas.toDataURL('image/png');
+  link.download = `単語QR_${info().label}_${label()}.png`.replace(/[\\/:*?"<>|\s]+/g, '_');
+  link.click();
+  shareStatus('QRコードの画像を保存しました。');
+}
+
 function renderSummary() {
   const words = pool();
   const canQuiz = canMakeQuiz(words, state.direction);
@@ -353,6 +494,12 @@ function renderSummary() {
     ? state.sections.filter((sec) => state.scope.sections.includes(sec.id)) : [];
   const names = picked.length && picked.length < state.sections.length
     ? `<div><dt>内容</dt><dd class="summary-names">${picked.slice(0, 4).map((sec) => esc(sec.labels.join('・'))).join('、')}${picked.length > 4 ? ` ほか${picked.length - 4}` : ''}</dd></div>` : '';
+  if (state.mode === 'student') {
+    return `<aside class="summary summary-student" aria-label="練習を始める" data-region="summary">
+      <p class="summary-line"><b>${words.length ? esc(label()) : `範囲を選んでください`}</b>${words.length ? `<span>${words.length}語</span>` : ''}</p>
+      ${startButtons()}
+    </aside>`;
+  }
   return `<aside class="summary" aria-label="印刷とテストの開始" data-region="summary">
     <div class="summary-head">
       <p class="summary-count"><b>${count()}</b><span>問</span></p>
@@ -371,6 +518,10 @@ function renderSummary() {
       ${renderPrintOptions()}
       ${btn('preview-test', `用紙を確認して印刷（${count()}問）`, { cls: 'primary big', disabled: !words.length })}
       ${btn('open-wordbook-print', `範囲表・練習プリントを作る（${words.length}語）`, { cls: 'secondary', disabled: !words.length })}
+    </section>
+    <section class="summary-print" aria-labelledby="share-title">
+      <h2 id="share-title">生徒に配る</h2>
+      ${btn('open-share', 'リンク・QRコードを作る', { cls: 'secondary', disabled: !words.length })}
     </section>
     <section class="summary-screen" aria-labelledby="screen-title">
       <h2 id="screen-title">画面で使う</h2>
@@ -450,7 +601,7 @@ function renderQuiz() {
     : `✕ 正解は「<span lang="${dir === 'en-ja' ? 'ja' : 'en'}">${nl(item.answer)}</span>」${pron && dir === 'ja-en' && item.word.pronunciation ? `<small>（${esc(item.word.pronunciation)}）</small>` : ''}`}</p>`;
   return `<div class="shell fc fc-check quiz">
     <div class="fc-top">
-      ${btn('quit-quiz', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: `aria-label="${run.origin.type === 'wordbook' ? '単語カードに戻る' : 'やめて設定に戻る'}"` })}
+      ${btn('quit-quiz', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: `aria-label="${run.origin.type === 'wordbook' ? '単語カードに戻る' : 'やめて最初の画面に戻る'}"` })}
       <div class="fc-top-center"><span class="fc-count">${run.index + 1} / ${total} 問目</span>
         <div class="fc-bar" role="progressbar" aria-label="進み具合" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${run.index + 1}"><span style="width:${((run.index + 1) / total) * 100}%"></span></div></div>
       <span class="fc-icon fc-correct" aria-label="${correctCount}問正解"><b>${correctCount}</b><small>正解</small></span>
@@ -503,7 +654,7 @@ function renderResult() {
         <div class="row-actions">
           ${missed ? btn('retry', `まちがえた${missed}問だけ再挑戦`, { cls: 'primary big' }) : ''}
           ${run.origin.type === 'wordbook' ? btn('quit-quiz', '単語カードの続きに戻る', { cls: missed ? 'secondary big' : 'primary big' }) : ''}
-          ${btn('home', '条件を変える', { cls: 'secondary big' })}
+          ${btn('home', state.linked ? '最初の画面に戻る' : '条件を変える', { cls: 'secondary big' })}
         </div>
       </div>
     </section>
@@ -625,9 +776,9 @@ function prefButtons() {
 
 function cardTop(center) {
   return `<div class="fc-top">
-      ${btn('home', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: 'aria-label="やめて設定に戻る"' })}
+      ${btn('home', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: 'aria-label="やめて最初の画面に戻る"' })}
       <div class="fc-top-center">${center}</div>
-      ${btn('wb-preview', '印刷', { cls: 'fc-icon fc-print', attrs: 'aria-label="範囲表・練習プリントを印刷"' })}
+      ${isStudent() ? '<span></span>' : btn('wb-preview', '印刷', { cls: 'fc-icon fc-print', attrs: 'aria-label="範囲表・練習プリントを印刷"' })}
     </div>`;
 }
 
@@ -973,6 +1124,11 @@ const toggle = (list, id) => sortedUnique(list.includes(id) ? list.filter((x) =>
 
 const actions = {
   home: goSetup,
+  mode: (v) => { state.mode = v; state.notice = ''; },
+  'open-share': () => { state.screen = 'share'; return { focusMain: true }; },
+  'leave-link': leaveLink,
+  'copy-link': () => { copyLink(); },
+  'save-qr': () => { saveQr().catch(() => shareStatus('画像を保存できませんでした。')); },
   dataset: (v) => selectDataset(v),
   grade: (v) => { state.scope.grades = toggle(state.scope.grades, Number(v)); },
   'grades-all': () => { state.scope.grades = state.scope.grades.length === 5 ? [] : [...ALL_GRADES]; },
@@ -1032,7 +1188,7 @@ const actions = {
   'wb-print': printWordbook,
 };
 // 自分で描画する操作（非同期・画面遷移を含む）
-const selfRendering = new Set(['home', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
+const selfRendering = new Set(['home', 'leave-link', 'copy-link', 'save-qr', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
 
 document.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');
@@ -1131,7 +1287,7 @@ function registerWebMcp() {
     const plan = planFromInput(input, words);
     Object.assign(state, {
       dataset, words, sections: sectionsOf(words), scope: plan.scope, direction: plan.direction,
-      requested: plan.requested, testNumber: plan.testNumber, pronunciation: plan.pronunciation, wordbook: null,
+      requested: plan.requested, testNumber: plan.testNumber, pronunciation: plan.pronunciation, wordbook: null, linked: false, mode: 'teacher',
     });
     startTest();
     return { status: 'started', questions: state.run.items.length, direction: plan.direction, test_number: plan.testNumber };
@@ -1147,6 +1303,9 @@ registerWebMcp();
 
 window.addEventListener('afterprint', () => { delete document.body.dataset.print; });
 
-selectDataset('base').catch((error) => {
+// 同じタブで別の配布リンクを開いたとき
+window.addEventListener('hashchange', () => { openLink(); });
+
+openLink().then((opened) => opened || selectDataset('base')).catch((error) => {
   app.innerHTML = `<div class="shell"><p class="warn" role="alert">教材を読み込めませんでした。rebuild フォルダで <code>npm start</code> を実行し、表示されたアドレスを開いてください。</p><p class="note">${esc(error.message)}</p></div>`;
 });

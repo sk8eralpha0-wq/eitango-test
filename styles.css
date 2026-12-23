@@ -473,10 +473,41 @@ th.p-test { background: #ddd; }
 @media (min-width: 900px) { .test-preview .sheet-scroll { justify-content: center; } }
 @media (max-width: 640px) { .test-preview .opt-row { grid-template-columns: 1fr; } .test-preview .segmented button { padding-inline: 4px; } }
 
+/* 使い方の切り替え・生徒向けの入口 */
+.mode-switch { margin-top: 16px; max-width: 420px; }
+.field-title { margin: 14px 0 6px; font-size: 14px; font-weight: 700; }
+.start-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.start-buttons small { display: block; font-size: 12px; font-weight: 600; }
+.summary-line { margin: 0; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.summary-line b { overflow-wrap: anywhere; }
+.summary-line span { flex: none; color: var(--muted); font-weight: 700; }
+.linked { max-width: 520px; padding: 20px 0 40px; display: grid; gap: 12px; justify-items: center; }
+.linked-card { width: 100%; display: grid; gap: 18px; }
+.linked-card h1 { margin: 0; font-size: 24px; }
+.linked-card .summary-list { font-size: 16px; gap: 8px; }
+.linked-card .start-buttons { grid-template-columns: 1fr; }
+.linked-card .start-buttons button { min-height: 68px; font-size: 19px; }
+.linked-card .note { margin: 0; }
+
+/* 生徒に配る（QRコード） */
+.share { padding-bottom: 40px; }
+.share-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 24px; align-items: start; }
+.share-qr { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; display: grid; justify-items: center; }
+.share-qr svg { display: block; width: min(100%, 68vh); height: auto; }
+.share-side { display: grid; gap: 14px; }
+.share-side .note { margin: 0; }
+.share-side input { width: 100%; min-width: 0; }
+.share-actions { display: grid; gap: 8px; }
+.button-link { display: grid; place-items: center; min-height: 44px; color: var(--blue); font-weight: 700; }
+
 /* 狭い画面 */
+@media (max-width: 760px) { .share-grid { grid-template-columns: 1fr; } }
 @media (max-width: 900px) {
   .setup-grid { grid-template-columns: 1fr; }
   .summary { position: static; }
+  /* 生徒向けは、始めるボタンをいつも親指の届く下に出す */
+  .setup.is-student { padding-bottom: 170px; }
+  .summary-student { position: fixed; inset: auto 0 0; z-index: 4; border-width: 1px 0 0; border-color: var(--line); border-radius: 16px 16px 0 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(23, 32, 58, .12); }
 }
 @media (max-width: 560px) {
   .shell { width: min(100% - 20px, 1120px); }
