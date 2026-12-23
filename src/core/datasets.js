@@ -1,4 +1,5 @@
 // 教材の定義と読込。教材データ本体は data/ の確定コピーを読むだけで、書き換えない。
+// あとから足した教材は wordlists/ に置く（dir で指定）。
 // 語のキーは「教材ID + no」。語句で結合しない。
 
 export const DATASETS = [
@@ -8,11 +9,15 @@ export const DATASETS = [
   { id: 'sunshine3', label: 'SUNSHINE中学3年生', badge: 'S3', unit: 'セクション' },
   { id: 'exam800', label: '高校入試必須800', badge: '入試', unit: 'ジャンル' },
   { id: 'integrated', label: '統合英単語', badge: '統合', unit: 'セクション' },
-  { id: 'target1900', label: 'ターゲット1900', badge: '1900', unit: 'セクション' },
+  { id: 'target1900', label: 'ターゲット1900', badge: '1900', unit: 'セクション', noPronunciation: true },
+  // distinctPrompts：日→英で、意味が同じ別の語（得る＝gain・obtain など）を誤答の選択肢に選ばない
+  { id: 'toeic', label: 'TOEIC 1000語', badge: 'TOEIC', unit: 'セクション', dir: 'wordlists', noPronunciation: true, distinctPrompts: true },
 ];
 
 export const DATASET_IDS = DATASETS.map((d) => d.id);
 export const datasetInfo = (id) => DATASETS.find((d) => d.id === id);
+/** 教材ファイルの場所（アプリのフォルダからの相対パス）。 */
+export const datasetFile = (id) => `${datasetInfo(id).dir ?? 'data'}/${id}.json`;
 
 export const LEVELS = [
   { id: 1, label: '入門' }, { id: 2, label: '基礎' }, { id: 3, label: '標準' }, { id: 4, label: '応用' }, { id: 5, label: '発展' },
@@ -53,8 +58,8 @@ export function targetParts(words) {
   });
 }
 
-/** 発音データの有無（ターゲット1900は空文字）。 */
-export const hasPronunciation = (id) => id !== 'target1900';
+/** 発音データの有無（ターゲット1900とTOEICは空文字）。 */
+export const hasPronunciation = (id) => !datasetInfo(id)?.noPronunciation;
 
 /** 区分一覧（data/catalog.json と同じ構造を語の配列から作る）。 */
 /**
@@ -67,6 +72,7 @@ export function sectionGroupKey(label) {
   if ((m = text.match(/^PROGRAM (\d+)/))) return `PROGRAM ${m[1]}`;
   if ((m = text.match(/^(Further Reading|Reading) (\d+)/))) return `${m[1]} ${m[2]}`;
   if ((m = text.match(/^Part ?(\d+)$/))) return `Part${m[1]}`;
+  if ((m = text.match(/^\d+点レベル$/))) return m[0];
   if (/^Get Ready/.test(text)) return 'Get Ready';
   return null;
 }
@@ -122,9 +128,9 @@ export function createLibrary(loader) {
   };
 }
 
-/** ブラウザー用ローダー。data/ の JSON をそのまま読む。 */
+/** ブラウザー用ローダー。教材の JSON をそのまま読む。base はアプリのフォルダ。 */
 export const fetchLoader = (base) => async (id) => {
-  const response = await fetch(new URL(`${id}.json`, base));
+  const response = await fetch(new URL(datasetFile(id), base));
   if (!response.ok) throw new Error(`教材を読み込めませんでした (${id}: ${response.status})`);
   return response.json();
 };

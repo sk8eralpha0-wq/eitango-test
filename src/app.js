@@ -11,7 +11,7 @@ import { esc, nl } from './ui/html.js';
 import { sounds, speak, canSpeak, hasEnglishVoice } from './ui/feedback.js';
 import { CardCheck, canCheck, pointsFor } from './core/check.js';
 
-const library = createLibrary(fetchLoader(new URL('./data/', document.baseURI)));
+const library = createLibrary(fetchLoader(document.baseURI));
 const QUICK_COUNTS = [10, 20, 30, 50];
 const app = document.getElementById('app');
 const $print = { test: document.getElementById('print-test'), wordbook: document.getElementById('print-wordbook') };
@@ -79,7 +79,7 @@ function startTest() {
   if (!canMakeQuiz(words, state.direction)) return;
   const n = count();
   const key = testKey(state.scope, state.direction, n, testNo());
-  newRun(makeQuiz(words, n, key, state.direction).items, key, { type: 'test', direction: state.direction });
+  newRun(makeQuiz(words, n, key, state.direction, info()).items, key, { type: 'test', direction: state.direction });
   render({ focusMain: true });
 }
 
@@ -87,7 +87,7 @@ function startWordbookTest() {
   const studied = state.wordbook.session.studied;
   if (!canMakeQuiz(studied, state.direction)) return;
   const key = wordbookKey(state.dataset, state.direction, testNo(), studied);
-  newRun(makeQuiz(studied, studied.length, key, state.direction).items, key, { type: 'wordbook', direction: state.direction, size: studied.length });
+  newRun(makeQuiz(studied, studied.length, key, state.direction, info()).items, key, { type: 'wordbook', direction: state.direction, size: studied.length });
   render({ focusMain: true });
 }
 
@@ -155,7 +155,7 @@ function openTestPreview() {
   const n = count();
   const key = testKey(state.scope, state.direction, n, testNo());
   // 印刷では選択肢を使わないので、出題順だけを作る（1語でも印刷できる）。
-  const items = makeQuiz(words, n, key, state.direction).items;
+  const items = makeQuiz(words, n, key, state.direction, info()).items;
   state.preview = { items, bank: wordBank(items, key) };
   state.screen = 'testPreview';
   render({ focusMain: true });
@@ -557,7 +557,7 @@ function startCheck() {
   const s = wb.session;
   if (!canCheck(s.words, state.direction)) return false;
   wb.checkCount = (wb.checkCount ?? 0) + 1;
-  wb.check = new CardCheck(s.round, s.words, state.direction, `${state.dataset}|${state.direction}|${testNo()}|check|${s.round.map((w) => w.no).join(',')}|${wb.checkCount}`);
+  wb.check = new CardCheck(s.round, s.words, state.direction, `${state.dataset}|${state.direction}|${testNo()}|check|${s.round.map((w) => w.no).join(',')}|${wb.checkCount}`, info());
   return true;
 }
 

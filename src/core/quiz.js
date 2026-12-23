@@ -1,6 +1,6 @@
 // 出題。第24版と同じキー・乱数消費順で、出題順と選択肢の順序を再現する。
 import { seededRandom, shuffle } from './random.js';
-import { normalize, answerOf } from './normalize.js';
+import { normalize, answerOf, promptOf } from './normalize.js';
 import { numberBounds } from './range.js';
 import { ALL_GRADES } from './datasets.js';
 
@@ -38,11 +38,17 @@ export function wordbookKey(dataset, direction, testNumber, words) {
   return ['wordbook', dataset, direction, normalizeTestNumber(testNumber), words.map((w) => w.no).join(',')].join('|');
 }
 
-/** 同じ章・文字数が近い候補を優先して、重複しない誤答を選び正答と混ぜる。 */
-export function choicesFor(word, direction, source, random, count = 4) {
+/**
+ * 同じ章・文字数が近い候補を優先して、重複しない誤答を選び正答と混ぜる。
+ * distinctPrompts のときは、問題文が同じ別の語（どちらも正解に見える）を最後に回す。
+ * 除外はしないので、小さな範囲でも4択になり、乱数の消費数も変わらない。
+ */
+export function choicesFor(word, direction, source, random, { count = 4, distinctPrompts = false } = {}) {
   const answer = answerOf(word, direction);
   const seen = new Set([normalize(answer)]);
+  const prompt = normalize(promptOf(word, direction));
   const score = (c) => (c.chapter === word.chapter ? 100 : 0)
+    - (distinctPrompts && normalize(promptOf(c, direction)) === prompt ? 10000 : 0)
     - Math.abs(c.english.length - word.english.length)
     - Math.abs(c.japanese.length - word.japanese.length) * 0.5;
   const distractors = shuffle(source, random)
@@ -66,7 +72,7 @@ export function choicesFor(word, direction, source, random, count = 4) {
  *
  * @returns {{seedKey:string, direction:string, items:{word:object, answer:string, readonly choices:string[]}[]}}
  */
-export function makeQuiz(source, count, seedKey, direction) {
+export function makeQuiz(source, count, seedKey, direction, { distinctPrompts = false } = {}) {
   const random = seededRandom(seedKey);
   const order = shuffle(source, random).slice(0, count);
   const perItem = Math.max(0, source.length - 1) + 3;
@@ -83,7 +89,7 @@ export function makeQuiz(source, count, seedKey, direction) {
     r.skip((index - cursor.index) * perItem);
     let used = 0;
     const counted = () => { used += 1; return r(); };
-    const choices = choicesFor(order[index], direction, source, counted);
+    const choices = choicesFor(order[index], direction, source, counted, { distinctPrompts });
     // 消費数の前提が崩れると以降の再現がずれるため、4択にならない範囲では止める。
     if (choices.length !== 4 || used !== perItem) throw new Error('4択を作れない範囲です。異なる答えが4種類以上必要です。');
     cursor.index = index + 1;

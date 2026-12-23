@@ -17,8 +17,10 @@ export class CardCheck {
    * @param {object[]} pool   選択肢を作る語（範囲全体）
    * @param {'en-ja'|'ja-en'} direction
    * @param {string} seedKey  選択肢の並びを決める種
+   * @param {{distinctPrompts?:boolean}} options  choicesFor に渡す
    */
-  constructor(words, pool, direction, seedKey) {
+  constructor(words, pool, direction, seedKey, options = {}) {
+    this.options = options;
     this.direction = direction;
     this.pool = pool;
     this.random = seededRandom(seedKey);
@@ -34,7 +36,7 @@ export class CardCheck {
   }
 
   #item(word) {
-    return { word, answer: answerOf(word, this.direction), choices: choicesFor(word, this.direction, this.pool, this.random) };
+    return { word, answer: answerOf(word, this.direction), choices: choicesFor(word, this.direction, this.pool, this.random, this.options) };
   }
 
   get current() { return this.queue[this.index]; }

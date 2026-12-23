@@ -9,11 +9,11 @@ import { normalizeTestNumber, testKey } from './quiz.js';
 export const START_TOOL = {
   name: 'start_vocabulary_test',
   title: '英単語テストを開始',
-  description: '小学生基礎640語、SUNSHINE各学年、高校入試必須800、統合英単語、ターゲット1900から、範囲・問題数・出題方向を指定してテストを開始します。',
+  description: '小学生基礎640語、SUNSHINE各学年、高校入試必須800、統合英単語、ターゲット1900、TOEIC 1000語から、範囲・問題数・出題方向を指定してテストを開始します。',
   inputSchema: {
     type: 'object',
     properties: {
-      dataset: { type: 'string', enum: DATASET_IDS, description: 'base=小学生基礎640語、sunshine1〜3=SUNSHINE各学年、exam800=高校入試必須800（全21ジャンル）、integrated=統合英単語、target1900=ターゲット1900。省略すると base。' },
+      dataset: { type: 'string', enum: DATASET_IDS, description: 'base=小学生基礎640語、sunshine1〜3=SUNSHINE各学年、exam800=高校入試必須800（全21ジャンル）、integrated=統合英単語、target1900=ターゲット1900、toeic=TOEIC 1000語。省略すると base。' },
       direction: { type: 'string', enum: ['en-ja', 'ja-en'] },
       range_mode: { type: 'string', enum: ['section', 'number'] },
       question_count: { anyOf: [{ type: 'integer', minimum: 1, maximum: 3420 }, { const: 'all' }] },
