@@ -11,6 +11,7 @@ import { paginateWords, pairColumns, balanceLastPage } from './core/print.js';
 import { PUBLIC_URL, decodeShare, encodeShare, shareBase, sharedDataset } from './core/share.js';
 import { qrSvg } from './core/qr.js';
 import { esc, nl } from './ui/html.js';
+import { tx, fitWords } from './ui/wrap.js';
 import { sounds, speak, canSpeak, hasEnglishVoice } from './ui/feedback.js';
 import { CardCheck, canCheck, pointsFor } from './core/check.js';
 
@@ -243,11 +244,14 @@ function render(opts = {}) {
     ? `${info().label}・${state.words.length}語・${state.sections.length}${info().unit}` : '';
   if (!state.scope) { app.innerHTML = `<p class="shell loading">${esc(state.message || '読み込み中…')}</p>`; return; }
   const view = { setup: renderSetup, quiz: renderQuiz, result: renderResult, wordbook: renderWordbook, testPreview: renderTestPreview, share: renderShare, linked: renderLinked }[state.screen];
+  if (state.screen === 'wordbook') showMeaning();
   app.innerHTML = view();
+  fitWords(app);
   if (state.screen === 'wordbook') afterWordbookRender();
   if (state.screen === 'wordbook' || state.screen === 'quiz') autoSpeak();
   if (state.screen === 'testPreview' || state.wordbook?.preview) fitPapers();
-  const key = opts.focus ?? (opts.focusMain ? null : active);
+  const wanted = opts.focus ?? (opts.focusMain ? null : active);
+  const key = wanted === 'wb-reveal' && !app.querySelector('[data-key="wb-reveal"]') ? 'mark-known' : wanted;
   if (opts.focusMain) { app.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
   if (key) app.querySelector(`[data-key="${CSS.escape(key)}"]`)?.focus({ preventScroll: !opts.focus });
   pendingFocus = null;
@@ -632,10 +636,10 @@ function renderQuiz() {
     const cls = answered ? (isAnswer ? ' is-correct' : choice === result.choice ? ' is-wrong' : ' is-dim') : '';
     const mark = answered ? (isAnswer ? '<span class="sr">正解</span>' : choice === result.choice ? '<span class="sr">あなたの答え</span>' : '') : '';
     return `<li><button type="button" class="fc-choice${cls}" data-action="answer" data-value="${esc(choice)}" data-key="choice-${i}" ${answered ? 'disabled' : ''}>
-      <span class="fc-choice-key" aria-hidden="true">${i + 1}</span><span lang="${dir === 'en-ja' ? 'ja' : 'en'}">${nl(choice)}</span>${mark}</button></li>`;
+      <span class="fc-choice-key" aria-hidden="true">${i + 1}</span><span class="fc-choice-text" data-fit lang="${dir === 'en-ja' ? 'ja' : 'en'}">${tx(choice)}</span>${mark}</button></li>`;
   }).join('');
   const verdict = !answered ? '' : `<p class="fc-verdict ${result.correct ? 'is-ok' : 'is-ng'}" role="status">${result.correct ? '○ 正解！'
-    : `✕ 正解は「<span lang="${dir === 'en-ja' ? 'ja' : 'en'}">${nl(item.answer)}</span>」${pron && dir === 'ja-en' && item.word.pronunciation ? `<small>（${esc(item.word.pronunciation)}）</small>` : ''}`}</p>`;
+    : `✕ 正解は「<span lang="${dir === 'en-ja' ? 'ja' : 'en'}">${tx(item.answer)}</span>」${pron && dir === 'ja-en' && item.word.pronunciation ? `<small>（${esc(item.word.pronunciation)}）</small>` : ''}`}</p>`;
   return `<div class="shell fc fc-check quiz">
     <div class="fc-top">
       ${btn('quit-quiz', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: `aria-label="${run.origin.type === 'wordbook' ? '単語カードに戻る' : 'やめて最初の画面に戻る'}"` })}
@@ -650,7 +654,7 @@ function renderQuiz() {
       ${answered && result.correct ? `<p class="fc-points" aria-hidden="true">+${run.lastPoints}</p>` : ''}
       <p class="fc-meta"><span>No. ${item.word.no}</span><span>${dir === 'en-ja' ? '意味はどれ？' : '英単語はどれ？'}</span></p>
       <div class="fc-face">
-        <h1 id="question-word" class="fc-word" lang="${dir === 'en-ja' ? 'en' : 'ja'}">${nl(promptOf(item.word, dir))}</h1>
+        <h1 id="question-word" class="fc-word" data-fit lang="${dir === 'en-ja' ? 'en' : 'ja'}">${tx(promptOf(item.word, dir))}</h1>
         ${pron && dir === 'en-ja' && item.word.pronunciation ? `<p class="fc-pron">${esc(item.word.pronunciation)}</p>` : ''}
         ${dir === 'en-ja' || answered ? speakButton() : ''}
       </div>
@@ -676,9 +680,9 @@ function renderResult() {
   const rows = run.results.map((r, i) => `<li class="review ${r.correct ? 'ok' : 'ng'}">
       <span class="review-mark" aria-label="${r.correct ? '正解' : '不正解'}">${r.correct ? '○' : '×'}</span>
       <span class="review-no">${i + 1}</span>
-      <div class="review-q"><b lang="${dir === 'en-ja' ? 'en' : 'ja'}">${nl(promptOf(r.item.word, dir))}</b>${pron && dir === 'en-ja' && r.item.word.pronunciation ? `<small>${esc(r.item.word.pronunciation)}</small>` : ''}<small>No. ${r.item.word.no}・${esc(r.item.word.chapter)}</small></div>
-      <div class="review-a"><span>正解</span><b>${nl(r.item.answer)}</b>${pron && dir === 'ja-en' && r.item.word.pronunciation ? `<small>${esc(r.item.word.pronunciation)}</small>` : ''}
-        ${r.correct ? '' : `<small class="yours">あなた：${r.choice ? nl(r.choice) : '（未回答）'}</small>`}</div>
+      <div class="review-q"><b lang="${dir === 'en-ja' ? 'en' : 'ja'}">${tx(promptOf(r.item.word, dir))}</b>${pron && dir === 'en-ja' && r.item.word.pronunciation ? `<small>${esc(r.item.word.pronunciation)}</small>` : ''}<small>No. ${r.item.word.no}・${esc(r.item.word.chapter)}</small></div>
+      <div class="review-a"><span>正解</span><b>${tx(r.item.answer)}</b>${pron && dir === 'ja-en' && r.item.word.pronunciation ? `<small>${esc(r.item.word.pronunciation)}</small>` : ''}
+        ${r.correct ? '' : `<small class="yours">あなた：${r.choice ? tx(r.choice) : '（未回答）'}</small>`}</div>
     </li>`).join('');
   return `<div class="shell result">
     <section class="card result-hero">
@@ -705,7 +709,14 @@ function renderResult() {
 
 // ---------- 単語カード ----------
 // 発音の自動再生と効果音のオン・オフ（このページを開いている間だけ覚える）
-const cardPrefs = { autoVoice: true, sound: true };
+const cardPrefs = { autoVoice: true, sound: true, meaning: true };
+
+/** 「意味を表示」がオンなら、カードを最初から答えの見える状態にする。 */
+function showMeaning() {
+  const wb = state.wordbook;
+  if (cardPrefs.meaning && !wb.preview && !wb.session.complete && !wb.session.revealed) wb.session.reveal();
+}
+
 const sfx = (name, ...args) => { if (cardPrefs.sound) sounds[name](...args); };
 let lastSpoken = '';
 
@@ -810,8 +821,9 @@ function markCard(status) {
   setTimeout(() => { if (state.wordbook === wb && wb.flash) finish(); }, 800);
 }
 
-function prefButtons() {
-  return `<div class="fc-prefs" role="group" aria-label="音の設定">
+function prefButtons(card = false) {
+  return `<div class="fc-prefs" role="group" aria-label="表示と音の設定">
+    ${card ? btn('pref-meaning', `意味 ${cardPrefs.meaning ? '最初から' : 'かくす'}`, { cls: 'fc-chip', pressed: cardPrefs.meaning }) : ''}
     ${hasEnglishVoice() ? btn('pref-voice', `<span aria-hidden="true">🔊</span>自動発音 ${cardPrefs.autoVoice ? 'オン' : 'オフ'}`, { cls: 'fc-chip', pressed: cardPrefs.autoVoice }) : ''}
     ${btn('pref-sound', `<span aria-hidden="true">♪</span>効果音 ${cardPrefs.sound ? 'オン' : 'オフ'}`, { cls: 'fc-chip', pressed: cardPrefs.sound })}
   </div>`;
@@ -847,7 +859,7 @@ function renderCheck() {
       ${check.answered && check.correct ? `<p class="fc-points" aria-hidden="true">+${check.lastPoints}</p>` : ''}
       <p class="fc-meta"><span>No. ${it.word.no}</span><span>${dir === 'en-ja' ? '意味はどれ？' : '英単語はどれ？'}</span></p>
       <div class="fc-face">
-        <h1 id="chk-word" class="fc-word" lang="${dir === 'en-ja' ? 'en' : 'ja'}">${nl(promptOf(it.word, dir))}</h1>
+        <h1 id="chk-word" class="fc-word" data-fit lang="${dir === 'en-ja' ? 'en' : 'ja'}">${tx(promptOf(it.word, dir))}</h1>
         ${dir === 'en-ja' && it.word.pronunciation ? `<p class="fc-pron">${esc(it.word.pronunciation)}</p>` : ''}
         ${dir === 'en-ja' || check.answered ? speakButton() : ''}
       </div>
@@ -856,7 +868,7 @@ function renderCheck() {
     <div class="fc-bottom">
       <ol class="fc-choices">${it.choices.map((c, i) => {
         const cls = !check.answered ? '' : c === it.answer ? ' is-correct' : c === check.picked ? ' is-wrong' : ' is-dim';
-        return `<li>${btn('check-answer', `<span class="fc-choice-key" aria-hidden="true">${i + 1}</span><span lang="${dir === 'en-ja' ? 'ja' : 'en'}">${nl(c)}</span>`, { value: i, key: `chk-${i}`, cls: `fc-choice${cls}`, disabled: check.answered })}</li>`;
+        return `<li>${btn('check-answer', `<span class="fc-choice-key" aria-hidden="true">${i + 1}</span><span class="fc-choice-text" data-fit lang="${dir === 'en-ja' ? 'ja' : 'en'}">${tx(c)}</span>`, { value: i, key: `chk-${i}`, cls: `fc-choice${cls}`, disabled: check.answered })}</li>`;
       }).join('')}</ol>
       ${check.answered ? btn('check-next', '次へ →', { cls: 'primary big fc-next', key: 'chk-next' }) : '<p class="fc-help">答えを選ぶと、自動で次へ進みます<span class="fc-kbd">キーボード：<kbd>1</kbd>〜<kbd>4</kbd> で選ぶ</span></p>'}
     </div>
@@ -886,7 +898,7 @@ function renderWordbook() {
         <div class="fc-score"><p class="is-ok"><b>${known}</b><span>覚えた</span></p><p class="is-ng"><b>${missed}</b><span>もう一度</span></p></div>
         <ul class="fc-list">${s.batch.map((w) => {
           const m = s.marks[w.no];
-          return `<li class="${m === 'known' ? 'is-ok' : 'is-ng'}"><span class="fc-list-mark" aria-label="${m === 'known' ? '覚えた' : 'もう一度'}">${m === 'known' ? '○' : '✕'}</span><b lang="en">${nl(w.english)}</b><span>${nl(w.japanese)}</span></li>`;
+          return `<li class="${m === 'known' ? 'is-ok' : 'is-ng'}"><span class="fc-list-mark" aria-label="${m === 'known' ? '覚えた' : 'もう一度'}">${m === 'known' ? '○' : '✕'}</span><b lang="en" data-fit>${tx(w.english)}</b><span>${tx(w.japanese)}</span></li>`;
         }).join('')}</ul>
         <p class="note">${check ? '4択のチェックで1回目に正解した語が「覚えた」になります。' : ''}${wb.weak ? '苦手な語は、4択で正解すると減ります。' : `ここまでに学習した語：先頭から${s.batchEnd}語（全${total}語）`}</p>
       </section>
@@ -921,18 +933,18 @@ function renderWordbook() {
   return `<div class="shell fc">
     ${cardTop(`<span class="fc-count">${s.reviewWords ? '復習 ' : ''}${s.index + 1} / ${s.round.length}</span><ol class="fc-dots" aria-hidden="true">${dots}</ol>`)}
     <p class="fc-range"><span>${s.reviewWords ? '「もう一度」の語' : wb.weak ? '苦手な語' : `${s.batchStart + 1}〜${s.batchEnd}語目`}</span><span>得点 <b>${wb.totalScore ?? 0}</b>・覚えた ${s.knownCount} / ${total}</span></p>
-    ${prefButtons()}
+    ${prefButtons(true)}
     <div class="fc-stack${left > 1 ? ' has-next' : ''}">
-    <section class="fc-card${enter ? ' is-enter' : ''}${s.revealed ? ' is-revealed' : ''}${flash ? ` is-flash is-${flash === 'known' ? 'ok' : 'ng'}` : ''}" data-card aria-labelledby="wb-word">
+    <section class="fc-card${enter ? ' is-enter' : ''}${s.revealed ? ' is-revealed' : ''}${cardPrefs.meaning ? ' is-together' : ''}${flash ? ` is-flash is-${flash === 'known' ? 'ok' : 'ng'}` : ''}" data-card aria-labelledby="wb-word">
       <p class="fc-meta"><span>No. ${word.no}</span><span>${esc(word.chapter)}</span></p>
       ${mark ? `<p class="fc-prev ${mark === 'known' ? 'is-ok' : 'is-ng'}">前回：${mark === 'known' ? '覚えた' : 'もう一度'}</p>` : ''}
       <div class="fc-face">
-        <h1 id="wb-word" class="fc-word" lang="${dir === 'en-ja' ? 'en' : 'ja'}">${nl(prompt)}</h1>
+        <h1 id="wb-word" class="fc-word" data-fit lang="${dir === 'en-ja' ? 'en' : 'ja'}">${tx(prompt)}</h1>
         ${dir === 'en-ja' && word.pronunciation ? `<p class="fc-pron">${esc(word.pronunciation)}</p>` : ''}
         ${dir === 'en-ja' ? speakButton() : ''}
       </div>
       ${s.revealed ? `<div class="fc-answer" role="status">
-          <p class="fc-answer-text" lang="${dir === 'en-ja' ? 'ja' : 'en'}">${nl(answer)}</p>
+          <p class="fc-answer-text" data-fit lang="${dir === 'en-ja' ? 'ja' : 'en'}">${tx(answer)}</p>
           ${dir === 'ja-en' && word.pronunciation ? `<p class="fc-pron">${esc(word.pronunciation)}</p>` : ''}
           ${dir === 'ja-en' ? speakButton() : ''}
         </div>`
@@ -947,7 +959,7 @@ function renderWordbook() {
           : btn('wb-reveal', '<span>答え</span>', { cls: 'fc-btn fc-mid fc-flip', disabled: !!flash })}
         ${btn('wb-mark', '<b aria-hidden="true">○</b><span>覚えた</span>', { value: 'known', key: 'mark-known', cls: 'fc-btn fc-ok', disabled: !!flash })}
       </div>
-      <p class="fc-help">← 左へ払う：もう一度　｜　右へ払う：覚えた →<span class="fc-kbd">キーボード：<kbd>Space</kbd> 答え・<kbd>←</kbd> もう一度・<kbd>→</kbd> 覚えた</span></p>
+      <p class="fc-help">← 左へ払う：もう一度　｜　右へ払う：覚えた →<span class="fc-kbd">キーボード：${cardPrefs.meaning ? '' : '<kbd>Space</kbd> 答え・'}<kbd>←</kbd> もう一度・<kbd>→</kbd> 覚えた</span></p>
     </div>
   </div>`;
 }
@@ -1221,6 +1233,8 @@ const actions = {
   'check-answer': (v) => checkAnswer(v),
   'check-next': () => checkNext(),
   'pref-voice': () => { cardPrefs.autoVoice = !cardPrefs.autoVoice; if (!cardPrefs.autoVoice && canSpeak) speechSynthesis.cancel(); lastSpoken = ''; },
+  // オフにしたときは、今のカードの意味もかくす
+  'pref-meaning': () => { cardPrefs.meaning = !cardPrefs.meaning; if (!cardPrefs.meaning) state.wordbook.session.revealed = false; },
   'pref-sound': () => { cardPrefs.sound = !cardPrefs.sound; },
   'wb-move': (v) => { state.wordbook.session.move(Number(v)); },
   'wb-next': () => { state.wordbook.check = null; state.wordbook.session.nextBatch(); return { focus: 'wb-reveal' }; },

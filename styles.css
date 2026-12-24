@@ -270,8 +270,22 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .fc-kbd { display: block; margin-top: 2px; }
 @media (hover: none) { .fc-kbd { display: none; } }
 
+/* 画面の改行（src/ui/wrap.js）：まとまりごとに送り、長いときだけ文節で折る */
+.tx { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+.tx .ph { display: inline-block; max-width: 100%; vertical-align: top; }
+.fc-word, .fc-answer-text { width: 100%; text-wrap: balance; }
+.fc-word, .fc-answer-text[lang="en"], .fc-choice-text, .fc-list b { overflow-wrap: normal; }
+.fc-word .tx, .fc-answer-text[lang="en"] .tx, .fc-choice-text[lang="en"] .tx, .fc-list b .tx { overflow-wrap: normal; }
+.fc-pron { word-break: keep-all; text-wrap: balance; }
+.fc-choice-text { flex: 1; min-width: 0; }
+
+/* 意味を最初から見せるとき：単語のすぐ下に意味を置く */
+.fc-card.is-together .fc-face { flex: none; margin-top: auto; padding-bottom: 14px; }
+.fc-card.is-together .fc-answer { margin-bottom: auto; padding-bottom: 20px; }
+.fc-card.is-together .fc-answer { animation: none; }
+
 /* 音の設定 */
-.fc-prefs { display: flex; justify-content: center; gap: 8px; margin: 0 0 8px; }
+.fc-prefs { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
 .fc-chip { min-height: 32px; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 12px; font-weight: 800; display: inline-flex; gap: 4px; align-items: center; }
 .fc-chip[aria-pressed="true"] { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
 
