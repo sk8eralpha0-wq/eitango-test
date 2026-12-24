@@ -24,7 +24,7 @@ export function schoolGradeSeed(grades) {
 export function testKey(scope, direction, count, testNumber) {
   const range = scope.rangeMode === 'section'
     ? [...scope.sections].sort((a, b) => a - b).join(',')
-    : numberBounds(scope).join('-');
+    : scope.rangeMode === 'list' ? scope.nos.join(',') : numberBounds(scope).join('-');
   return [
     scope.dataset, direction, scope.rangeMode, range, count, normalizeTestNumber(testNumber),
     ...(scope.dataset === 'integrated'

@@ -187,6 +187,8 @@ function leaveLink() {
 }
 
 function goSetup() {
+  // リンクで選んだ語だけの範囲は、設定画面では選べないので、ふつうの範囲に戻す
+  if (!state.linked && state.scope?.rangeMode === 'list') state.scope = defaultScope(state.dataset, state.words);
   state.screen = state.linked ? 'linked' : 'setup';
   state.run = null;
   state.wordbook = null; // 設定へ戻ると単語帳の進捗はリセット

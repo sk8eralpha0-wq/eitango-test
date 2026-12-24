@@ -4,8 +4,9 @@ import { ALL_GRADES, ALL_LEVELS, SCHOOL_GRADES, LEVELS, datasetInfo } from './da
 /**
  * @typedef {object} Scope
  * @property {string} dataset
- * @property {'section'|'number'} rangeMode
+ * @property {'section'|'number'|'list'} rangeMode  list は、リンクで選んだ語だけ（文法プリントの単語など）
  * @property {number[]} sections   昇順
+ * @property {number[]} [nos]    list のときの語の番号。昇順
  * @property {number} startNo
  * @property {number} endNo
  * @property {number[]} levels     統合版のみ。昇順
@@ -30,6 +31,10 @@ export const numberBounds = (scope) => [Math.min(scope.startNo, scope.endNo), Ma
 
 /** 範囲・学年・レベルの全条件を満たす語。学年内・レベル内は「いずれか」。 */
 export function selectPool(words, scope) {
+  if (scope.rangeMode === 'list') {
+    const nos = new Set(scope.nos);
+    return words.filter((w) => nos.has(w.no));
+  }
   const integrated = scope.dataset === 'integrated';
   const levels = new Set(scope.levels);
   const grades = new Set(scope.grades);
@@ -49,6 +54,7 @@ export function plannedCount(requested, poolSize) {
 
 /** 画面・印刷に出す範囲の説明。 */
 export function rangeLabel(scope, sectionList) {
+  if (scope.rangeMode === 'list') return 'プリントの単語';
   const unit = datasetInfo(scope.dataset).unit;
   let label;
   if (scope.rangeMode === 'section') {

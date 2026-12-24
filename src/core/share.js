@@ -24,11 +24,24 @@ export function unpackIds(text, allowed) {
   return allowed.filter((id) => runs.some(([a, b]) => id >= a && id <= b));
 }
 
+// 選んだ語だけのリンク（w=）：語の番号を2文字ずつで表す。区切りを入れないので、100語でもQRコードに入る。
+// 文法プリントのアプリ（総合文法）も同じ書き方でリンクを作る。変えると、印刷ずみのQRコードが使えなくなる。
+const DIGITS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+/** [1, 65] → "ABBB" */
+export const packNos = (nos) => sortedUnique(nos).map((no) => DIGITS[Math.floor(no / 64)] + DIGITS[no % 64]).join('');
+/** "ABBB" のうち、allowed にある番号だけを昇順で返す。書き方が違うときは空。 */
+export function unpackNos(text, allowed) {
+  if (!/^(?:[\w-]{2})+$/.test(text ?? '')) return [];
+  const nos = new Set(text.match(/../g).map((p) => DIGITS.indexOf(p[0]) * 64 + DIGITS.indexOf(p[1])));
+  return allowed.filter((no) => nos.has(no));
+}
+
 /** 条件 → "d=base&s=1-3&…"（# は付けない）。 */
 export function encodeShare({ scope, direction, requested, testNumber, pronunciation }) {
   const q = [`d=${scope.dataset}`];
-  q.push(scope.rangeMode === 'section' ? `s=${packIds(scope.sections)}` : `n=${numberBounds(scope).join('-')}`);
-  if (scope.dataset === 'integrated') {
+  if (scope.rangeMode === 'list') q.push(`w=${packNos(scope.nos)}`);
+  else q.push(scope.rangeMode === 'section' ? `s=${packIds(scope.sections)}` : `n=${numberBounds(scope).join('-')}`);
+  if (scope.dataset === 'integrated' && scope.rangeMode !== 'list') {
     if (scope.levels.length < ALL_LEVELS.length) q.push(`lv=${packIds(scope.levels)}`);
     if (scope.grades.length < ALL_GRADES.length) q.push(`gr=${packIds(scope.grades)}`);
   }
@@ -50,7 +63,11 @@ export function sharedDataset(hash) {
 export function decodeShare(hash, words) {
   const q = new URLSearchParams(String(hash).replace(/^#/, ''));
   const scope = defaultScope(sharedDataset(hash), words);
-  if (q.has('n')) {
+  if (q.has('w')) {
+    const nos = unpackNos(q.get('w'), words.map((w) => w.no));
+    if (!nos.length) throw new Error('リンクの範囲が正しくありません。');
+    Object.assign(scope, { rangeMode: 'list', nos });
+  } else if (q.has('n')) {
     const max = words.at(-1).no;
     const m = /^(\d{1,4})-(\d{1,4})$/.exec(q.get('n'));
     if (!m || Number(m[1]) < 1 || Number(m[1]) > max) throw new Error('リンクの範囲が正しくありません。');
