@@ -407,6 +407,14 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .pr-title p { margin: 1mm 0 0; font-size: 8pt; overflow-wrap: anywhere; }
 .pr-name { flex: none; display: flex; align-items: flex-end; gap: 2mm; margin: 0; font-size: 10pt; font-weight: 700; }
 .pr-name i { display: inline-block; width: 48mm; height: 6mm; border-bottom: 1px solid #000; }
+/* 右上のQRコード。見出しの高さに収め、名前欄を縮めて場所を空ける（表の行数と枚数を変えない） */
+.has-qr { position: relative; }
+.pr-qr { position: absolute; top: 0; right: 0; width: 14mm; }
+.pr-qr svg { display: block; width: 14mm; height: 14mm; }
+.pr-qr span { position: absolute; top: .5mm; right: 15mm; white-space: nowrap; font-size: 6.5pt; line-height: 1; }
+.pt-answers-sheet .pr-qr span { display: none; }
+.has-qr > .pr-header { margin-right: 15mm; gap: 3mm; }
+.has-qr > .pr-header .pr-name i { width: 36mm; }
 .pr-steps { display: flex; gap: 5mm; list-style: none; margin: 2mm 0; padding: 0; font-size: 8pt; }
 .pr-steps b { margin-right: 1mm; }
 .pr-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
@@ -584,3 +592,8 @@ th.p-test { background: #ddd; }
   .pt-answers-sheet { break-before: page; }
   .pt-answers-sheet.first { break-before: auto; }
 }
+
+/* 結果をコピー */
+.result-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; }
+.result-copy .note { margin: 0; flex: 1 1 180px; }
+.result-copy textarea { flex: 1 1 100%; width: 100%; font: inherit; font-size: 14px; }

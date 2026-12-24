@@ -5,6 +5,7 @@ import { START_TOOL, datasetOfInput, planFromInput } from './core/webmcp.js';
 import { defaultScope, selectPool, plannedCount, rangeLabel, sortedUnique } from './core/range.js';
 import { canMakeQuiz, promptOf, REQUIRED_CHOICES } from './core/normalize.js';
 import { WeakWords } from './core/weak.js';
+import { resultText } from './core/result.js';
 import { ProgressStore, packCards, unpackCards } from './core/progress.js';
 import { makeQuiz, makeFocusedQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
 import { WordbookSession } from './core/wordbook.js';
@@ -133,7 +134,7 @@ async function resume(entry) {
   const n = count();
   const key = testKey(state.scope, state.direction, n, testNumber);
   const quiz = makeQuiz(pool(), n, key, state.direction, info());
-  newRun(quiz.items, key, { type: 'test', direction: state.direction });
+  newRun(quiz.items, key, { type: 'test', direction: state.direction }, testNumber);
   const { run } = state;
   entry.choices.slice(0, n - 1).forEach((choice, i) => { Object.assign(run.results[i], { choice, correct: isCorrectChoice(choice, run.results[i].item) }); });
   Object.assign(run, { index: Math.min(entry.choices.length, n - 1), score: entry.score, combo: entry.combo, maxCombo: entry.maxCombo });
@@ -196,10 +197,10 @@ function goSetup() {
   if (!state.linked) findRecent().then(() => { if (state.screen === 'setup') render(); });
 }
 
-function newRun(items, seedKey, origin) {
-  const hash = shareHash(); // 続きから再開するときに使う条件
+function newRun(items, seedKey, origin, number = testNo()) {
+  const hash = shareHash(number); // 続きから再開するときに使う条件
   state.run = {
-    id: `test|${hash}`, hash, items, seedKey, origin, index: 0, picked: null,
+    id: `test|${hash}`, hash, number, items, seedKey, origin, index: 0, picked: null,
     results: items.map((item) => ({ item, choice: null, correct: null })),
   };
   state.screen = 'quiz';
@@ -307,8 +308,50 @@ function retry() {
   const run = state.run;
   const items = retryItems(run.results, run.seedKey);
   if (!items.length) return;
-  newRun(items, run.seedKey, { ...run.origin, retry: true });
+  newRun(items, run.seedKey, { ...run.origin, retry: true }, run.number);
   render({ focusMain: true });
+}
+
+/** 同じ範囲・向き・問題数で、番号だけを変えた新しい問題。配られた番号や設定の番号は変えない。 */
+function startAnother() {
+  const words = pool();
+  if (!canMakeQuiz(words, state.direction)) return;
+  const number = newTestNumber();
+  const n = count();
+  const key = testKey(state.scope, state.direction, n, number);
+  newRun(makeQuiz(words, n, key, state.direction, info()).items, key, { type: 'test', direction: state.direction }, number);
+  render({ focusMain: true });
+}
+
+function resultMessage() {
+  const run = state.run;
+  const { type, retry: again, direction } = run.origin;
+  const now = new Date();
+  return resultText({
+    title: `英単語テストの結果${again ? '（再挑戦）' : ''}`,
+    lines: [
+      `日付：${now.getMonth() + 1}月${now.getDate()}日`,
+      `教材：${info().label}`,
+      `範囲：${type === 'weak' ? '苦手な語' : type === 'wordbook' ? `${label()}（カードで見た${run.origin.size}語）` : label()}`,
+      `向き：${dirLabel(direction)}`,
+      ...(type === 'test' ? [`テスト番号：${run.number}`] : []),
+    ],
+    results: run.results,
+  });
+}
+
+async function copyResult() {
+  const box = document.getElementById('result-text');
+  const status = document.getElementById('result-status');
+  try {
+    await navigator.clipboard.writeText(box.value);
+    status.textContent = 'コピーしました。LINEなどに貼り付けて、先生に送れます。';
+  } catch {
+    box.hidden = false;
+    box.focus();
+    box.select();
+    status.textContent = 'コピーできませんでした。選択されている文章を、手動でコピーしてください。';
+  }
 }
 
 function openWordbook(preview = false, saved = null) {
@@ -606,7 +649,7 @@ function renderLinked() {
   </div>`;
 }
 
-const shareHash = () => `#${encodeShare({ ...state, testNumber: testNo(), pronunciation: showPron() })}`;
+const shareHash = (number = testNo()) => `#${encodeShare({ ...state, testNumber: number, pronunciation: showPron() })}`;
 const shareUrl = () => shareBase(location) + shareHash();
 
 /** 講師が生徒に配るリンクとQRコードの画面。 */
@@ -837,8 +880,14 @@ function renderResult() {
         <div class="row-actions">
           ${missed ? btn('retry', `まちがえた${missed}問だけ再挑戦`, { cls: 'primary big' }) : ''}
           ${missed ? btn('weak-cards', `苦手な${weakWords().length}語をカードで覚える`, { cls: 'secondary big' }) : ''}
+          ${run.origin.type === 'test' ? btn('another', count() < pool().length ? '同じ範囲の新しい問題' : '順番を変えてもう一度', { cls: missed ? 'secondary big' : 'primary big' }) : ''}
           ${run.origin.type === 'wordbook' ? btn('quit-quiz', '単語カードの続きに戻る', { cls: missed ? 'secondary big' : 'primary big' }) : ''}
           ${btn('home', state.linked ? '最初の画面に戻る' : '条件を変える', { cls: 'secondary big' })}
+        </div>
+        <div class="result-copy">
+          ${btn('copy-result', '結果をコピー', { cls: 'secondary small' })}
+          <p class="note" id="result-status" role="status">先生に結果を送るときに使います。</p>
+          <textarea id="result-text" rows="8" readonly hidden aria-label="結果の文章">${esc(resultMessage())}</textarea>
         </div>
       </div>
     </section>
@@ -1159,6 +1208,12 @@ app.addEventListener('pointerup', endSwipe);
 app.addEventListener('pointercancel', endSwipe);
 if (canSpeak) speechSynthesis.addEventListener?.('voiceschanged', () => { if (state.screen === 'quiz' || (state.screen === 'wordbook' && !state.wordbook?.preview)) render(); });
 
+// ---------- 紙からスマホへ ----------
+/** 範囲表・練習プリント・解答用紙の右上に置くQRコード。問題用紙には、テスト中に同じ問題を開けてしまうので載せない。 */
+function printQr() {
+  try { return `<div class="pr-qr">${qrSvg(shareUrl(), 'この範囲をスマホで練習するQRコード')}<span>スマホで練習</span></div>`; } catch { return ''; } // 長すぎてQRコードにできない範囲
+}
+
 // ---------- 単語帳プリント ----------
 function sheetHtml(words, mode, page, pageCount) {
   return mode === 'practice' ? practiceSheetHtml(words, page, pageCount) : listSheetHtml(words, page, pageCount);
@@ -1173,7 +1228,8 @@ function listSheetHtml(columns, page, pageCount) {
       <thead><tr><th scope="col">No.</th><th scope="col">英単語${pron ? '・発音' : ''}</th><th scope="col">日本語の意味</th></tr></thead>
       <tbody>${words.map((w) => `<tr><td class="no"><span>□</span>${w.no}</td><td><strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}</td><td>${nl(w.japanese)}</td></tr>`).join('')}</tbody>
     </table>`;
-  return `<article class="wb-sheet wb-sheet-list">
+  return `<article class="wb-sheet wb-sheet-list has-qr">
+    ${printQr()}
     <header class="pr-header">
       <div class="pr-title">
         <h2>英単語テスト 範囲表</h2>
@@ -1199,7 +1255,8 @@ function practiceSheetHtml(words, page, pageCount) {
   const ja = (w) => `<strong>${nl(w.japanese)}</strong>`;
   const [question, answer] = jaEn ? [ja, en] : [en, ja];
   const what = jaEn ? '英単語' : '意味';
-  return `<article class="wb-sheet wb-sheet-practice${jaEn ? ' is-ja-en' : ''}">
+  return `<article class="wb-sheet wb-sheet-practice${jaEn ? ' is-ja-en' : ''} has-qr">
+    ${printQr()}
     <header class="pr-header">
       <div class="pr-title">
         <h2>英単語 練習プリント <span>${dirLabel()}</span></h2>
@@ -1314,13 +1371,15 @@ function testSheets(items, bank) {
       ${table(blank)}
       ${bankOn ? `<aside class="pt-bank"><p><b>語群</b></p><ul>${bank.map((a) => `<li>${nl(a)}</li>`).join('')}</ul></aside>` : ''}
     </div>`;
+  const qr = printQr();
   const answers = state.printOutput === 'questions' ? '' : `
-    <div class="pt-sheet pt-answers-sheet ${state.printOutput === 'answers' ? 'first' : ''}">
+    <div class="pt-sheet pt-answers-sheet ${state.printOutput === 'answers' ? 'first' : ''} has-qr">
+      ${qr}
       <header class="pr-header pt-header">
         ${title('英単語テスト　解答')}
         <div class="pt-score is-key"><span>満点</span><em>${total}点</em></div>
       </header>
-      <p class="pt-instruction">各1点。答えの下の「No.」は単語帳の番号です（復習用）。</p>
+      <p class="pt-instruction">各1点。答えの下の「No.」は単語帳の番号です（復習用）。${qr ? '右上のQRコードから、スマホで復習できます。' : ''}</p>
       ${table((it) => `<span class="keep-lines">${esc(it.answer)}</span>${pron && dir === 'ja-en' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}<small class="pt-src">No.${it.word.no}</small>`)}
     </div>`;
   return [questions, answers].filter(Boolean);
@@ -1337,6 +1396,8 @@ const actions = {
   'open-share': () => { state.screen = 'share'; return { focusMain: true }; },
   'leave-link': leaveLink,
   'copy-link': () => { copyLink(); },
+  'copy-result': () => { copyResult(); },
+  another: startAnother,
   'save-qr': () => { saveQr().catch(() => shareStatus('画像を保存できませんでした。')); },
   dataset: (v) => selectDataset(v),
   grade: (v) => { state.scope.grades = toggle(state.scope.grades, Number(v)); },
@@ -1406,7 +1467,7 @@ const actions = {
   'wb-print': printWordbook,
 };
 // 自分で描画する操作（非同期・画面遷移を含む）
-const selfRendering = new Set(['home', 'resume', 'weak-cards', 'weak-test', 'leave-link', 'copy-link', 'save-qr', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
+const selfRendering = new Set(['home', 'resume', 'weak-cards', 'weak-test', 'leave-link', 'copy-link', 'copy-result', 'another', 'save-qr', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
 
 document.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');
