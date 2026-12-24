@@ -107,6 +107,15 @@ export function makeQuiz(source, count, seedKey, direction, { distinctPrompts = 
   return { seedKey, direction, items };
 }
 
+/** 決まった語だけを出し、誤答は source（教材全体など）から選ぶ。苦手な語が1〜3語でも4択にできる。 */
+export function makeFocusedQuiz(words, source, seedKey, direction, { distinctPrompts = false } = {}) {
+  const random = seededRandom(seedKey);
+  const items = shuffle(words, random).map((word) => ({
+    word, answer: answerOf(word, direction), choices: choicesFor(word, direction, source, random, { distinctPrompts }),
+  }));
+  return { seedKey, direction, items };
+}
+
 /** 正答は「正解の選択肢そのもの」を選んだときだけ。部分一致は使わない（第24版の them 誤採点の修正）。 */
 export const isCorrectChoice = (choice, item) => choice === item.answer;
 

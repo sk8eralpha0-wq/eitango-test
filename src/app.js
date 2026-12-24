@@ -4,7 +4,8 @@ import { DATASETS, datasetInfo, LEVELS, ALL_LEVELS, SCHOOL_GRADES, ALL_GRADES, s
 import { START_TOOL, datasetOfInput, planFromInput } from './core/webmcp.js';
 import { defaultScope, selectPool, plannedCount, rangeLabel, sortedUnique } from './core/range.js';
 import { canMakeQuiz, promptOf, REQUIRED_CHOICES } from './core/normalize.js';
-import { makeQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
+import { WeakWords } from './core/weak.js';
+import { makeQuiz, makeFocusedQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
 import { WordbookSession } from './core/wordbook.js';
 import { paginateWords, pairColumns, balanceLastPage } from './core/print.js';
 import { PUBLIC_URL, decodeShare, encodeShare, shareBase, sharedDataset } from './core/share.js';
@@ -13,6 +14,7 @@ import { esc, nl } from './ui/html.js';
 import { sounds, speak, canSpeak, hasEnglishVoice } from './ui/feedback.js';
 import { CardCheck, canCheck, pointsFor } from './core/check.js';
 
+const weak = new WeakWords(); // 4択でまちがえた語（ページを開いている間だけ）
 const library = createLibrary(fetchLoader(document.baseURI));
 const QUICK_COUNTS = [10, 20, 30, 50];
 const app = document.getElementById('app');
@@ -47,6 +49,7 @@ const isStudent = () => state.linked || state.mode === 'student';
 const testNo = () => normalizeTestNumber(state.mode === 'student' && !state.linked ? state.practiceNumber : state.testNumber);
 const label = () => rangeLabel(state.scope, state.sections);
 const info = () => datasetInfo(state.dataset);
+const weakWords = () => weak.list(state.dataset, state.words);
 const showPron = () => state.pronunciation && hasPronunciation(state.dataset);
 const dirLabel = (d = state.direction) => (d === 'en-ja' ? '英語 → 日本語' : '日本語 → 英語');
 
@@ -127,12 +130,33 @@ function startWordbookTest() {
   render({ focusMain: true });
 }
 
+/** 苦手な語だけのカード。4択の誤答は教材全体から選ぶ。 */
+function openWeakCards() {
+  const words = weakWords();
+  if (!words.length) return;
+  state.run = null;
+  state.wordbook = { session: new WordbookSession(words), preview: false, mode: 'list', page: 0, pages: null, weak: true };
+  state.screen = 'wordbook';
+  render({ focusMain: true });
+}
+
+/** 苦手な語だけの4択テスト。毎回ちがう順番にする。 */
+function startWeakTest() {
+  const words = weakWords();
+  if (!words.length) return;
+  const key = `weak|${state.dataset}|${state.direction}|${newTestNumber()}`;
+  state.wordbook = null;
+  newRun(makeFocusedQuiz(words, state.words, key, state.direction, info()).items, key, { type: 'weak', direction: state.direction });
+  render({ focusMain: true });
+}
+
 function answer(choice) {
   const run = state.run;
   const result = run.results[run.index];
   if (result.choice !== null) return; // 1回で確定
   result.choice = choice;
   result.correct = isCorrectChoice(choice, result.item);
+  weak.note(state.dataset, result.item.word.no, result.correct);
   if (result.correct) {
     run.combo = (run.combo ?? 0) + 1;
     run.maxCombo = Math.max(run.maxCombo ?? 0, run.combo);
@@ -165,6 +189,7 @@ function skip() {
   const result = run.results[run.index];
   result.choice = '';
   result.correct = false;
+  weak.note(state.dataset, result.item.word.no, false);
   run.combo = 0;
   next();
 }
@@ -393,7 +418,19 @@ function startButtons() {
       ${btn('open-wordbook', `単語カード<small>${words.length ? `${words.length}語を5語ずつ` : '5語ずつ覚える'}</small>`, { cls: 'primary big', disabled: !words.length })}
       ${btn('start-test', `4択テスト<small>${words.length ? `${count()}問` : '覚えたか確かめる'}</small>`, { cls: 'secondary big', disabled: !canQuiz })}
     </div>
-    ${words.length && !canQuiz ? '<p class="note" role="status">この範囲は語が少ないので、4択テストは使えません。</p>' : ''}`;
+    ${words.length && !canQuiz ? '<p class="note" role="status">この範囲は語が少ないので、4択テストは使えません。</p>' : ''}
+    ${weakBox()}`;
+}
+
+/** 4択でまちがえた語があるときだけ出す入口。 */
+function weakBox() {
+  const n = weakWords().length;
+  if (!n) return '';
+  return `<div class="weak-box" role="group" aria-label="苦手な語">
+      <p><b>苦手な語 ${n}語</b></p>
+      ${btn('weak-cards', 'カード', { cls: 'secondary small' })}
+      ${btn('weak-test', '4択', { cls: 'secondary small' })}
+    </div>`;
 }
 
 /** 選んだ区分の名前（多いときは先頭だけ）。 */
@@ -418,7 +455,7 @@ function renderLinked() {
       <h1 id="linked-title">今回の範囲</h1>
       ${conditionList()}</dl>
       ${startButtons()}
-      <p class="note">まず単語カードで覚えて、4択テストで確かめましょう。</p>
+      <p class="note">${weakWords().length ? '苦手な語は、4択で正解すると減ります。ページを閉じると消えます。' : 'まず単語カードで覚えて、4択テストで確かめましょう。'}</p>
     </section>
     ${btn('leave-link', '自分で範囲を選んで練習する', { cls: 'link' })}
   </div>`;
@@ -589,7 +626,7 @@ function renderQuiz() {
   const pron = run.origin.type === 'wordbook' || showPron();
   const total = run.items.length;
   const correctCount = run.results.filter((r) => r.correct).length;
-  const title = run.origin.type === 'wordbook' ? `単語カード：先頭から${run.origin.size}語の確認テスト` : esc(label());
+  const title = run.origin.type === 'wordbook' ? `単語カード：先頭から${run.origin.size}語の確認テスト` : run.origin.type === 'weak' ? '苦手な語' : esc(label());
   const choices = item.choices.map((choice, i) => {
     const isAnswer = isCorrectChoice(choice, item);
     const cls = answered ? (isAnswer ? ' is-correct' : choice === result.choice ? ' is-wrong' : ' is-dim') : '';
@@ -653,6 +690,7 @@ function renderResult() {
         <p>${missed ? `まちがえた・スキップした ${missed}問 をもう一度やってみよう。` : '全問正解です！'}</p>
         <div class="row-actions">
           ${missed ? btn('retry', `まちがえた${missed}問だけ再挑戦`, { cls: 'primary big' }) : ''}
+          ${missed ? btn('weak-cards', `苦手な${weakWords().length}語をカードで覚える`, { cls: 'secondary big' }) : ''}
           ${run.origin.type === 'wordbook' ? btn('quit-quiz', '単語カードの続きに戻る', { cls: missed ? 'secondary big' : 'primary big' }) : ''}
           ${btn('home', state.linked ? '最初の画面に戻る' : '条件を変える', { cls: 'secondary big' })}
         </div>
@@ -706,9 +744,10 @@ function autoSpeak() {
 function startCheck() {
   const wb = state.wordbook;
   const s = wb.session;
-  if (!canCheck(s.words, state.direction)) return false;
+  const source = wb.weak ? state.words : s.words;
+  if (!canCheck(source, state.direction)) return false;
   wb.checkCount = (wb.checkCount ?? 0) + 1;
-  wb.check = new CardCheck(s.round, s.words, state.direction, `${state.dataset}|${state.direction}|${testNo()}|check|${s.round.map((w) => w.no).join(',')}|${wb.checkCount}`, info());
+  wb.check = new CardCheck(s.round, source, state.direction, `${state.dataset}|${state.direction}|${testNo()}|check|${s.round.map((w) => w.no).join(',')}|${wb.checkCount}`, info());
   return true;
 }
 
@@ -728,7 +767,10 @@ let checkTimer = null;
 function checkAnswer(index) {
   const check = state.wordbook?.check;
   if (!check || check.complete || check.answered) return;
+  const { no } = check.current.word;
+  const first = !check.firstTry.has(no);
   const ok = check.answer(check.current.choices[Number(index)]);
+  if (first) weak.note(state.dataset, no, ok); // やり直しで正解しても、苦手な語には残す
   if (ok) sfx('correct', check.combo); else sfx('wrong');
   render();
   clearTimeout(checkTimer);
@@ -756,7 +798,8 @@ function markCard(status) {
     wb.flash = null;
     if (!s.revealed) s.reveal(); // 記録は「答えを見た」状態でしか受け付けない
     s.mark(status);
-    if (s.complete) startCheck();
+    // 選択肢を作れない小さな範囲では、自分で付けた「覚えた／もう一度」を使う
+    if (s.complete && !startCheck()) for (const w of s.round) weak.note(state.dataset, w.no, s.marks[w.no] === 'known');
     render(s.complete ? { focusMain: true } : { focus: 'wb-reveal' });
   };
   sfx(status === 'known' ? 'known' : 'review');
@@ -778,7 +821,7 @@ function cardTop(center) {
   return `<div class="fc-top">
       ${btn('home', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: 'aria-label="やめて最初の画面に戻る"' })}
       <div class="fc-top-center">${center}</div>
-      ${isStudent() ? '<span></span>' : btn('wb-preview', '印刷', { cls: 'fc-icon fc-print', attrs: 'aria-label="範囲表・練習プリントを印刷"' })}
+      ${isStudent() || state.wordbook.weak ? '<span></span>' : btn('wb-preview', '印刷', { cls: 'fc-icon fc-print', attrs: 'aria-label="範囲表・練習プリントを印刷"' })}
     </div>`;
 }
 
@@ -832,28 +875,32 @@ function renderWordbook() {
     const canTest = canMakeQuiz(studied, dir);
     const missed = s.missed.length;
     const known = s.batch.length - missed;
+  const weakCount = weakWords().length;
     const check = wb.check;
     const perfect = check && check.missedNos.length === 0;
     return `<div class="shell fc fc-done">
       ${cardTop(`<span class="fc-count">${s.batchStart + 1}〜${s.batchEnd}語目</span>`)}
       <section class="fc-summary" aria-labelledby="wb-done">
-        <h1 id="wb-done">${perfect ? '全問正解！' : s.isLastBatch ? '最後まで確認しました！' : 'この5語が終わりました'}</h1>
+        <h1 id="wb-done">${wb.weak && s.isLastBatch && !weakCount ? '苦手な語がなくなりました！' : perfect ? '全問正解！' : s.isLastBatch ? '最後まで確認しました！' : 'この5語が終わりました'}</h1>
         ${check ? `<div class="fc-result"><p><span>今回の得点</span><b>${check.score}</b></p><p><span>最大コンボ</span><b>${check.maxCombo}</b></p><p><span>合計</span><b>${wb.totalScore ?? 0}</b></p></div>` : ''}
         <div class="fc-score"><p class="is-ok"><b>${known}</b><span>覚えた</span></p><p class="is-ng"><b>${missed}</b><span>もう一度</span></p></div>
         <ul class="fc-list">${s.batch.map((w) => {
           const m = s.marks[w.no];
           return `<li class="${m === 'known' ? 'is-ok' : 'is-ng'}"><span class="fc-list-mark" aria-label="${m === 'known' ? '覚えた' : 'もう一度'}">${m === 'known' ? '○' : '✕'}</span><b lang="en">${nl(w.english)}</b><span>${nl(w.japanese)}</span></li>`;
         }).join('')}</ul>
-        <p class="note">${check ? '4択のチェックで1回目に正解した語が「覚えた」になります。' : ''}ここまでに学習した語：先頭から${s.batchEnd}語（全${total}語）</p>
+        <p class="note">${check ? '4択のチェックで1回目に正解した語が「覚えた」になります。' : ''}${wb.weak ? '苦手な語は、4択で正解すると減ります。' : `ここまでに学習した語：先頭から${s.batchEnd}語（全${total}語）`}</p>
       </section>
       <div class="fc-bottom wb-actions">
-        ${missed ? btn('wb-review', `「もう一度」の${missed}語を復習`, { cls: s.isLastBatch ? 'primary big' : 'secondary big' }) : ''}
         ${s.isLastBatch
-          ? btn('wb-restart-all', `全${total}語を最初からやり直す`, { cls: missed ? 'secondary big' : 'primary big' })
+          ? (weakCount ? btn('weak-cards', `苦手な${weakCount}語をまとめて練習`, { cls: 'primary big' }) : '')
+          : (missed ? btn('wb-review', `「もう一度」の${missed}語を復習`, { cls: 'secondary big' }) : '')}
+        ${s.isLastBatch
+          ? (wb.weak ? btn('home', '最初の画面に戻る', { key: 'weak-home', cls: weakCount ? 'secondary big' : 'primary big' })
+            : btn('wb-restart-all', `全${total}語を最初からやり直す`, { cls: weakCount ? 'secondary big' : 'primary big' }))
           : btn('wb-next', `次の${Math.min(5, total - s.batchEnd)}語へ進む →`, { cls: 'primary big' })}
         <div class="fc-split">
-          ${btn('wb-test', `${s.batchEnd}語でテスト`, { cls: 'secondary', disabled: !canTest })}
-          ${btn('wb-repeat', 'この5語をもう一度', { cls: 'secondary' })}
+          ${wb.weak ? btn('weak-test', '苦手な語を4択で', { cls: 'secondary', disabled: !weakCount }) : btn('wb-test', `${s.batchEnd}語でテスト`, { cls: 'secondary', disabled: !canTest })}
+          ${btn('wb-repeat', `この${s.batch.length}語をもう一度`, { cls: 'secondary' })}
         </div>
       </div>
     </div>`;
@@ -873,7 +920,7 @@ function renderWordbook() {
   const left = s.round.length - s.visited.length;
   return `<div class="shell fc">
     ${cardTop(`<span class="fc-count">${s.reviewWords ? '復習 ' : ''}${s.index + 1} / ${s.round.length}</span><ol class="fc-dots" aria-hidden="true">${dots}</ol>`)}
-    <p class="fc-range"><span>${s.reviewWords ? '「もう一度」の語' : `${s.batchStart + 1}〜${s.batchEnd}語目`}</span><span>得点 <b>${wb.totalScore ?? 0}</b>・覚えた ${s.knownCount} / ${total}</span></p>
+    <p class="fc-range"><span>${s.reviewWords ? '「もう一度」の語' : wb.weak ? '苦手な語' : `${s.batchStart + 1}〜${s.batchEnd}語目`}</span><span>得点 <b>${wb.totalScore ?? 0}</b>・覚えた ${s.knownCount} / ${total}</span></p>
     ${prefButtons()}
     <div class="fc-stack${left > 1 ? ' has-next' : ''}">
     <section class="fc-card${enter ? ' is-enter' : ''}${s.revealed ? ' is-revealed' : ''}${flash ? ` is-flash is-${flash === 'known' ? 'ok' : 'ng'}` : ''}" data-card aria-labelledby="wb-word">
@@ -1155,6 +1202,8 @@ const actions = {
   'start-test': startTest,
   'open-wordbook': () => openWordbook(false),
   'open-wordbook-print': () => openWordbook(true),
+  'weak-cards': openWeakCards,
+  'weak-test': startWeakTest,
   answer: (v) => answer(v),
   next, skip, retry,
   'quit-quiz': () => {
@@ -1188,7 +1237,7 @@ const actions = {
   'wb-print': printWordbook,
 };
 // 自分で描画する操作（非同期・画面遷移を含む）
-const selfRendering = new Set(['home', 'leave-link', 'copy-link', 'save-qr', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
+const selfRendering = new Set(['home', 'weak-cards', 'weak-test', 'leave-link', 'copy-link', 'save-qr', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
 
 document.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');

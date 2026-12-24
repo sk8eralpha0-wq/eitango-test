@@ -489,6 +489,10 @@ th.p-test { background: #ddd; }
 .linked-card .start-buttons button { min-height: 68px; font-size: 19px; }
 .linked-card .note { margin: 0; }
 
+/* 苦手な語 */
+.weak-box { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 12px; background: var(--warn-soft); }
+.weak-box p { margin: 0; color: var(--warn); font-size: 14px; }
+
 /* 生徒に配る（QRコード） */
 .share { padding-bottom: 40px; }
 .share-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 24px; align-items: start; }
@@ -506,7 +510,7 @@ th.p-test { background: #ddd; }
   .setup-grid { grid-template-columns: 1fr; }
   .summary { position: static; }
   /* 生徒向けは、始めるボタンをいつも親指の届く下に出す */
-  .setup.is-student { padding-bottom: 170px; }
+  .setup.is-student { padding-bottom: 230px; }
   .summary-student { position: fixed; inset: auto 0 0; z-index: 4; border-width: 1px 0 0; border-color: var(--line); border-radius: 16px 16px 0 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(23, 32, 58, .12); }
 }
 @media (max-width: 560px) {
