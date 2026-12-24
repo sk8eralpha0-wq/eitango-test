@@ -5,17 +5,19 @@ import { START_TOOL, datasetOfInput, planFromInput } from './core/webmcp.js';
 import { defaultScope, selectPool, plannedCount, rangeLabel, sortedUnique } from './core/range.js';
 import { canMakeQuiz, promptOf, REQUIRED_CHOICES } from './core/normalize.js';
 import { WeakWords } from './core/weak.js';
+import { ProgressStore, packCards, unpackCards } from './core/progress.js';
 import { makeQuiz, makeFocusedQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
 import { WordbookSession } from './core/wordbook.js';
 import { paginateWords, pairColumns, balanceLastPage } from './core/print.js';
-import { PUBLIC_URL, decodeShare, encodeShare, shareBase, sharedDataset } from './core/share.js';
+import { PUBLIC_URL, unpackIds, decodeShare, encodeShare, shareBase, sharedDataset } from './core/share.js';
 import { qrSvg } from './core/qr.js';
 import { esc, nl } from './ui/html.js';
 import { tx, fitWords } from './ui/wrap.js';
 import { sounds, speak, canSpeak, hasEnglishVoice } from './ui/feedback.js';
 import { CardCheck, canCheck, pointsFor } from './core/check.js';
 
-const weak = new WeakWords(); // 4択でまちがえた語（ページを開いている間だけ）
+const weak = new WeakWords(); // 4択でまちがえた語
+const progress = new ProgressStore((() => { try { return window.localStorage; } catch { return null; } })());
 const library = createLibrary(fetchLoader(document.baseURI));
 const QUICK_COUNTS = [10, 20, 30, 50];
 const app = document.getElementById('app');
@@ -25,6 +27,8 @@ const state = {
   screen: 'setup', // setup | quiz | result | wordbook | testPreview | share（配る画面）| linked（配られたリンクの入口）
   mode: window.matchMedia('(max-width: 640px)').matches ? 'student' : 'teacher', // 設定画面の使い方。スマホでは生徒向けから始める
   linked: false, // 配られたリンクで開いているか
+  recent: null, // 前回の続き（練習する画面の上に出す）
+  clearAsk: false, // 記録を消す前の確認
   notice: '', // リンクを開けなかったときのお知らせ
   practiceNumber: newTestNumber(), // 生徒が自分で練習するときの番号（毎回ちがう問題にする）
   dataset: 'base',
@@ -54,11 +58,94 @@ const weakWords = () => weak.list(state.dataset, state.words);
 const showPron = () => state.pronunciation && hasPronunciation(state.dataset);
 const dirLabel = (d = state.direction) => (d === 'en-ja' ? '英語 → 日本語' : '日本語 → 英語');
 
+// ---------- 続きから再開（この端末の中だけに記録） ----------
+/** 同じ範囲・向きのカードを見分ける名前。 */
+const cardsId = () => `cards|${encodeShare({ scope: state.scope, direction: state.direction, requested: 'all' })}`;
+
+/** 端末に残した苦手な語を戻す（教材を開くたびに、その教材ぶんだけ）。 */
+function restoreWeak(dataset, words) {
+  if (weak.nos(dataset).length) return;
+  for (const no of unpackIds(progress.weak[dataset], words.map((w) => w.no))) weak.note(dataset, no, false);
+}
+
+function noteWeak(no, ok) {
+  weak.note(state.dataset, no, ok);
+  progress.setWeak(state.dataset, weak.nos(state.dataset));
+}
+
+/** 画面が変わるたびに、途中の進み具合を残す。終わったら記録を消す。 */
+function saveProgress() {
+  const wb = state.wordbook;
+  const run = state.run;
+  if (state.screen === 'wordbook' && !wb.weak && !wb.preview) {
+    const s = wb.session;
+    const done = !!s.reviewWords || (s.complete && (!wb.check || wb.check.complete));
+    const saved = packCards(s, done);
+    if (saved) progress.put({ id: wb.id, kind: 'cards', hash: wb.hash, total: s.words.length, score: wb.totalScore ?? 0, combo: wb.bestCombo ?? 0, ...saved });
+    else if (done) progress.remove(wb.id);
+  } else if (state.screen === 'quiz' && run.origin.type === 'test' && !run.origin.retry) {
+    const choices = run.results.map((r) => r.choice);
+    const answered = choices.filter((c) => c !== null).length;
+    if (answered && answered < choices.length) {
+      progress.put({ id: run.id, kind: 'test', cards: cardsId(), hash: run.hash, total: choices.length, choices: choices.slice(0, answered), score: run.score ?? 0, combo: run.combo ?? 0, maxCombo: run.maxCombo ?? 0 });
+    } else if (answered) progress.remove(run.id);
+  } else if (state.screen === 'result' && run.origin.type === 'test' && !run.origin.retry) progress.remove(run.id);
+}
+
+/** いま選んでいる範囲の続き。リンクのテストは、問題まで同じものだけ。 */
+function resumable() {
+  if (!pool().length) return {};
+  const id = cardsId();
+  return {
+    cards: progress.get(id),
+    test: state.linked ? progress.get(`test|${shareHash()}`) : progress.latest((e) => e.kind === 'test' && e.cards === id),
+  };
+}
+
+const resumeText = (e) => (e.kind === 'cards' ? `${Math.min(e.batchStart + e.visited.length, e.total - 1) + 1}語目から・全${e.total}語` : `${e.choices.length + 1}問目から・全${e.total}問`);
+
+/** 前回の続きを1つ選び、教材を読み込んで見出しを用意する。 */
+async function findRecent() {
+  state.recent = null;
+  const entry = progress.latest();
+  if (!entry) return;
+  try {
+    const words = await library.load(sharedDataset(entry.hash));
+    const { scope, direction } = decodeShare(entry.hash, words);
+    state.recent = { entry, title: `${datasetInfo(scope.dataset).label}・${rangeLabel(scope, sectionsOf(words))}`, direction };
+  } catch { progress.remove(entry.id); }
+}
+
+/** 記録した条件に戻して、続きを開く。 */
+async function resume(entry) {
+  if (!entry) return;
+  const words = await library.load(sharedDataset(entry.hash));
+  const { testNumber, ...saved } = decodeShare(entry.hash, words);
+  if (!state.linked) {
+    Object.assign(state, { ...saved, dataset: saved.scope.dataset, words, sections: sectionsOf(words) });
+    if (state.mode === 'student') state.practiceNumber = testNumber; else state.testNumber = testNumber;
+    restoreWeak(state.dataset, words);
+  }
+  if (entry.kind === 'cards') {
+    openWordbook(false, entry);
+    return;
+  }
+  const n = count();
+  const key = testKey(state.scope, state.direction, n, testNumber);
+  const quiz = makeQuiz(pool(), n, key, state.direction, info());
+  newRun(quiz.items, key, { type: 'test', direction: state.direction });
+  const { run } = state;
+  entry.choices.slice(0, n - 1).forEach((choice, i) => { Object.assign(run.results[i], { choice, correct: isCorrectChoice(choice, run.results[i].item) }); });
+  Object.assign(run, { index: Math.min(entry.choices.length, n - 1), score: entry.score, combo: entry.combo, maxCombo: entry.maxCombo });
+  render({ focusMain: true });
+}
+
 // ---------- 状態の変更 ----------
 async function selectDataset(id) {
   state.message = '読み込み中…';
   render();
   const words = await library.load(id);
+  restoreWeak(id, words);
   state.dataset = id;
   state.words = words;
   state.sections = sectionsOf(words);
@@ -77,6 +164,7 @@ async function openLink() {
     if (!dataset) return false;
     const words = await library.load(dataset);
     Object.assign(state, { ...decodeShare(location.hash, words), dataset, words, sections: sectionsOf(words) });
+    restoreWeak(dataset, words);
     if (!pool().length) throw new Error('リンクの範囲に単語がありません。');
   } catch (error) {
     state.notice = `${error.message} 先生にリンクを確認するか、下で範囲を選んでください。`;
@@ -102,12 +190,16 @@ function goSetup() {
   state.run = null;
   state.wordbook = null; // 設定へ戻ると単語帳の進捗はリセット
   state.preview = null;
+  state.clearAsk = false;
+  cancelAuto();
   render({ focusMain: true });
+  if (!state.linked) findRecent().then(() => { if (state.screen === 'setup') render(); });
 }
 
 function newRun(items, seedKey, origin) {
+  const hash = shareHash(); // 続きから再開するときに使う条件
   state.run = {
-    items, seedKey, origin, index: 0, picked: null,
+    id: `test|${hash}`, hash, items, seedKey, origin, index: 0, picked: null,
     results: items.map((item) => ({ item, choice: null, correct: null })),
   };
   state.screen = 'quiz';
@@ -157,7 +249,7 @@ function answer(choice) {
   if (result.choice !== null) return; // 1回で確定
   result.choice = choice;
   result.correct = isCorrectChoice(choice, result.item);
-  weak.note(state.dataset, result.item.word.no, result.correct);
+  noteWeak(result.item.word.no, result.correct);
   if (result.correct) {
     run.combo = (run.combo ?? 0) + 1;
     run.maxCombo = Math.max(run.maxCombo ?? 0, run.combo);
@@ -169,16 +261,32 @@ function answer(choice) {
     run.lastPoints = 0;
     sfx('wrong');
   }
+  startAuto(result.correct ? AUTO_MS.ok : AUTO_MS.ng, () => { if (state.screen === 'quiz' && state.run === run) next(); });
   render({ focus: 'next' });
-  // 正解はすぐ、まちがえたときは正解を読む時間をとってから自動で次へ（「次へ」で待たずに進める）
-  const index = run.index;
-  clearTimeout(quizTimer);
-  quizTimer = setTimeout(() => { if (state.screen === 'quiz' && state.run === run && run.index === index) next(); }, result.correct ? 800 : 1800);
 }
 
-let quizTimer = null;
+// ---------- 自動で次へ ----------
+// 正解は短く、まちがえたときは正解を読む時間をとる。残り時間はバーで見せ、「止める」で待たせられる。
+const AUTO_MS = { ok: 1500, ng: 3500, flash: 1500 };
+let auto = null; // { timer, start, ms }
+function startAuto(ms, fn) {
+  cancelAuto();
+  auto = { start: performance.now(), ms };
+  const mine = auto;
+  auto.timer = setTimeout(() => { if (auto === mine) { auto = null; fn(); } }, ms);
+}
+function cancelAuto() { clearTimeout(auto?.timer); auto = null; }
+const holdAuto = cancelAuto;
+/** 次へ進むまでの残り時間。描き直しても途中から続く。 */
+const autoBar = () => (auto ? `<i class="auto-bar" aria-hidden="true"><i style="animation-duration:${auto.ms}ms;animation-delay:-${Math.round(performance.now() - auto.start)}ms"></i></i>` : '');
+/** 「次へ」と「止める」。止めたあとは「次へ」だけになる。 */
+const nextButtons = (action, text, key) => `<div class="fc-next-row${auto ? ' has-auto' : ''}">
+    ${auto ? btn('hold-auto', '止める', { cls: 'secondary big' }) : ''}
+    ${btn(action, text, { cls: 'primary big fc-next', key })}
+  </div>`;
+
 function next() {
-  clearTimeout(quizTimer);
+  cancelAuto();
   const run = state.run;
   if (run.index >= run.items.length - 1) { state.screen = 'result'; sfx('finish'); render({ focusMain: true }); return; }
   run.index += 1;
@@ -190,7 +298,7 @@ function skip() {
   const result = run.results[run.index];
   result.choice = '';
   result.correct = false;
-  weak.note(state.dataset, result.item.word.no, false);
+  noteWeak(result.item.word.no, false);
   run.combo = 0;
   next();
 }
@@ -203,10 +311,15 @@ function retry() {
   render({ focusMain: true });
 }
 
-function openWordbook(preview = false) {
+function openWordbook(preview = false, saved = null) {
   const words = pool();
   if (!words.length) return;
-  state.wordbook = { session: new WordbookSession(words), preview, fromSetup: preview, mode: 'list', page: 0, pages: null };
+  const session = new WordbookSession(words);
+  state.wordbook = { session, id: cardsId(), hash: shareHash(), preview, fromSetup: preview, mode: 'list', page: 0, pages: null };
+  if (saved && unpackCards(session, saved)) {
+    Object.assign(state.wordbook, { totalScore: saved.score, bestCombo: saved.combo });
+    if (session.complete) startCheck(); // 5語を見終えて4択の途中だったときは、4択のはじめから
+  }
   state.screen = 'wordbook';
   render({ focusMain: true });
 }
@@ -247,6 +360,7 @@ function render(opts = {}) {
   if (state.screen === 'wordbook') showMeaning();
   app.innerHTML = view();
   fitWords(app);
+  saveProgress();
   if (state.screen === 'wordbook') afterWordbookRender();
   if (state.screen === 'wordbook' || state.screen === 'quiz') autoSpeak();
   if (state.screen === 'testPreview' || state.wordbook?.preview) fitPapers();
@@ -375,11 +489,13 @@ ${pronSwitch}`;
     ${state.notice ? `<p class="warn" role="alert">${esc(state.notice)}</p>` : ''}
     <h1 class="page-title">${student ? '単語を練習する' : 'テストを作る'}</h1>
     <p class="lead">${student ? '教材と範囲を選んで、下のボタンで始めます。' : '教材・範囲・出題の形を選ぶと、用紙の印刷と、生徒に配るリンクの作成ができます。'}</p>
+    ${student ? recentBox() : ''}
     <div class="setup-grid">
       <div class="steps">
         ${step(1, '教材', '使う単語集', datasets)}
         ${step(2, '範囲', `${unit}か、通し番号で選びます`, range)}
         ${step(3, '出題の形', student ? '向き・問題数' : '向き・問題数・テスト番号', direction + options)}
+        ${student ? clearBox() : ''}
       </div>
       ${renderSummary()}
     </div>
@@ -418,12 +534,36 @@ function renderCountButtons() {
 function startButtons() {
   const words = pool();
   const canQuiz = canMakeQuiz(words, state.direction);
-  return `<div class="start-buttons">
-      ${btn('open-wordbook', `単語カード<small>${words.length ? `${words.length}語を5語ずつ` : '5語ずつ覚える'}</small>`, { cls: 'primary big', disabled: !words.length })}
-      ${btn('start-test', `4択テスト<small>${words.length ? `${count()}問` : '覚えたか確かめる'}</small>`, { cls: 'secondary big', disabled: !canQuiz })}
-    </div>
+  const go = resumable();
+  const cards = go.cards
+    ? `${btn('resume', `カードの続き<small>${resumeText(go.cards)}</small>`, { value: go.cards.id, key: 'resume-cards', cls: 'primary big' })}${btn('open-wordbook', 'カードを最初から', { cls: 'link' })}`
+    : btn('open-wordbook', `単語カード<small>${words.length ? `${words.length}語を5語ずつ` : '5語ずつ覚える'}</small>`, { cls: 'primary big', disabled: !words.length });
+  const test = go.test
+    ? `${btn('resume', `4択の続き<small>${resumeText(go.test)}</small>`, { value: go.test.id, key: 'resume-test', cls: 'secondary big' })}${btn('start-test', '4択を最初から', { cls: 'link' })}`
+    : btn('start-test', `4択テスト<small>${words.length ? `${count()}問` : '覚えたか確かめる'}</small>`, { cls: 'secondary big', disabled: !canQuiz });
+  return `<div class="start-buttons"><div>${cards}</div><div>${test}</div></div>
     ${words.length && !canQuiz ? '<p class="note" role="status">この範囲は語が少ないので、4択テストは使えません。</p>' : ''}
     ${weakBox()}`;
+}
+
+/** 練習する画面の上に出す「前回の続き」。 */
+function recentBox() {
+  const r = state.recent;
+  if (!r) return '';
+  return `<section class="recent-box" aria-labelledby="recent-title">
+      <div><h2 id="recent-title">前回の続き</h2>
+        <p><b>${esc(r.title)}</b><br>${dirLabel(r.direction)}・${r.entry.kind === 'cards' ? '単語カード' : '4択テスト'} ${resumeText(r.entry)}</p></div>
+      ${btn('resume', '続きから', { value: r.entry.id, key: 'resume-recent', cls: 'primary' })}
+    </section>`;
+}
+
+/** 端末に残した記録を消す（ほかの人と同じ端末を使うとき用）。 */
+function clearBox() {
+  if (progress.empty) return '';
+  return state.clearAsk
+    ? `<div class="clear-box" role="alertdialog" aria-label="記録を消す確認"><p>この端末にある、続きと苦手な語の記録をすべて消します。元に戻せません。</p>
+        <div>${btn('clear-yes', '記録を消す', { cls: 'secondary small' })}${btn('clear-no', 'やめる', { cls: 'ghost small' })}</div></div>`
+    : `<p class="note clear-note">続きと苦手な語は、この端末の中だけに残ります。${btn('clear-ask', '記録を消す', { cls: 'link' })}</p>`;
 }
 
 /** 4択でまちがえた語があるときだけ出す入口。 */
@@ -459,9 +599,10 @@ function renderLinked() {
       <h1 id="linked-title">今回の範囲</h1>
       ${conditionList()}</dl>
       ${startButtons()}
-      <p class="note">${weakWords().length ? '苦手な語は、4択で正解すると減ります。ページを閉じると消えます。' : 'まず単語カードで覚えて、4択テストで確かめましょう。'}</p>
+      <p class="note">${weakWords().length ? '苦手な語は、4択で正解すると減ります。' : 'まず単語カードで覚えて、4択テストで確かめましょう。'}</p>
     </section>
     ${btn('leave-link', '自分で範囲を選んで練習する', { cls: 'link' })}
+    ${clearBox()}
   </div>`;
 }
 
@@ -659,11 +800,12 @@ function renderQuiz() {
         ${dir === 'en-ja' || answered ? speakButton() : ''}
       </div>
       ${verdict}
+      ${answered ? autoBar() : ''}
     </section>
     <div class="fc-bottom">
       <ol class="fc-choices" aria-label="選択肢">${choices}</ol>
       ${answered
-        ? btn('next', run.index === total - 1 ? '結果を見る →' : '次へ →', { cls: 'primary big fc-next' })
+        ? nextButtons('next', run.index === total - 1 ? '結果を見る →' : '次へ →', 'next')
         : `<p class="fc-help">${btn('skip', 'わからない（スキップ）', { cls: 'fc-skip' })}<span class="fc-kbd">キーボード：<kbd>1</kbd>〜<kbd>4</kbd> で選ぶ・<kbd>Enter</kbd> で次へ</span></p>`}
     </div>
   </div>`;
@@ -774,21 +916,19 @@ function finishCheck() {
   sfx('finish');
 }
 
-let checkTimer = null;
 function checkAnswer(index) {
   const check = state.wordbook?.check;
   if (!check || check.complete || check.answered) return;
   const { no } = check.current.word;
   const first = !check.firstTry.has(no);
   const ok = check.answer(check.current.choices[Number(index)]);
-  if (first) weak.note(state.dataset, no, ok); // やり直しで正解しても、苦手な語には残す
+  if (first) noteWeak(no, ok); // やり直しで正解しても、苦手な語には残す
   if (ok) sfx('correct', check.combo); else sfx('wrong');
-  render();
-  clearTimeout(checkTimer);
-  checkTimer = setTimeout(checkNext, ok ? 700 : 1500);
+  startAuto(ok ? AUTO_MS.ok : AUTO_MS.ng, checkNext);
+  render({ focus: 'chk-next' });
 }
 function checkNext() {
-  clearTimeout(checkTimer);
+  cancelAuto();
   const wb = state.wordbook;
   const check = wb?.check;
   if (!check || !check.answered || state.screen !== 'wordbook') return;
@@ -801,24 +941,34 @@ function checkNext() {
  * 「覚えた／もう一度」。答えを見ないまま「もう一度」を選んだときは、答えを少し見せてから次へ進む
  * （覚えていない語の答えを必ず目にするため）。
  */
-function markCard(status) {
+function markCard(status, moved = false) {
   const wb = state.wordbook;
   const s = wb?.session;
-  if (!s || s.complete || wb.flash) return;
+  if (!s || s.complete || wb.flash || wb.leaving) return;
   const finish = () => {
     wb.flash = null;
+    wb.leaving = false;
     if (!s.revealed) s.reveal(); // 記録は「答えを見た」状態でしか受け付けない
     s.mark(status);
     // 選択肢を作れない小さな範囲では、自分で付けた「覚えた／もう一度」を使う
-    if (s.complete && !startCheck()) for (const w of s.round) weak.note(state.dataset, w.no, s.marks[w.no] === 'known');
+    if (s.complete && !startCheck()) for (const w of s.round) noteWeak(w.no, s.marks[w.no] === 'known');
     render(s.complete ? { focusMain: true } : { focus: 'wb-reveal' });
   };
   sfx(status === 'known' ? 'known' : 'review');
-  if (s.revealed || status === 'known') { finish(); return; }
+  if (s.revealed || status === 'known') {
+    const card = app.querySelector('[data-card]');
+    if (moved || !card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+    // ボタンやキーで選んだときも、印を見せてカードを払ってから次へ
+    wb.leaving = true;
+    card.style.setProperty(status === 'known' ? '--swipe-ok' : '--swipe-ng', '1');
+    card.classList.add(status === 'known' ? 'is-leaving-ok' : 'is-leaving-ng');
+    setTimeout(() => { if (state.wordbook === wb && wb.leaving) finish(); }, 480);
+    return;
+  }
   s.reveal();
   wb.flash = status;
+  startAuto(AUTO_MS.flash, () => { if (state.wordbook === wb && wb.flash) finish(); });
   render();
-  setTimeout(() => { if (state.wordbook === wb && wb.flash) finish(); }, 800);
 }
 
 function prefButtons(card = false) {
@@ -863,14 +1013,14 @@ function renderCheck() {
         ${dir === 'en-ja' && it.word.pronunciation ? `<p class="fc-pron">${esc(it.word.pronunciation)}</p>` : ''}
         ${dir === 'en-ja' || check.answered ? speakButton() : ''}
       </div>
-      ${check.answered ? `<p class="fc-verdict ${check.correct ? 'is-ok' : 'is-ng'}" role="status">${check.correct ? '○ 正解！' : `✕ 正解は「${esc(it.answer)}」　あとでもう一度出ます`}</p>` : ''}
+      ${check.answered ? `<p class="fc-verdict ${check.correct ? 'is-ok' : 'is-ng'}" role="status">${check.correct ? '○ 正解！' : `✕ 正解は「${esc(it.answer)}」　あとでもう一度出ます`}</p>${autoBar()}` : ''}
     </section>
     <div class="fc-bottom">
       <ol class="fc-choices">${it.choices.map((c, i) => {
         const cls = !check.answered ? '' : c === it.answer ? ' is-correct' : c === check.picked ? ' is-wrong' : ' is-dim';
         return `<li>${btn('check-answer', `<span class="fc-choice-key" aria-hidden="true">${i + 1}</span><span class="fc-choice-text" data-fit lang="${dir === 'en-ja' ? 'ja' : 'en'}">${tx(c)}</span>`, { value: i, key: `chk-${i}`, cls: `fc-choice${cls}`, disabled: check.answered })}</li>`;
       }).join('')}</ol>
-      ${check.answered ? btn('check-next', '次へ →', { cls: 'primary big fc-next', key: 'chk-next' }) : '<p class="fc-help">答えを選ぶと、自動で次へ進みます<span class="fc-kbd">キーボード：<kbd>1</kbd>〜<kbd>4</kbd> で選ぶ</span></p>'}
+      ${check.answered ? nextButtons('check-next', '次へ →', 'chk-next') : '<p class="fc-help">答えを選ぶと、自動で次へ進みます<span class="fc-kbd">キーボード：<kbd>1</kbd>〜<kbd>4</kbd> で選ぶ</span></p>'}
     </div>
   </div>`;
 }
@@ -949,7 +1099,7 @@ function renderWordbook() {
           ${dir === 'ja-en' ? speakButton() : ''}
         </div>`
         : `<p class="fc-tap">${dir === 'en-ja' ? '意味' : '英単語'}を思い出したら<br><b>タップして答えを見る</b></p>`}
-      ${flash ? `<p class="fc-stamp">${flash === 'known' ? '○ 覚えた' : '✕ もう一度'}</p>` : `<p class="fc-stamp fc-stamp-ok" aria-hidden="true">○ 覚えた</p><p class="fc-stamp fc-stamp-ng" aria-hidden="true">✕ もう一度</p>`}
+      ${flash ? `${autoBar()}<p class="fc-stamp">${flash === 'known' ? '○ 覚えた' : '✕ もう一度'}</p>` : `<p class="fc-stamp fc-stamp-ok" aria-hidden="true">○ 覚えた</p><p class="fc-stamp fc-stamp-ng" aria-hidden="true">✕ もう一度</p>`}
     </section>
     </div>
     <div class="fc-bottom">
@@ -999,7 +1149,7 @@ const endSwipe = (event) => {
     card.style.transition = 'transform .22s ease-in, opacity .22s ease-in';
     card.style.transform = `translateX(${dx > 0 ? 130 : -130}vw) rotate(${dx > 0 ? 28 : -28}deg)`;
     card.style.opacity = '0';
-    setTimeout(() => markCard(status), 200);
+    setTimeout(() => markCard(status, true), 200);
     return;
   }
   reset();
@@ -1214,6 +1364,11 @@ const actions = {
   'start-test': startTest,
   'open-wordbook': () => openWordbook(false),
   'open-wordbook-print': () => openWordbook(true),
+  resume: (id) => { resume(progress.get(id)).catch(() => { progress.remove(id); goSetup(); }); },
+  'clear-ask': () => { state.clearAsk = true; return { focus: 'clear-no' }; },
+  'clear-no': () => { state.clearAsk = false; },
+  'clear-yes': () => { progress.clear(); weak.clear(); Object.assign(state, { clearAsk: false, recent: null }); return { focusMain: true }; },
+  'hold-auto': () => { holdAuto(); return { focus: state.screen === 'quiz' ? 'next' : 'chk-next' }; },
   'weak-cards': openWeakCards,
   'weak-test': startWeakTest,
   answer: (v) => answer(v),
@@ -1251,7 +1406,7 @@ const actions = {
   'wb-print': printWordbook,
 };
 // 自分で描画する操作（非同期・画面遷移を含む）
-const selfRendering = new Set(['home', 'weak-cards', 'weak-test', 'leave-link', 'copy-link', 'save-qr', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
+const selfRendering = new Set(['home', 'resume', 'weak-cards', 'weak-test', 'leave-link', 'copy-link', 'save-qr', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
 
 document.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');
@@ -1369,6 +1524,11 @@ window.addEventListener('afterprint', () => { delete document.body.dataset.print
 // 同じタブで別の配布リンクを開いたとき
 window.addEventListener('hashchange', () => { openLink(); });
 
-openLink().then((opened) => opened || selectDataset('base')).catch((error) => {
+openLink().then(async (opened) => {
+  if (opened) return;
+  await selectDataset('base');
+  await findRecent();
+  if (state.recent && state.screen === 'setup') render();
+}).catch((error) => {
   app.innerHTML = `<div class="shell"><p class="warn" role="alert">教材を読み込めませんでした。rebuild フォルダで <code>npm start</code> を実行し、表示されたアドレスを開いてください。</p><p class="note">${esc(error.message)}</p></div>`;
 });

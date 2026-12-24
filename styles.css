@@ -503,6 +503,31 @@ th.p-test { background: #ddd; }
 .linked-card .start-buttons button { min-height: 68px; font-size: 19px; }
 .linked-card .note { margin: 0; }
 
+/* 次へ進むまでの残り時間 */
+.auto-bar { display: block; height: 8px; margin: 10px 4px 2px; border-radius: 99px; background: #e2e6f0; overflow: hidden; }
+.auto-bar i { display: block; height: 100%; border-radius: 99px; background: var(--blue); transform-origin: left; animation: auto-bar linear both; }
+.is-ok .auto-bar i { background: var(--ok); }
+.is-ng .auto-bar i { background: var(--ng); }
+@keyframes auto-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.fc-next-row { display: grid; gap: 10px; margin-top: 10px; }
+.fc-next-row.has-auto { grid-template-columns: 1fr 2fr; }
+.fc-next-row .fc-next { margin-top: 0; }
+.fc-card.is-leaving-ok, .fc-card.is-leaving-ng { transition: none; animation: leave-ok .48s ease-in forwards; }
+.fc-card.is-leaving-ng { animation-name: leave-ng; }
+@keyframes leave-ok { 45% { transform: translateX(14px) rotate(2deg); opacity: 1; } to { transform: translateX(120vw) rotate(24deg); opacity: 0; } }
+@keyframes leave-ng { 45% { transform: translateX(-14px) rotate(-2deg); opacity: 1; } to { transform: translateX(-120vw) rotate(-24deg); opacity: 0; } }
+
+/* 前回の続き・記録を消す */
+.recent-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 14px 16px; border: 2px solid var(--blue); border-radius: var(--radius); background: var(--blue-soft); }
+.recent-box h2 { margin: 0 0 2px; font-size: 14px; color: var(--blue-dark); }
+.recent-box p { margin: 0; font-size: 14px; }
+.recent-box button { flex: none; }
+.start-buttons > div { display: grid; align-content: start; }
+.start-buttons button.link, .linked-card .start-buttons button.link { min-height: 40px; padding: 4px; font-size: 14px; }
+.clear-note { text-align: center; }
+.clear-box { padding: 12px 14px; border-radius: 12px; background: var(--warn-soft); font-size: 14px; }
+.clear-box p { margin: 0 0 8px; }
+
 /* 苦手な語 */
 .weak-box { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: 12px; background: var(--warn-soft); }
 .weak-box p { margin: 0; color: var(--warn); font-size: 14px; }
@@ -524,7 +549,7 @@ th.p-test { background: #ddd; }
   .setup-grid { grid-template-columns: 1fr; }
   .summary { position: static; }
   /* 生徒向けは、始めるボタンをいつも親指の届く下に出す */
-  .setup.is-student { padding-bottom: 230px; }
+  .setup.is-student { padding-bottom: 260px; }
   .summary-student { position: fixed; inset: auto 0 0; z-index: 4; border-width: 1px 0 0; border-color: var(--line); border-radius: 16px 16px 0 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(23, 32, 58, .12); }
 }
 @media (max-width: 560px) {

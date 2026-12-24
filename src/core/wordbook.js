@@ -20,6 +20,16 @@ export class WordbookSession {
     this.complete = false;
   }
 
+  /** 記録した進み具合に戻す。見終わった語の次から始まる。 */
+  restore({ batchStart, marks, visited }) {
+    this.batchStart = batchStart;
+    this.marks = marks;
+    this.#resetRound(null);
+    this.visited = this.batch.filter((w) => visited.includes(w.no)).map((w) => w.no);
+    const next = this.batch.findIndex((w) => !this.visited.includes(w.no));
+    if (next >= 0) this.index = next; else this.complete = true;
+  }
+
   get batchEnd() { return Math.min(this.batchStart + BATCH_SIZE, this.words.length); }
   get batch() { return this.words.slice(this.batchStart, this.batchEnd); }
   get round() { return this.reviewWords ?? this.batch; }
