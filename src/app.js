@@ -14,7 +14,7 @@ import { PUBLIC_URL, unpackIds, decodeShare, encodeShare, shareBase, sharedDatas
 import { qrSvg } from './core/qr.js';
 import { esc, nl } from './ui/html.js';
 import { tx, fitWords } from './ui/wrap.js';
-import { sounds, speak, canSpeak, hasEnglishVoice } from './ui/feedback.js';
+import { sounds, speak, stopSpeaking, onVoiceReady, hasEnglishVoice } from './ui/feedback.js';
 import { CardCheck, canCheck, pointsFor } from './core/check.js';
 
 const weak = new WeakWords(); // 4択でまちがえた語
@@ -200,6 +200,7 @@ function goSetup() {
 }
 
 function newRun(items, seedKey, origin, number = testNo()) {
+  lastSpoken = ''; // 開き直したときも、最初の単語を読む
   const hash = shareHash(number); // 続きから再開するときに使う条件
   state.run = {
     id: `test|${hash}`, hash, number, items, seedKey, origin, index: 0, picked: null,
@@ -231,6 +232,7 @@ function openWeakCards() {
   const words = weakWords();
   if (!words.length) return;
   state.run = null;
+  lastSpoken = '';
   state.wordbook = { session: new WordbookSession(words), preview: false, mode: 'list', page: 0, pages: null, weak: true };
   state.screen = 'wordbook';
   render({ focusMain: true });
@@ -359,6 +361,7 @@ async function copyResult() {
 function openWordbook(preview = false, saved = null) {
   const words = pool();
   if (!words.length) return;
+  lastSpoken = '';
   const session = new WordbookSession(words);
   state.wordbook = { session, id: cardsId(), hash: shareHash(), preview, fromSetup: preview, mode: 'list', page: 0, pages: null };
   if (saved && unpackCards(session, saved)) {
@@ -921,7 +924,7 @@ function autoSpeak() {
     const dir = run.origin.direction;
     const answered = r.choice !== null;
     const key = dir === 'en-ja' ? `q${run.seedKey}|${run.origin.retry ? 'r' : ''}|${run.index}` : answered ? `q${run.seedKey}|${run.origin.retry ? 'r' : ''}|${run.index}a` : '';
-    if (cardPrefs.autoVoice && key && key !== lastSpoken) { lastSpoken = key; speak(r.item.word.english); }
+    if (cardPrefs.autoVoice && key && key !== lastSpoken && speak(r.item.word.english)) lastSpoken = key; // 声がまだ届いていなければ、届いたときに読む
     if (!key) lastSpoken = '';
     return;
   }
@@ -940,7 +943,7 @@ function autoSpeak() {
     if (dir === 'en-ja') { key = `w${s.current.no}|${s.batchStart}|${s.visited.length}`; text = s.current.english; }
     else if (s.revealed) { key = `w${s.current.no}|${s.batchStart}|${s.visited.length}r`; text = s.current.english; }
   }
-  if (key && key !== lastSpoken) { lastSpoken = key; speak(text); }
+  if (key && key !== lastSpoken && speak(text)) lastSpoken = key;
   if (!key) lastSpoken = '';
 }
 
@@ -1208,7 +1211,7 @@ const endSwipe = (event) => {
 };
 app.addEventListener('pointerup', endSwipe);
 app.addEventListener('pointercancel', endSwipe);
-if (canSpeak) speechSynthesis.addEventListener?.('voiceschanged', () => { if (state.screen === 'quiz' || (state.screen === 'wordbook' && !state.wordbook?.preview)) render(); });
+onVoiceReady(() => { if (state.screen === 'quiz' || (state.screen === 'wordbook' && !state.wordbook?.preview)) render(); });
 
 // ---------- 紙からスマホへ ----------
 /** 範囲表・練習プリント・解答用紙の右上に置くQRコード。問題用紙には、テスト中に同じ問題を開けてしまうので載せない。 */
@@ -1451,7 +1454,7 @@ const actions = {
   },
   'check-answer': (v) => checkAnswer(v),
   'check-next': () => checkNext(),
-  'pref-voice': () => { cardPrefs.autoVoice = !cardPrefs.autoVoice; if (!cardPrefs.autoVoice && canSpeak) speechSynthesis.cancel(); lastSpoken = ''; },
+  'pref-voice': () => { cardPrefs.autoVoice = !cardPrefs.autoVoice; if (!cardPrefs.autoVoice) stopSpeaking(); lastSpoken = ''; },
   // オフにしたときは、今のカードの意味もかくす
   'pref-meaning': () => { cardPrefs.meaning = !cardPrefs.meaning; if (!cardPrefs.meaning) state.wordbook.session.revealed = false; },
   'pref-sound': () => { cardPrefs.sound = !cardPrefs.sound; },

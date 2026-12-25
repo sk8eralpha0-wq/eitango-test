@@ -51,18 +51,54 @@ function englishVoice() {
     ?? null;
 }
 
-/** 英語を読み上げる。端末内の英語の声がなければ読み上げない。 */
-export function speak(text) {
-  if (!canSpeak || !text) return;
-  const voice = englishVoice();
-  if (!voice) return;
-  const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, ' '));
+let current = null; // 読み上げ中の声。変数に残さないと、途中で消えてしまうブラウザーがある
+const RETRY_MS = 1200;
+
+function start(text, voice, again) {
+  const u = new SpeechSynthesisUtterance(text);
   u.voice = voice;
   u.lang = voice.lang;
   u.rate = 0.9;
-  speechSynthesis.cancel();
+  let started = false;
+  u.onstart = () => { started = true; };
+  current = u;
+  // 何も鳴っていないときに止める命令を出すと、直後の読み上げまで消えるブラウザーがある
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  speechSynthesis.resume?.();
   speechSynthesis.speak(u);
+  // 始まらないまま消えたときだけ、一度やり直す
+  if (again) setTimeout(() => { if (current === u && !started && !speechSynthesis.speaking) start(text, voice, false); }, RETRY_MS);
+}
+
+/** 英語を読み上げる。端末内の英語の声がなければ（まだ届いていなければ）読み上げず false を返す。 */
+export function speak(text) {
+  if (!canSpeak || !text) return false;
+  const voice = englishVoice();
+  if (!voice) return false;
+  start(String(text).replace(/\s+/g, ' '), voice, true);
+  return true;
+}
+
+/** 読み上げを止める（やり直しもしない）。 */
+export function stopSpeaking() {
+  current = null;
+  if (canSpeak) speechSynthesis.cancel();
 }
 
 /** 端末内の英語の声があるか（声の一覧は遅れて届くことがある）。 */
 export const hasEnglishVoice = () => canSpeak && !!englishVoice();
+
+/** 声の一覧をすぐに取りに行き、あとから使えるようになったら一度だけ知らせる。知らせを出さないブラウザーのため、しばらくは自分でも見に行く。 */
+export function onVoiceReady(fn, { every = 300, tries = 20 } = {}) {
+  if (!canSpeak || hasEnglishVoice()) return;
+  let left = tries;
+  let done = false;
+  const check = () => {
+    if (done || !hasEnglishVoice()) return;
+    done = true;
+    clearInterval(timer);
+    fn();
+  };
+  const timer = setInterval(() => { left -= 1; check(); if (left <= 0) clearInterval(timer); }, every);
+  speechSynthesis.addEventListener?.('voiceschanged', check);
+}
