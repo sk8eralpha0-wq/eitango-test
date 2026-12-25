@@ -364,6 +364,20 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .page-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0; font-weight: 700; }
 .sheet-scroll { overflow-x: auto; padding: 8px 0 16px; }
 .paper { width: 210mm; min-height: 297mm; padding: 13mm 14mm; margin: 0 auto; background: #fff; box-shadow: 0 4px 24px rgba(0, 0, 0, .12); }
+/* B4横にA4を2枚（見本とPDFで同じ配置）。倍率は src/core/print.js の HALF_SCALE と同じ */
+.paper-b4 { display: grid; grid-template-columns: 182mm 182mm; width: 364mm; height: 257mm; margin: 0 auto; background: #fff; box-shadow: 0 4px 24px rgba(0, 0, 0, .12); }
+.b4-half { position: relative; overflow: hidden; }
+.b4-half + .b4-half { border-left: 1px dashed #b9c0d0; }
+.b4-half .paper { position: absolute; top: 0; left: .13mm; margin: 0; box-shadow: none; transform: scale(.86532); transform-origin: 0 0; }
+.paper-image { margin: 0; box-shadow: none; height: 297mm; overflow: hidden; }
+.paper-size { margin: 8px 0; max-width: 520px; }
+.pdf-box { max-width: 520px; margin: 8px 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.pdf-box > button, .pdf-actions > * { width: 100%; }
+.pdf-actions { display: grid; gap: 8px; }
+.pdf-actions .button-link { min-height: 48px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; }
+.pdf-actions .is-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+.pdf-box .note { margin: 8px 0 0; }
+.pdf-box .note:empty { display: none; }
 .measure { display: block; position: absolute; left: -10000px; top: 0; width: 182mm; visibility: hidden; }
 
 /* 単語帳シート（見本・実測・印刷で同じ組版） */
@@ -461,6 +475,10 @@ th.p-test { background: #ddd; }
 .pt-instruction { margin: 2.5mm 0 2mm; font-size: 9.5pt; font-weight: 700; }
 
 .pt-table { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 5mm; column-fill: balance; }
+.pt-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+.pt-cols .pt-table { columns: auto; }
+.pt-page { position: absolute; right: 0; bottom: -6mm; margin: 0; font-size: 8pt; }
+.paper .pt-sheet:has(> .pt-page) { position: relative; height: 271mm; }
 .pt-table li { display: grid; grid-template-columns: 8mm minmax(0, .8fr) minmax(0, 1.6fr); min-height: 14mm; border: 1px solid #000; margin-top: -1px; break-inside: avoid; }
 .pt-table.is-ja-en li { grid-template-columns: 8mm minmax(0, .85fr) minmax(0, 1.5fr); min-height: 16mm; }
 .pt-table li > span { padding: 1mm 1.8mm; display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere; }

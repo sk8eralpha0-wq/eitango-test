@@ -57,3 +57,45 @@ export function balanceLastPage(pages, heightOf, available = Infinity) {
   }
   return pages;
 }
+
+/** テスト用紙：左の段 → 右の段の順に詰める。availableOf(ページ番号) は、そのページの1段の高さ。最後のページは左右をそろえる。 */
+export function paginateTest(items, heightOf, availableOf) {
+  const columns = [];
+  let column = [];
+  let height = 0;
+  for (const item of items) {
+    const h = heightOf(item);
+    if (column.length && height + h > availableOf(Math.floor(columns.length / LIST_COLUMNS))) {
+      columns.push(column);
+      column = [];
+      height = 0;
+    }
+    column.push(item);
+    height += h;
+  }
+  if (column.length) columns.push(column);
+  const pages = pairColumns(columns);
+  return balanceLastPage(pages, heightOf, availableOf(pages.length - 1));
+}
+
+// ---------- B4横にA4を2枚 ----------
+export const A4 = { width: 210, height: 297 };
+export const B4_LANDSCAPE = { width: 364, height: 257 }; // JIS の B4
+/** B4の半分に A4 全体が入る倍率（約87%）。 */
+export const HALF_SCALE = Math.min(B4_LANDSCAPE.width / 2 / A4.width, B4_LANDSCAPE.height / A4.height);
+
+/** 左（0）・右（1）の用紙を置く位置と大きさ（mm）。それぞれの半分の中央に置く。 */
+export function halfPosition(side) {
+  const [width, height] = [A4.width * HALF_SCALE, A4.height * HALF_SCALE];
+  const half = B4_LANDSCAPE.width / 2;
+  return { x: side * half + (half - width) / 2, y: (B4_LANDSCAPE.height - height) / 2, width, height };
+}
+
+/**
+ * A4の用紙を2枚ずつB4に組む。groups は、同じ紙に混ぜない用紙のまとまり（問題と解答など）。
+ * 1枚だけのまとまりは、左右に同じ用紙を並べる（切って2人分にできる）。奇数枚の最後は右が空く。
+ */
+export function pairSheets(groups) {
+  return groups.flatMap((pages) => (pages.length === 1 ? [[pages[0], pages[0]]]
+    : pairColumns(pages).map(([left, right = null]) => [left, right])));
+}

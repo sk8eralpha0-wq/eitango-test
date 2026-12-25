@@ -9,7 +9,8 @@ import { resultText } from './core/result.js';
 import { ProgressStore, packCards, unpackCards } from './core/progress.js';
 import { makeQuiz, makeFocusedQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
 import { WordbookSession } from './core/wordbook.js';
-import { paginateWords, pairColumns, balanceLastPage } from './core/print.js';
+import { paginateWords, pairColumns, balanceLastPage, paginateTest, pairSheets } from './core/print.js';
+import { makeB4Pdf } from './ui/sheet-pdf.js';
 import { CHOICE_LEVELS, DEFAULT_CHOICE_LEVEL, choiceLevelInfo } from './core/choices.js';
 import { PUBLIC_URL, unpackIds, decodeShare, encodeShare, shareBase, sharedChoiceLevel, sharedDataset } from './core/share.js';
 import { qrSvg } from './core/qr.js';
@@ -44,6 +45,8 @@ const state = {
   choiceLevel: DEFAULT_CHOICE_LEVEL, // 4択の難易度 easy | normal | hard
   printOutput: 'both', // questions | both | answers
   printHint: 'none', // none | wordbank
+  paper: 'A4', // 印刷する用紙。A4 | B4（A4を2枚ずつ並べたPDF）
+  pdf: null, // 作ったB4のPDF { working, done, total, blob, url, name, error }
   run: null, // テストの進行
   wordbook: null, // { session, preview, mode, page, pages, pagesReady }
   preview: null, // テスト用紙の確認画面 { items, bank }
@@ -396,6 +399,96 @@ function printTest() {
   printNow('test');
 }
 
+/** 印刷の確認画面を開いているか。 */
+const previewing = () => state.screen === 'testPreview' || (state.screen === 'wordbook' && !!state.wordbook?.preview);
+
+// ---------- B4（A4を2枚ずつ）のPDF ----------
+// スマホのブラウザーは印刷の用紙サイズの指定に従わないことがあるので、大きさの決まったPDFを端末の中で作る。
+function clearPdf() {
+  if (state.pdf?.url) URL.revokeObjectURL(state.pdf.url);
+  state.pdf = null; // 作成中のものは、次のページへ進むところで止まる
+}
+
+/** B4の1枚ごとの [左, 右]。いま確認している用紙から作る。 */
+function b4Sheets() {
+  if (state.screen === 'testPreview') {
+    const pv = state.preview;
+    const key = `${state.printOutput}|${state.printHint}`;
+    if (pv.b4?.key !== key) pv.b4 = { key, sheets: pairSheets(testPages(pv.items, pv.bank)) }; // 実測は設定が変わったときだけ
+    return pv.b4.sheets;
+  }
+  const wb = state.wordbook;
+  return pairSheets([wb.pages.map((p, i) => sheetHtml(p, wb.mode, i, wb.pages.length))]);
+}
+
+async function makePdf() {
+  clearPdf();
+  const kind = state.screen === 'testPreview' ? { questions: 'テスト', both: 'テストと解答', answers: 'テストの解答' }[state.printOutput]
+    : state.wordbook.mode === 'list' ? '範囲表' : '練習プリント';
+  const job = { working: true, done: 0, total: 0, name: `${`英単語${kind}_${info().label}_${label()}`.replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 80)}_B4.pdf` };
+  state.pdf = job;
+  render();
+  try {
+    const blob = await makeB4Pdf(b4Sheets(), (done, total) => {
+      Object.assign(job, { done, total });
+      const status = document.getElementById('pdf-status');
+      if (state.pdf === job && status) status.textContent = pdfStatus();
+      return state.pdf === job;
+    });
+    if (!blob || state.pdf !== job) return;
+    Object.assign(job, { working: false, blob, url: URL.createObjectURL(blob) });
+  } catch (error) {
+    console.error(error);
+    if (state.pdf !== job) return;
+    Object.assign(job, { working: false, error: true });
+  }
+  render({ focus: 'pdf-ready' });
+}
+
+const pdfFile = () => new File([state.pdf.blob], state.pdf.name, { type: 'application/pdf' });
+const canSharePdf = () => { try { return !!navigator.canShare?.({ files: [pdfFile()] }); } catch { return false; } };
+
+function pdfStatus() {
+  const { working, done, total, error, blob } = state.pdf ?? {};
+  if (working) return total ? `PDFを作っています… ${Math.min(done + 1, total)} / ${total}枚` : 'PDFを作っています…';
+  if (error) return 'PDFを作れませんでした。もう一度押すか、範囲を小さくしてください。';
+  return blob ? `B4のPDFができました（${total}枚）。` : '';
+}
+
+/** 共有メニュー（iPhone・Android）を開く。その中の「プリント」や印刷アプリで印刷できる。 */
+async function sharePdf() {
+  try { await navigator.share({ files: [pdfFile()] }); } catch (error) {
+    const status = document.getElementById('pdf-status');
+    if (error.name !== 'AbortError' && status) status.textContent = '共有メニューを開けませんでした。「PDFを開く」から印刷してください。';
+  }
+}
+
+/** 用紙の大きさの選択と、B4のときのPDFのボタン。 */
+function paperOptions(ready = true) {
+  const b4 = state.paper === 'B4';
+  const { working, blob, url, name } = state.pdf ?? {};
+  const share = blob && canSharePdf();
+  return `<div class="opt-row paper-size"><span class="opt-label" id="ps-label">用紙</span>
+      <div class="segmented small" role="group" aria-labelledby="ps-label">
+        ${btn('paper', 'A4', { value: 'A4', key: 'ps-a4', pressed: !b4 })}
+        ${btn('paper', 'B4（A4を2枚ずつ）', { value: 'B4', key: 'ps-b4', pressed: b4 })}
+      </div></div>
+    ${b4 ? `<div class="pdf-box">
+      ${blob ? `<div class="pdf-actions">
+          ${share ? btn('share-pdf', '印刷・共有する', { cls: 'primary big', key: 'pdf-ready' }) : ''}
+          <a class="button-link${share ? '' : ' is-primary'}" href="${url}" target="_blank" rel="noopener" data-key="${share ? 'pdf-open' : 'pdf-ready'}">PDFを開く</a>
+          <a class="button-link" href="${url}" download="${esc(name)}" data-key="pdf-save">PDFを保存</a>
+        </div>`
+      : btn('make-pdf', working ? '作っています…' : 'B4のPDFを作る', { cls: 'primary big', key: 'pdf-ready', disabled: working || !ready })}
+      <p class="note" id="pdf-status" role="status">${pdfStatus()}</p>
+      <p class="note">${share ? '「印刷・共有する」を押し、メニューから「プリント」か印刷アプリを選びます。' : ''}用紙は<b>B4・横・倍率100%</b>で印刷してください。B4に対応したプリンターが必要です。</p>
+    </div>` : ''}`;
+}
+
+const B4_SAMPLES = 6; // テストの見本に出すB4の枚数（全部出すとスマホで重い）
+/** B4の見本。印刷と同じ位置・大きさで2枚を並べる。 */
+const b4Paper = (sheet) => `<div class="paper-b4">${sheet.map((html) => (html === null ? '<div class="b4-half"></div>' : `<div class="b4-half"><div class="paper">${html}</div></div>`)).join('')}</div>`;
+
 function printNow(kind) {
   document.body.dataset.print = kind;
   // 描画を反映させてから印刷ダイアログを開く
@@ -409,6 +502,7 @@ function render(opts = {}) {
   document.getElementById('header-stat').textContent = state.words.length
     ? `${info().label}・${state.words.length}語・${state.sections.length}${info().unit}` : '';
   if (!state.scope) { app.innerHTML = `<p class="shell loading">${esc(state.message || '読み込み中…')}</p>`; return; }
+  if (!previewing()) clearPdf();
   const view = { setup: renderSetup, quiz: renderQuiz, result: renderResult, wordbook: renderWordbook, testPreview: renderTestPreview, share: renderShare, linked: renderLinked }[state.screen];
   if (state.screen === 'wordbook') showMeaning();
   app.innerHTML = view();
@@ -416,7 +510,7 @@ function render(opts = {}) {
   saveProgress();
   if (state.screen === 'wordbook') afterWordbookRender();
   if (state.screen === 'wordbook' || state.screen === 'quiz') autoSpeak();
-  if (state.screen === 'testPreview' || state.wordbook?.preview) fitPapers();
+  if (previewing()) fitPapers();
   const wanted = opts.focus ?? (opts.focusMain ? null : active);
   const key = wanted === 'wb-reveal' && !app.querySelector('[data-key="wb-reveal"]') ? 'mark-known' : wanted;
   if (opts.focusMain) { app.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }
@@ -798,27 +892,30 @@ function renderPrintOptions() {
 function fitPapers() {
   const box = app.querySelector('.test-preview .sheet-scroll, .wb-preview .sheet-scroll');
   if (!box) return;
-  for (const paper of box.querySelectorAll('.paper')) {
+  for (const paper of box.querySelectorAll(':scope > .paper, :scope > .paper-b4')) {
     paper.style.zoom = '';
     paper.style.zoom = String(Math.min(1, box.clientWidth / paper.offsetWidth));
   }
 }
-window.addEventListener('resize', () => { if (state.screen === 'testPreview' || state.wordbook?.preview) fitPapers(); });
+window.addEventListener('resize', () => { if (previewing()) fitPapers(); });
 
 /** B：印刷前に、印刷と同じ組版の用紙を画面で確かめる。 */
 function renderTestPreview() {
   const pv = state.preview;
-  const sheets = testSheets(pv.items, pv.bank);
+  const b4 = state.paper === 'B4';
+  const sheets = b4 ? b4Sheets() : [];
+  const papers = b4 ? sheets.slice(0, B4_SAMPLES).map(b4Paper) : testSheets(pv.items, pv.bank).map((html) => `<div class="paper">${html}</div>`);
   return `<div class="shell test-preview">
     <div class="toolbar">
       ${btn('home', '← 設定に戻る', { cls: 'ghost' })}
-      ${btn('print-test', 'この用紙を印刷', { cls: 'primary' })}
+      ${b4 ? '' : btn('print-test', 'この用紙を印刷', { cls: 'primary' })}
     </div>
     <h1 class="page-title">テスト用紙の確認 <small>${esc(info().label)}・${esc(label())}・${pv.items.length}問・テスト番号 ${esc(testNo())}</small></h1>
     ${renderPrintOptions()}
-    <p class="note">A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。問題が多いときは、印刷で自動的にページが分かれます。</p>
+    ${paperOptions()}
+    <p class="note">${b4 ? `問題と解答は、別のB4に分かれます。1ページだけの用紙は、左右に同じものを並べます（半分に切ると2人分）。全${sheets.length}枚${sheets.length > B4_SAMPLES ? `のうち、見本は${B4_SAMPLES}枚目まで` : ''}です。` : 'A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。問題が多いときは、印刷で自動的にページが分かれます。'}</p>
     <div class="sheet-scroll" tabindex="0" role="region" aria-label="用紙の見本（横にスクロールできます）">
-      ${sheets.map((html) => `<div class="paper">${html}</div>`).join('')}
+      ${papers.join('')}
     </div>
   </div>`;
 }
@@ -1322,9 +1419,13 @@ function measurePages() {
 function renderWordbookPreview() {
   const wb = state.wordbook;
   const pages = wb.pages ?? (wb.mode === 'list' ? pairColumns(paginateWords(wb.session.words, 'list')) : paginateWords(wb.session.words, wb.mode));
-  const page = Math.min(wb.page, pages.length - 1);
+  const b4 = state.paper === 'B4';
+  const papers = b4 ? pairSheets([pages.map((p, i) => () => sheetHtml(p, wb.mode, i, pages.length))]) : pages;
+  const page = Math.min(wb.page, papers.length - 1);
+  const paper = b4 ? b4Paper(papers[page].map((html) => html && html())) : `<div class="paper">${sheetHtml(pages[page], wb.mode, page, pages.length)}</div>`;
+  const unit = b4 ? '枚' : 'ページ';
   return `<div class="shell wb-preview">
-    <div class="toolbar">${wb.fromSetup ? btn('home', '← 設定に戻る', { cls: 'ghost' }) : btn('wb-close-preview', '← カード学習へ', { cls: 'ghost' })}${btn('wb-print', `全${pages.length}ページを印刷`, { cls: 'primary', disabled: !wb.pages })}</div>
+    <div class="toolbar">${wb.fromSetup ? btn('home', '← 設定に戻る', { cls: 'ghost' }) : btn('wb-close-preview', '← カード学習へ', { cls: 'ghost' })}${b4 ? '' : btn('wb-print', `全${pages.length}ページを印刷`, { cls: 'primary', disabled: !wb.pages })}</div>
     <h1 class="page-title">範囲表・練習プリント <small>${esc(info().label)}・${esc(label())}・${wb.session.words.length}語</small></h1>
     <div class="segmented" role="group" aria-label="プリントの種類">
       ${btn('wb-mode', '範囲表（2段組・1ページ80語まで）', { value: 'list', key: 'wbm-l', pressed: wb.mode === 'list' })}
@@ -1335,13 +1436,14 @@ function renderWordbookPreview() {
         ${btn('wb-direction', '英語 → 日本語（意味を書く）', { value: 'en-ja', key: 'wbd-en', pressed: state.direction === 'en-ja' })}
         ${btn('wb-direction', '日本語 → 英語（英単語を書く）', { value: 'ja-en', key: 'wbd-ja', pressed: state.direction === 'ja-en' })}
       </div></div>` : ''}
-    <p class="note">A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。「PDFに保存」も選べます。</p>
+    ${paperOptions(!!wb.pages)}
+    <p class="note">${b4 ? `A4 ${pages.length}ページを、B4 ${papers.length}枚にまとめます。${pages.length === 1 ? '左右に同じ用紙を並べます（半分に切ると2人分）。' : ''}` : 'A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。「PDFに保存」も選べます。'}</p>
     <nav class="page-nav" aria-label="ページ">
-      ${btn('wb-page', '← 前のページ', { value: page - 1, key: 'pg-prev', cls: 'ghost', disabled: page === 0 })}
-      <span aria-live="polite">${page + 1} / ${pages.length} ページ</span>
-      ${btn('wb-page', '次のページ →', { value: page + 1, key: 'pg-next', cls: 'ghost', disabled: page >= pages.length - 1 })}
+      ${btn('wb-page', `← 前の${unit === '枚' ? '1枚' : unit}`, { value: page - 1, key: 'pg-prev', cls: 'ghost', disabled: page === 0 })}
+      <span aria-live="polite">${page + 1} / ${papers.length} ${unit}</span>
+      ${btn('wb-page', `次の${unit === '枚' ? '1枚' : unit} →`, { value: page + 1, key: 'pg-next', cls: 'ghost', disabled: page >= papers.length - 1 })}
     </nav>
-    <div class="sheet-scroll" tabindex="0" role="region" aria-label="プリントの見本（横にスクロールできます）"><div class="paper">${sheetHtml(pages[page], wb.mode, page, pages.length)}</div></div>
+    <div class="sheet-scroll" tabindex="0" role="region" aria-label="プリントの見本（横にスクロールできます）">${paper}</div>
   </div>`;
 }
 
@@ -1364,8 +1466,8 @@ function printWordbook() {
 }
 
 // ---------- テスト印刷 ----------
-/** テストの用紙（問題用紙・解答用紙）を1枚ずつのHTMLで返す。 */
-function testSheets(items, bank) {
+/** テストの用紙（問題用紙・解答用紙）の部品。A4の印刷（testSheets）とB4のページ分け（testPages）で共通。 */
+function testParts(items, bank) {
   const dir = state.direction;
   const pron = showPron();
   const total = items.length;
@@ -1377,31 +1479,81 @@ function testSheets(items, bank) {
   // 日→英の解答欄は英語ノートの4本線（3本目が基線）。英→日は大きめの空欄。
   const blank = () => (dir === 'ja-en' ? '<i class="eng-lines" aria-hidden="true"></i>' : '');
   const prompt = (it) => `<span class="pt-word">${nl(promptOf(it.word, dir))}</span>${pron && dir === 'en-ja' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}`;
-  // 罫線の表。印刷では2段に流し込み、各ページで左の段 → 右の段の順に並ぶ。
-  const table = (cell) => `<ol class="pt-table${dir === 'ja-en' ? ' is-ja-en' : ''}">${items.map((it, i) => `<li><span class="pt-n">${i + 1}</span><span class="pt-q">${prompt(it)}</span><span class="pt-a">${cell(it)}</span></li>`).join('')}</ol>`;
-  const questions = state.printOutput === 'answers' ? '' : `
-    <div class="pt-sheet">
-      <header class="pr-header pt-header">
+  const row = (cell) => (it, i) => `<li><span class="pt-n">${i + 1}</span><span class="pt-q">${prompt(it)}</span><span class="pt-a">${cell(it)}</span></li>`;
+  const listCls = `pt-table${dir === 'ja-en' ? ' is-ja-en' : ''}`;
+  const qr = printQr();
+  const questions = {
+    cls: '', listCls, rows: items.map(row(blank)), bank: bankOn ? bank.map((a) => `<li>${nl(a)}</li>`) : [],
+    head: `<header class="pr-header pt-header">
         ${title('英単語テスト')}
         <p class="pr-name">名前<i></i></p>
         <div class="pt-score" aria-label="得点"><span>得点</span><em>／ ${total}</em></div>
       </header>
-      <p class="pt-instruction">${instruction}</p>
-      ${table(blank)}
-      ${bankOn ? `<aside class="pt-bank"><p><b>語群</b></p><ul>${bank.map((a) => `<li>${nl(a)}</li>`).join('')}</ul></aside>` : ''}
-    </div>`;
-  const qr = printQr();
-  const answers = state.printOutput === 'questions' ? '' : `
-    <div class="pt-sheet pt-answers-sheet ${state.printOutput === 'answers' ? 'first' : ''} has-qr">
-      ${qr}
+      <p class="pt-instruction">${instruction}</p>`,
+  };
+  const answers = {
+    cls: ` pt-answers-sheet ${state.printOutput === 'answers' ? 'first' : ''} has-qr`, listCls, bank: [],
+    rows: items.map(row((it) => `<span class="keep-lines">${esc(it.answer)}</span>${pron && dir === 'ja-en' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}<small class="pt-src">No.${it.word.no}</small>`)),
+    head: `${qr}
       <header class="pr-header pt-header">
         ${title('英単語テスト　解答')}
         <div class="pt-score is-key"><span>満点</span><em>${total}点</em></div>
       </header>
-      <p class="pt-instruction">各1点。答えの下の「No.」は単語帳の番号です（復習用）。${qr ? '右上のQRコードから、スマホで復習できます。' : ''}</p>
-      ${table((it) => `<span class="keep-lines">${esc(it.answer)}</span>${pron && dir === 'ja-en' && it.word.pronunciation ? `<small>${esc(it.word.pronunciation)}</small>` : ''}<small class="pt-src">No.${it.word.no}</small>`)}
-    </div>`;
-  return [questions, answers].filter(Boolean);
+      <p class="pt-instruction">各1点。答えの下の「No.」は単語帳の番号です（復習用）。${qr ? '右上のQRコードから、スマホで復習できます。' : ''}</p>`,
+  };
+  return { questions: [questions], both: [questions, answers], answers: [answers] }[state.printOutput];
+}
+
+const bankHtml = (rows) => (rows.length ? `<aside class="pt-bank"><p><b>語群</b></p><ul>${rows.join('')}</ul></aside>` : '');
+
+/** 問題用紙・解答用紙を、それぞれ1続きのHTMLで返す。罫線の表は2段に流し込み、ページの分かれ目は印刷するブラウザーが決める。 */
+const testSheets = (items, bank) => testParts(items, bank).map((part) => `
+    <div class="pt-sheet${part.cls}">
+      ${part.head}
+      <ol class="${part.listCls}">${part.rows.join('')}</ol>
+      ${bankHtml(part.bank)}
+    </div>`);
+
+/** B4用に、問題用紙・解答用紙をA4の1ページずつに分ける。行の高さは実測する。 */
+function testPages(items, bank) {
+  const box = document.getElementById('measure');
+  return testParts(items, bank).map((part) => {
+    const cols = (columns) => `<div class="pt-cols">${columns.map((rows) => `<ol class="${part.listCls}">${rows.join('')}</ol>`).join('')}</div>`;
+    const page = (head, body) => `<div class="pt-sheet${part.cls}">${head}${body}</div>`;
+    box.innerHTML = page(part.head, cols([part.rows]) + bankHtml(part.bank));
+    const top = box.getBoundingClientRect().top;
+    const full = (271 - 3) * (box.getBoundingClientRect().width / 182); // 印刷領域の高さから、丸めの余裕を引く
+    const head = box.querySelector('.pt-cols').getBoundingClientRect().top - top;
+    const heights = new Map([...box.querySelectorAll('.pt-table > li')].map((li, i) => [part.rows[i], li.getBoundingClientRect().height - 1]));
+    const aside = box.querySelector('.pt-bank');
+    const gap = aside ? parseFloat(getComputedStyle(aside).marginTop) : 0;
+    const bankTop = aside?.getBoundingClientRect().top;
+    const bankSpace = aside ? aside.getBoundingClientRect().bottom - aside.querySelector('ul').getBoundingClientRect().bottom : 0;
+    const bankRows = [...box.querySelectorAll('.pt-bank li')].map((li, i) => ({ html: part.bank[i], top: li.offsetTop, bottom: li.getBoundingClientRect().bottom - bankTop + bankSpace }));
+    box.innerHTML = '';
+
+    const availableOf = (i) => (i ? full : full - head);
+    const pages = paginateTest(part.rows, (row) => heights.get(row), availableOf);
+    const bodies = pages.map(cols);
+    if (bankRows.length) {
+      const used = Math.max(...pages.at(-1).map((column) => column.reduce((h, row) => h + heights.get(row), 1)));
+      if (used + gap + bankRows.at(-1).bottom <= availableOf(pages.length - 1)) bodies[bodies.length - 1] += bankHtml(part.bank);
+      else {
+        // 入りきらない語群は次のページへ。1ページより長いときは、行の切れ目で分ける
+        let start = null;
+        let chunk = [];
+        const flush = () => { if (chunk.length) bodies.push(bankHtml(chunk)); chunk = []; };
+        for (const row of bankRows) {
+          start ??= row.top;
+          if (chunk.length && row.top !== chunk.lastTop && row.bottom - (start - bankRows[0].top) > full - gap) { flush(); start = row.top; }
+          chunk.push(row.html);
+          chunk.lastTop = row.top;
+        }
+        flush();
+      }
+    }
+    return bodies.map((body, i) => page(i ? '' : part.head, body + (bodies.length > 1 ? `<p class="pt-page">${i + 1} / ${bodies.length} ページ</p>` : '')));
+  });
 }
 
 const renderTestPrint = (items, bank) => testSheets(items, bank).join('');
@@ -1438,8 +1590,11 @@ const actions = {
   'choice-level': (v) => { state.choiceLevel = v; },
   count: (v) => { state.requested = v === 'all' ? 'all' : Number(v); },
   'new-number': () => { state.testNumber = newTestNumber(); },
-  'print-output': (v) => { state.printOutput = v; },
-  'print-hint': (v) => { state.printHint = v; },
+  'print-output': (v) => { state.printOutput = v; clearPdf(); },
+  'print-hint': (v) => { state.printHint = v; clearPdf(); },
+  paper: (v) => { if (state.paper !== v) { state.paper = v; clearPdf(); if (state.wordbook) state.wordbook.page = 0; } },
+  'make-pdf': () => { makePdf(); },
+  'share-pdf': () => { sharePdf(); },
   'preview-test': openTestPreview,
   'print-test': printTest,
   'start-test': startTest,
@@ -1480,14 +1635,14 @@ const actions = {
   'wb-test': startWordbookTest,
   'wb-preview': () => { Object.assign(state.wordbook, { preview: true, page: 0 }); return { focusMain: true }; },
   'wb-close-preview': () => { state.wordbook.preview = false; return { focusMain: true }; },
-  'wb-mode': (v) => { if (state.wordbook.mode !== v) Object.assign(state.wordbook, { mode: v, page: 0, pages: null }); },
+  'wb-mode': (v) => { clearPdf(); if (state.wordbook.mode !== v) Object.assign(state.wordbook, { mode: v, page: 0, pages: null }); },
   // 練習の向きはテストの向きと共通（設定画面の「出題の形」も変わる）
-  'wb-direction': (v) => { if (state.direction !== v) { state.direction = v; Object.assign(state.wordbook, { page: 0, pages: null }); } },
+  'wb-direction': (v) => { if (state.direction !== v) { clearPdf(); state.direction = v; Object.assign(state.wordbook, { page: 0, pages: null }); } },
   'wb-page': (v) => { state.wordbook.page = Number(v); },
   'wb-print': printWordbook,
 };
 // 自分で描画する操作（非同期・画面遷移を含む）
-const selfRendering = new Set(['home', 'resume', 'weak-cards', 'weak-test', 'leave-link', 'copy-link', 'copy-result', 'another', 'save-qr', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
+const selfRendering = new Set(['home', 'resume', 'weak-cards', 'weak-test', 'leave-link', 'copy-link', 'copy-result', 'another', 'save-qr', 'make-pdf', 'share-pdf', 'dataset', 'print-test', 'preview-test', 'start-test', 'open-wordbook', 'open-wordbook-print', 'answer', 'next', 'skip', 'retry', 'quit-quiz', 'wb-test', 'wb-print', 'wb-mark', 'speak', 'check-answer', 'check-next']);
 
 document.addEventListener('click', (event) => {
   const el = event.target.closest('[data-action]');
