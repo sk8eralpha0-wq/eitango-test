@@ -491,6 +491,8 @@ th.p-test { background: #ddd; }
 .print-options { display: grid; gap: 8px; }
 .opt-row { display: grid; gap: 4px; }
 .opt-row .segmented { margin: 0; }
+.choice-level { margin-top: 16px; }
+.choice-level .segmented button { padding-inline: 4px; white-space: nowrap; }
 .opt-label { font-size: 13px; font-weight: 800; color: var(--muted); }
 
 /* テスト用紙の確認画面 */

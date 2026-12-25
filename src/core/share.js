@@ -1,8 +1,9 @@
-// 生徒に配るリンク。条件（教材・範囲・向き・問題数・テスト番号）を # のうしろの文字だけで表す。
+// 生徒に配るリンク。条件（教材・範囲・向き・問題数・テスト番号・4択の難易度）を # のうしろの文字だけで表す。
 // 端末にもサーバーにも保存しない（# より後ろはサーバーに送られない）。
 import { DATASET_IDS, ALL_GRADES, ALL_LEVELS } from './datasets.js';
 import { defaultScope, numberBounds, sortedUnique } from './range.js';
 import { DEFAULT_TEST_NUMBER, normalizeTestNumber } from './quiz.js';
+import { DEFAULT_CHOICE_LEVEL, normalizeChoiceLevel } from './choices.js';
 
 export const PUBLIC_URL = 'https://sk8eralpha0-wq.github.io/eitango-test/';
 
@@ -37,7 +38,7 @@ export function unpackNos(text, allowed) {
 }
 
 /** 条件 → "d=base&s=1-3&…"（# は付けない）。 */
-export function encodeShare({ scope, direction, requested, testNumber, pronunciation }) {
+export function encodeShare({ scope, direction, requested, testNumber, pronunciation, choiceLevel }) {
   const q = [`d=${scope.dataset}`];
   if (scope.rangeMode === 'list') q.push(`w=${packNos(scope.nos)}`);
   else q.push(scope.rangeMode === 'section' ? `s=${packIds(scope.sections)}` : `n=${numberBounds(scope).join('-')}`);
@@ -48,6 +49,8 @@ export function encodeShare({ scope, direction, requested, testNumber, pronuncia
   q.push(`dir=${direction}`, `q=${requested}`);
   if (normalizeTestNumber(testNumber) !== DEFAULT_TEST_NUMBER) q.push(`t=${normalizeTestNumber(testNumber)}`);
   if (pronunciation) q.push('p=1');
+  // ふつうのときは付けない（これまでのリンクと同じ文字になる）
+  if (normalizeChoiceLevel(choiceLevel) !== DEFAULT_CHOICE_LEVEL) q.push(`c=${choiceLevel}`);
   return q.join('&');
 }
 
@@ -58,6 +61,9 @@ export function sharedDataset(hash) {
   if (!DATASET_IDS.includes(id)) throw new Error('リンクの教材が見つかりません。');
   return id;
 }
+
+/** リンクの # 部分が指す4択の難易度。書かれていなければ「ふつう」。 */
+export const sharedChoiceLevel = (hash) => normalizeChoiceLevel(new URLSearchParams(String(hash).replace(/^#/, '')).get('c'));
 
 /** リンクの # 部分と教材の語から条件を戻す。使えない範囲なら例外。 */
 export function decodeShare(hash, words) {
@@ -85,6 +91,7 @@ export function decodeShare(hash, words) {
     requested: q.get('q') === 'all' ? 'all' : Number.isInteger(n) && n > 0 ? n : 10,
     testNumber: normalizeTestNumber(q.get('t')),
     pronunciation: q.get('p') === '1',
+    choiceLevel: sharedChoiceLevel(hash),
   };
 }
 

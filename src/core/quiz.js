@@ -3,6 +3,7 @@ import { seededRandom, shuffle } from './random.js';
 import { normalize, answerOf, promptOf } from './normalize.js';
 import { numberBounds } from './range.js';
 import { ALL_GRADES } from './datasets.js';
+import { DEFAULT_CHOICE_LEVEL, leveledChoices } from './choices.js';
 
 export const DEFAULT_TEST_NUMBER = '100001';
 
@@ -66,13 +67,25 @@ export function choicesFor(word, direction, source, random, { count = 4, distinc
 }
 
 /**
+ * 難易度に合わせた選択肢。ふつうは source（範囲）から、やさしい・むずかしいは material（教材全体）から誤答を選ぶ。
+ * @param {{distinctPrompts?:boolean, choiceLevel?:string, material?:object[]}} options
+ */
+export function pickChoices(word, direction, source, random, { distinctPrompts = false, choiceLevel = DEFAULT_CHOICE_LEVEL, material = source } = {}) {
+  return choiceLevel === DEFAULT_CHOICE_LEVEL
+    ? choicesFor(word, direction, source, random, { distinctPrompts })
+    : leveledChoices(word, direction, material, random, choiceLevel);
+}
+
+/**
  * テストを作る。出題順はすぐ決め、選択肢は必要になった問題だけ作る（全問出題でも重くしない）。
  * 第24版では各問の選択肢生成が「候補数-1 + 3」個の乱数を消費するので、
  * その分だけ乱数を進めれば、途中の問題の選択肢も同じ結果になる。
+ * 難易度を変えても出題順は同じ（紙の用紙とも同じ）。ふつう以外の選択肢は、問題ごとの乱数で作る。
  *
  * @returns {{seedKey:string, direction:string, items:{word:object, answer:string, readonly choices:string[]}[]}}
  */
-export function makeQuiz(source, count, seedKey, direction, { distinctPrompts = false } = {}) {
+export function makeQuiz(source, count, seedKey, direction, options = {}) {
+  const { distinctPrompts = false, choiceLevel = DEFAULT_CHOICE_LEVEL } = options;
   const random = seededRandom(seedKey);
   const order = shuffle(source, random).slice(0, count);
   const perItem = Math.max(0, source.length - 1) + 3;
@@ -80,6 +93,11 @@ export function makeQuiz(source, count, seedKey, direction, { distinctPrompts = 
   const cache = new Map();
 
   const build = (index) => {
+    if (choiceLevel !== DEFAULT_CHOICE_LEVEL) {
+      const choices = pickChoices(order[index], direction, source, seededRandom(`${seedKey}|${choiceLevel}|${index}`), options);
+      if (choices.length !== 4) throw new Error('4択を作れない範囲です。異なる答えが4種類以上必要です。');
+      return choices;
+    }
     if (!cursor || cursor.index > index) {
       const r = seededRandom(seedKey);
       r.skip(Math.max(0, source.length - 1));
@@ -108,10 +126,10 @@ export function makeQuiz(source, count, seedKey, direction, { distinctPrompts = 
 }
 
 /** 決まった語だけを出し、誤答は source（教材全体など）から選ぶ。苦手な語が1〜3語でも4択にできる。 */
-export function makeFocusedQuiz(words, source, seedKey, direction, { distinctPrompts = false } = {}) {
+export function makeFocusedQuiz(words, source, seedKey, direction, options = {}) {
   const random = seededRandom(seedKey);
   const items = shuffle(words, random).map((word) => ({
-    word, answer: answerOf(word, direction), choices: choicesFor(word, direction, source, random, { distinctPrompts }),
+    word, answer: answerOf(word, direction), choices: pickChoices(word, direction, source, random, options),
   }));
   return { seedKey, direction, items };
 }

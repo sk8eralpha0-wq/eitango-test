@@ -1,7 +1,7 @@
 // 単語カードのあとの「4択で即チェック」。画面から切り離した状態機械。
 // まちがえた語は答えを見せたあと列の最後にもう一度入り、全部正解するまで続く。
 // 採点は正解の選択肢との完全一致だけ（部分一致では採点しない）。
-import { choicesFor } from './quiz.js';
+import { pickChoices } from './quiz.js';
 import { seededRandom } from './random.js';
 import { answerOf, canMakeQuiz } from './normalize.js';
 
@@ -17,7 +17,7 @@ export class CardCheck {
    * @param {object[]} pool   選択肢を作る語（範囲全体）
    * @param {'en-ja'|'ja-en'} direction
    * @param {string} seedKey  選択肢の並びを決める種
-   * @param {{distinctPrompts?:boolean}} options  choicesFor に渡す
+   * @param {{distinctPrompts?:boolean, choiceLevel?:string, material?:object[]}} options  pickChoices に渡す
    */
   constructor(words, pool, direction, seedKey, options = {}) {
     this.options = options;
@@ -36,7 +36,7 @@ export class CardCheck {
   }
 
   #item(word) {
-    return { word, answer: answerOf(word, this.direction), choices: choicesFor(word, this.direction, this.pool, this.random, this.options) };
+    return { word, answer: answerOf(word, this.direction), choices: pickChoices(word, this.direction, this.pool, this.random, this.options) };
   }
 
   get current() { return this.queue[this.index]; }

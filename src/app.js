@@ -10,7 +10,8 @@ import { ProgressStore, packCards, unpackCards } from './core/progress.js';
 import { makeQuiz, makeFocusedQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
 import { WordbookSession } from './core/wordbook.js';
 import { paginateWords, pairColumns, balanceLastPage } from './core/print.js';
-import { PUBLIC_URL, unpackIds, decodeShare, encodeShare, shareBase, sharedDataset } from './core/share.js';
+import { CHOICE_LEVELS, DEFAULT_CHOICE_LEVEL, choiceLevelInfo } from './core/choices.js';
+import { PUBLIC_URL, unpackIds, decodeShare, encodeShare, shareBase, sharedChoiceLevel, sharedDataset } from './core/share.js';
 import { qrSvg } from './core/qr.js';
 import { esc, nl } from './ui/html.js';
 import { tx, fitWords } from './ui/wrap.js';
@@ -40,6 +41,7 @@ const state = {
   requested: 10, // number | 'all'
   testNumber: DEFAULT_TEST_NUMBER,
   pronunciation: false,
+  choiceLevel: DEFAULT_CHOICE_LEVEL, // 4択の難易度 easy | normal | hard
   printOutput: 'both', // questions | both | answers
   printHint: 'none', // none | wordbank
   run: null, // テストの進行
@@ -55,6 +57,8 @@ const isStudent = () => state.linked || state.mode === 'student';
 const testNo = () => normalizeTestNumber(state.mode === 'student' && !state.linked ? state.practiceNumber : state.testNumber);
 const label = () => rangeLabel(state.scope, state.sections);
 const info = () => datasetInfo(state.dataset);
+/** 4択の作り方。誤答の選び方は教材と難易度で決まる。 */
+const quizOptions = () => ({ distinctPrompts: info().distinctPrompts, choiceLevel: state.choiceLevel, material: state.words });
 const weakWords = () => weak.list(state.dataset, state.words);
 const showPron = () => state.pronunciation && hasPronunciation(state.dataset);
 const dirLabel = (d = state.direction) => (d === 'en-ja' ? '英語 → 日本語' : '日本語 → 英語');
@@ -93,13 +97,13 @@ function saveProgress() {
   } else if (state.screen === 'result' && run.origin.type === 'test' && !run.origin.retry) progress.remove(run.id);
 }
 
-/** いま選んでいる範囲の続き。リンクのテストは、問題まで同じものだけ。 */
+/** いま選んでいる範囲・難易度の続き。リンクのテストは、問題まで同じものだけ。 */
 function resumable() {
   if (!pool().length) return {};
   const id = cardsId();
   return {
     cards: progress.get(id),
-    test: state.linked ? progress.get(`test|${shareHash()}`) : progress.latest((e) => e.kind === 'test' && e.cards === id),
+    test: state.linked ? progress.get(`test|${shareHash()}`) : progress.latest((e) => e.kind === 'test' && e.cards === id && sharedChoiceLevel(e.hash) === state.choiceLevel),
   };
 }
 
@@ -133,7 +137,7 @@ async function resume(entry) {
   }
   const n = count();
   const key = testKey(state.scope, state.direction, n, testNumber);
-  const quiz = makeQuiz(pool(), n, key, state.direction, info());
+  const quiz = makeQuiz(pool(), n, key, state.direction, quizOptions());
   newRun(quiz.items, key, { type: 'test', direction: state.direction }, testNumber);
   const { run } = state;
   entry.choices.slice(0, n - 1).forEach((choice, i) => { Object.assign(run.results[i], { choice, correct: isCorrectChoice(choice, run.results[i].item) }); });
@@ -215,7 +219,7 @@ function startTest() {
   if (state.mode === 'student' && !state.linked) state.practiceNumber = newTestNumber();
   const n = count();
   const key = testKey(state.scope, state.direction, n, testNo());
-  newRun(makeQuiz(words, n, key, state.direction, info()).items, key, { type: 'test', direction: state.direction });
+  newRun(makeQuiz(words, n, key, state.direction, quizOptions()).items, key, { type: 'test', direction: state.direction });
   render({ focusMain: true });
 }
 
@@ -223,7 +227,7 @@ function startWordbookTest() {
   const studied = state.wordbook.session.studied;
   if (!canMakeQuiz(studied, state.direction)) return;
   const key = wordbookKey(state.dataset, state.direction, testNo(), studied);
-  newRun(makeQuiz(studied, studied.length, key, state.direction, info()).items, key, { type: 'wordbook', direction: state.direction, size: studied.length });
+  newRun(makeQuiz(studied, studied.length, key, state.direction, quizOptions()).items, key, { type: 'wordbook', direction: state.direction, size: studied.length });
   render({ focusMain: true });
 }
 
@@ -244,7 +248,7 @@ function startWeakTest() {
   if (!words.length) return;
   const key = `weak|${state.dataset}|${state.direction}|${newTestNumber()}`;
   state.wordbook = null;
-  newRun(makeFocusedQuiz(words, state.words, key, state.direction, info()).items, key, { type: 'weak', direction: state.direction });
+  newRun(makeFocusedQuiz(words, state.words, key, state.direction, quizOptions()).items, key, { type: 'weak', direction: state.direction });
   render({ focusMain: true });
 }
 
@@ -323,7 +327,7 @@ function startAnother() {
   const number = newTestNumber();
   const n = count();
   const key = testKey(state.scope, state.direction, n, number);
-  newRun(makeQuiz(words, n, key, state.direction, info()).items, key, { type: 'test', direction: state.direction }, number);
+  newRun(makeQuiz(words, n, key, state.direction, quizOptions()).items, key, { type: 'test', direction: state.direction }, number);
   render({ focusMain: true });
 }
 
@@ -338,6 +342,7 @@ function resultMessage() {
       `教材：${info().label}`,
       `範囲：${type === 'weak' ? '苦手な語' : type === 'wordbook' ? `${label()}（カードで見た${run.origin.size}語）` : label()}`,
       `向き：${dirLabel(direction)}`,
+      `4択の難易度：${choiceLevelInfo(state.choiceLevel).label}`,
       ...(type === 'test' ? [`テスト番号：${run.number}`] : []),
     ],
     results: run.results,
@@ -378,7 +383,7 @@ function openTestPreview() {
   const n = count();
   const key = testKey(state.scope, state.direction, n, testNo());
   // 印刷では選択肢を使わないので、出題順だけを作る（1語でも印刷できる）。
-  const items = makeQuiz(words, n, key, state.direction, info()).items;
+  const items = makeQuiz(words, n, key, state.direction, quizOptions()).items;
   state.preview = { items, bank: wordBank(items, key) };
   state.screen = 'testPreview';
   render({ focusMain: true });
@@ -519,7 +524,12 @@ function renderSetup() {
   const student = state.mode === 'student';
   const pronSwitch = `<label class="switch-row"><input type="checkbox" role="switch" data-input="pronunciation" data-key="pronunciation" ${showPron() ? 'checked' : ''} ${hasPronunciation(state.dataset) ? '' : 'disabled'}>
       <span><b>カタカナ発音を表示</b><small>${hasPronunciation(state.dataset) ? '英→日では問題の英単語に、日→英では答えたあとに表示します。単語カードは常に表示します。' : 'この教材には発音データがありません。'}</small></span></label>`;
-  const options = student ? `<p class="field-title">4択テストの問題数</p>${renderCountButtons()}${pronSwitch}` : `
+  const levelPicker = `<div class="opt-row choice-level"><span class="field-title" id="cl-label">4択の難易度</span>
+      <div class="segmented" role="group" aria-labelledby="cl-label" aria-describedby="cl-note">
+        ${CHOICE_LEVELS.map((l) => btn('choice-level', l.label, { value: l.id, key: `cl-${l.id}`, pressed: state.choiceLevel === l.id })).join('')}
+      </div>
+      <p class="note" id="cl-note">${choiceLevelInfo(state.choiceLevel).note}${student ? '' : '印刷する問題は変わりません。'}</p></div>`;
+  const options = student ? `<p class="field-title">4択テストの問題数</p>${renderCountButtons()}${levelPicker}${pronSwitch}` : `
     ${renderCountButtons()}
     <div class="field-row">
       <label class="field"><span>問題数を入力</span><span class="with-unit"><input type="number" inputmode="numeric" min="1" value="${count() || ''}" data-input="requested" data-key="requested" aria-describedby="count-note"><b>問</b></span></label>
@@ -527,6 +537,7 @@ function renderSetup() {
     </div>
     <p class="note" id="count-note">単語カードと範囲表・練習プリントは、問題数にかかわらず範囲の全語を使います。</p>
     <p class="note" id="number-note">同じ条件と番号なら、紙でも画面でも同じ問題になります。別の問題にしたいときは「新しい番号」を押します。</p>
+    ${levelPicker}
 ${pronSwitch}`;
 
   return `<div class="shell setup${student ? ' is-student' : ''}">
@@ -542,7 +553,7 @@ ${pronSwitch}`;
       <div class="steps">
         ${step(1, '教材', '使う単語集', datasets)}
         ${step(2, '範囲', `${unit}か、通し番号で選びます`, range)}
-        ${step(3, '出題の形', student ? '向き・問題数' : '向き・問題数・テスト番号', direction + options)}
+        ${step(3, '出題の形', student ? '向き・問題数・難易度' : '向き・問題数・テスト番号・難易度', direction + options)}
         ${student ? clearBox() : ''}
       </div>
       ${renderSummary()}
@@ -645,7 +656,8 @@ function renderLinked() {
   return `<div class="shell linked">
     <section class="card linked-card" aria-labelledby="linked-title">
       <h1 id="linked-title">今回の範囲</h1>
-      ${conditionList()}</dl>
+      ${conditionList()}
+        <div><dt>4択の難易度</dt><dd>${choiceLevelInfo(state.choiceLevel).label}</dd></div></dl>
       ${startButtons()}
       <p class="note">${weakWords().length ? '苦手な語は、4択で正解すると減ります。' : 'まず単語カードで覚えて、4択テストで確かめましょう。'}</p>
     </section>
@@ -669,7 +681,8 @@ function renderShare() {
       <div class="share-qr">${qrSvg(url, 'この範囲を開くQRコード')}</div>
       <section class="card share-side" aria-label="配る内容">
         ${conditionList()}
-          <div><dt>問題</dt><dd>${count()}問・テスト番号 ${esc(testNo())}</dd></div></dl>
+          <div><dt>問題</dt><dd>${count()}問・テスト番号 ${esc(testNo())}</dd></div>
+          <div><dt>4択の難易度</dt><dd>${choiceLevelInfo(state.choiceLevel).label}</dd></div></dl>
         <p class="note">4択テストは、同じ条件で印刷した用紙と同じ問題になります。</p>
         <label class="field"><span>リンク</span><input type="text" readonly value="${esc(url)}" data-key="share-url" id="share-url"></label>
         <div class="share-actions">
@@ -954,7 +967,7 @@ function startCheck() {
   const source = wb.weak ? state.words : s.words;
   if (!canCheck(source, state.direction)) return false;
   wb.checkCount = (wb.checkCount ?? 0) + 1;
-  wb.check = new CardCheck(s.round, source, state.direction, `${state.dataset}|${state.direction}|${testNo()}|check|${s.round.map((w) => w.no).join(',')}|${wb.checkCount}`, info());
+  wb.check = new CardCheck(s.round, source, state.direction, `${state.dataset}|${state.direction}|${testNo()}|check|${s.round.map((w) => w.no).join(',')}|${wb.checkCount}`, quizOptions());
   return true;
 }
 
@@ -1422,6 +1435,7 @@ const actions = {
     state.scope.sections = all ? state.scope.sections.filter((id) => !ids.includes(id)) : sortedUnique([...state.scope.sections, ...ids]);
   },
   direction: (v) => { state.direction = v; },
+  'choice-level': (v) => { state.choiceLevel = v; },
   count: (v) => { state.requested = v === 'all' ? 'all' : Number(v); },
   'new-number': () => { state.testNumber = newTestNumber(); },
   'print-output': (v) => { state.printOutput = v; },
@@ -1572,7 +1586,7 @@ function registerWebMcp() {
     const plan = planFromInput(input, words);
     Object.assign(state, {
       dataset, words, sections: sectionsOf(words), scope: plan.scope, direction: plan.direction,
-      requested: plan.requested, testNumber: plan.testNumber, pronunciation: plan.pronunciation, wordbook: null, linked: false, mode: 'teacher',
+      requested: plan.requested, testNumber: plan.testNumber, pronunciation: plan.pronunciation, choiceLevel: DEFAULT_CHOICE_LEVEL, wordbook: null, linked: false, mode: 'teacher',
     });
     startTest();
     return { status: 'started', questions: state.run.items.length, direction: plan.direction, test_number: plan.testNumber };
