@@ -1230,8 +1230,9 @@ function listSheetHtml(columns, page, pageCount) {
       <thead><tr><th scope="col">No.</th><th scope="col">英単語${pron ? '・発音' : ''}</th><th scope="col">日本語の意味</th></tr></thead>
       <tbody>${words.map((w) => `<tr><td class="no"><span>□</span>${w.no}</td><td><strong>${nl(w.english)}</strong>${pron && w.pronunciation ? `<small>${esc(w.pronunciation)}</small>` : ''}</td><td>${nl(w.japanese)}</td></tr>`).join('')}</tbody>
     </table>`;
+  const qr = printQr();
   return `<article class="wb-sheet wb-sheet-list has-qr">
-    ${printQr()}
+    ${qr}
     <header class="pr-header">
       <div class="pr-title">
         <h2>英単語テスト 範囲表</h2>
@@ -1239,7 +1240,7 @@ function listSheetHtml(columns, page, pageCount) {
       </div>
       <p class="pr-name">名前<i></i></p>
     </header>
-    <p class="rl-note">テストに出る単語の一覧です（左の段 → 右の段の順）。覚えた単語の□に印を付けましょう。</p>
+    <p class="rl-note">テストに出る単語の一覧です（左の段 → 右の段の順）。覚えた単語の□に印を付けましょう。${qr ? '<b>スマホで練習 →</b>' : ''}</p>
     <div class="rl-cols">${columns.map(table).join('')}</div>
     <footer class="wb-sheet-footer">${page + 1} / ${pageCount} ページ</footer>
   </article>`;

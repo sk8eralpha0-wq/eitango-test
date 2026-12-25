@@ -415,6 +415,13 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .pt-answers-sheet .pr-qr span { display: none; }
 .has-qr > .pr-header { margin-right: 15mm; gap: 3mm; }
 .has-qr > .pr-header .pr-name i { width: 36mm; }
+/* 範囲表は説明の行の横まで使って大きく載せる */
+.wb-sheet-list .pr-qr, .wb-sheet-list .pr-qr svg { width: 20mm; height: 20mm; }
+.wb-sheet-list .pr-qr span { display: none; }
+.wb-sheet-list > .pr-header, .wb-sheet-list > .rl-note { margin-right: 21mm; }
+.wb-sheet-list > .pr-header .pr-name i { width: 32mm; }
+.wb-sheet-list > .rl-note { display: flex; justify-content: space-between; align-items: baseline; }
+.wb-sheet-list > .rl-note b { font-size: 9pt; line-height: 1; white-space: nowrap; }
 .pr-steps { display: flex; gap: 5mm; list-style: none; margin: 2mm 0; padding: 0; font-size: 8pt; }
 .pr-steps b { margin-right: 1mm; }
 .pr-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
