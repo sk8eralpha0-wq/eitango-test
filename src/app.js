@@ -9,7 +9,7 @@ import { resultText } from './core/result.js';
 import { ProgressStore, packCards, unpackCards } from './core/progress.js';
 import { makeQuiz, makeFocusedQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
 import { WordbookSession } from './core/wordbook.js';
-import { paginateWords, pairColumns, balanceLastPage, paginateTest, pairSheets } from './core/print.js';
+import { paginateWords, pairColumns, balanceLastPage, paginateTest, pairSheets, faceSheets } from './core/print.js';
 import { makeB4Pdf } from './ui/sheet-pdf.js';
 import { CHOICE_LEVELS, DEFAULT_CHOICE_LEVEL, choiceLevelInfo } from './core/choices.js';
 import { PUBLIC_URL, unpackIds, decodeShare, encodeShare, shareBase, sharedChoiceLevel, sharedDataset } from './core/share.js';
@@ -414,7 +414,10 @@ function b4Sheets() {
   if (state.screen === 'testPreview') {
     const pv = state.preview;
     const key = `${state.printOutput}|${state.printHint}`;
-    if (pv.b4?.key !== key) pv.b4 = { key, sheets: pairSheets(testPages(pv.items, pv.bank)) }; // 実測は設定が変わったときだけ
+    if (pv.b4?.key !== key) { // 実測は設定が変わったときだけ
+      const pages = testPages(pv.items, pv.bank);
+      pv.b4 = { key, sheets: state.printOutput === 'both' ? faceSheets(...pages) : pairSheets(pages) };
+    }
     return pv.b4.sheets;
   }
   const wb = state.wordbook;
@@ -913,7 +916,7 @@ function renderTestPreview() {
     <h1 class="page-title">テスト用紙の確認 <small>${esc(info().label)}・${esc(label())}・${pv.items.length}問・テスト番号 ${esc(testNo())}</small></h1>
     ${renderPrintOptions()}
     ${paperOptions()}
-    <p class="note">${b4 ? `問題と解答は、別のB4に分かれます。1ページだけの用紙は、左右に同じものを並べます（半分に切ると2人分）。全${sheets.length}枚${sheets.length > B4_SAMPLES ? `のうち、見本は${B4_SAMPLES}枚目まで` : ''}です。` : 'A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。問題が多いときは、印刷で自動的にページが分かれます。'}</p>
+    <p class="note">${b4 ? `${state.printOutput === 'both' ? '左に問題、右にその解答を並べます。' : '1ページだけのときは、左右に同じ用紙を並べます（半分に切ると2人分）。'}全${sheets.length}枚${sheets.length > B4_SAMPLES ? `のうち、見本は${B4_SAMPLES}枚目まで` : ''}です。` : 'A4縦・倍率100%で印刷してください。ブラウザーのヘッダーとフッターはオフにします。問題が多いときは、印刷で自動的にページが分かれます。'}</p>
     <div class="sheet-scroll" tabindex="0" role="region" aria-label="用紙の見本（横にスクロールできます）">
       ${papers.join('')}
     </div>
@@ -1514,29 +1517,38 @@ const testSheets = (items, bank) => testParts(items, bank).map((part) => `
       ${bankHtml(part.bank)}
     </div>`);
 
-/** B4用に、問題用紙・解答用紙をA4の1ページずつに分ける。行の高さは実測する。 */
+/**
+ * B4用に、問題用紙・解答用紙をA4の1ページずつに分ける。行の高さは実測する。
+ * 両方を出すときは、左右に並べて見比べられるように、同じページに同じ問題を載せる（高いほうの行に合わせて分ける）。
+ */
 function testPages(items, bank) {
   const box = document.getElementById('measure');
-  return testParts(items, bank).map((part) => {
+  const measured = testParts(items, bank).map((part) => {
     const cols = (columns) => `<div class="pt-cols">${columns.map((rows) => `<ol class="${part.listCls}">${rows.join('')}</ol>`).join('')}</div>`;
     const page = (head, body) => `<div class="pt-sheet${part.cls}">${head}${body}</div>`;
     box.innerHTML = page(part.head, cols([part.rows]) + bankHtml(part.bank));
     const top = box.getBoundingClientRect().top;
     const full = (271 - 3) * (box.getBoundingClientRect().width / 182); // 印刷領域の高さから、丸めの余裕を引く
     const head = box.querySelector('.pt-cols').getBoundingClientRect().top - top;
-    const heights = new Map([...box.querySelectorAll('.pt-table > li')].map((li, i) => [part.rows[i], li.getBoundingClientRect().height - 1]));
+    const heights = [...box.querySelectorAll('.pt-table > li')].map((li) => li.getBoundingClientRect().height - 1);
     const aside = box.querySelector('.pt-bank');
     const gap = aside ? parseFloat(getComputedStyle(aside).marginTop) : 0;
     const bankTop = aside?.getBoundingClientRect().top;
     const bankSpace = aside ? aside.getBoundingClientRect().bottom - aside.querySelector('ul').getBoundingClientRect().bottom : 0;
     const bankRows = [...box.querySelectorAll('.pt-bank li')].map((li, i) => ({ html: part.bank[i], top: li.offsetTop, bottom: li.getBoundingClientRect().bottom - bankTop + bankSpace }));
     box.innerHTML = '';
+    return { part, cols, page, full, head, heights, gap, bankRows };
+  });
+  const full = Math.min(...measured.map((m) => m.full));
+  const head = Math.max(...measured.map((m) => m.head));
+  const heightOf = (i) => Math.max(...measured.map((m) => m.heights[i]));
+  const availableOf = (i) => (i ? full : full - head);
+  const pages = paginateTest(items.map((_, i) => i), heightOf, availableOf);
 
-    const availableOf = (i) => (i ? full : full - head);
-    const pages = paginateTest(part.rows, (row) => heights.get(row), availableOf);
-    const bodies = pages.map(cols);
+  return measured.map(({ part, cols, page, gap, bankRows }) => {
+    const bodies = pages.map((columns) => cols(columns.map((column) => column.map((i) => part.rows[i]))));
     if (bankRows.length) {
-      const used = Math.max(...pages.at(-1).map((column) => column.reduce((h, row) => h + heights.get(row), 1)));
+      const used = Math.max(...pages.at(-1).map((column) => column.reduce((h, i) => h + heightOf(i), 1)));
       if (used + gap + bankRows.at(-1).bottom <= availableOf(pages.length - 1)) bodies[bodies.length - 1] += bankHtml(part.bank);
       else {
         // 入りきらない語群は次のページへ。1ページより長いときは、行の切れ目で分ける

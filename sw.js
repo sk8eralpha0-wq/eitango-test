@@ -3,7 +3,7 @@
  * - ネットにつながるときは、いつも新しいファイルを取りに行き、取れたものを保存する
  * - つながらないときだけ、保存しておいたファイルを使う（一度開いた教材も使える）
  * ファイルを足したら PRECACHE にも足し、CACHE の数字を1つ上げる */
-const CACHE = 'eitango-24';
+const CACHE = 'eitango-25';
 const PRECACHE = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'src/app.js', 'src/ui/html.js', 'src/ui/feedback.js', 'src/ui/wrap.js', 'src/ui/sheet-pdf.js', 'src/core/pdf.js', 'src/core/check.js', 'src/core/choices.js', 'src/core/share.js', 'src/core/qr.js', 'src/core/weak.js', 'src/core/progress.js', 'src/core/result.js',

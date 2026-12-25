@@ -92,10 +92,15 @@ export function halfPosition(side) {
 }
 
 /**
- * A4の用紙を2枚ずつB4に組む。groups は、同じ紙に混ぜない用紙のまとまり（問題と解答など）。
+ * A4の用紙を2枚ずつB4に組む。groups は、同じ紙に混ぜない用紙のまとまり。
  * 1枚だけのまとまりは、左右に同じ用紙を並べる（切って2人分にできる）。奇数枚の最後は右が空く。
  */
 export function pairSheets(groups) {
   return groups.flatMap((pages) => (pages.length === 1 ? [[pages[0], pages[0]]]
     : pairColumns(pages).map(([left, right = null]) => [left, right])));
+}
+
+/** 左に問題、右に同じページの解答を並べる。語群だけのページなど、相手がないときは空ける。 */
+export function faceSheets(left, right) {
+  return Array.from({ length: Math.max(left.length, right.length) }, (_, i) => [left[i] ?? null, right[i] ?? null]);
 }
