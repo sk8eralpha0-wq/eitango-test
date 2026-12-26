@@ -52,7 +52,7 @@ export class ProgressStore {
 
 /**
  * カードの進み具合を記録用にする。まだ何もしていない、または全部終わったときは null。
- * done は、今の5語を4択まで終えたか。終えていれば次の5語から再開する。
+ * done は、今の組を4択まで終えたか。終えていれば次の組から再開する。1回の語数も、続きの位置の一部として残す。
  */
 export function packCards(session, done) {
   const last = done && session.isLastBatch;
@@ -60,14 +60,16 @@ export function packCards(session, done) {
   const visited = done ? [] : session.visited;
   if (last || (!batchStart && !visited.length)) return null;
   const nos = (status) => session.words.filter((w) => session.marks[w.no] === status).map((w) => w.no);
-  return { batchStart, visited, known: packIds(nos('known')), review: packIds(nos('review')) };
+  return { batchStart, size: session.batchSize, visited, known: packIds(nos('known')), review: packIds(nos('review')) };
 }
 
 /** 記録からカードを戻す。範囲に合わない値は使わない。 */
 export function unpackCards(session, saved) {
   const nos = session.words.map((w) => w.no);
   const start = Number(saved.batchStart);
-  if (!Number.isInteger(start) || start < 0 || start >= nos.length || start % BATCH_SIZE) return false;
+  if (!Number.isInteger(start) || start < 0 || start >= nos.length) return false;
+  // 語数の記録がないのは、5語ずつに決まっていたころの記録
+  session.batchSize = Number.isInteger(saved.size) && saved.size > 0 ? Math.min(saved.size, nos.length) : BATCH_SIZE;
   const marks = {};
   for (const status of ['known', 'review']) for (const no of unpackIds(saved[status], nos)) marks[no] = status;
   session.restore({ batchStart: start, marks, visited: Array.isArray(saved.visited) ? saved.visited : [] });

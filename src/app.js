@@ -8,7 +8,7 @@ import { WeakWords } from './core/weak.js';
 import { resultText } from './core/result.js';
 import { ProgressStore, packCards, unpackCards } from './core/progress.js';
 import { makeQuiz, makeFocusedQuiz, testKey, wordbookKey, isCorrectChoice, retryItems, wordBank, normalizeTestNumber, newTestNumber, DEFAULT_TEST_NUMBER } from './core/quiz.js';
-import { WordbookSession } from './core/wordbook.js';
+import { WordbookSession, BATCH_SIZE, ALL_LIMIT, batchChoices, resolveBatchSize } from './core/wordbook.js';
 import { paginateWords, pairColumns, balanceLastPage, paginateTest, pairSheets, faceSheets } from './core/print.js';
 import { makeB4Pdf } from './ui/sheet-pdf.js';
 import { CHOICE_LEVELS, DEFAULT_CHOICE_LEVEL, choiceLevelInfo } from './core/choices.js';
@@ -48,6 +48,7 @@ const state = {
   paper: 'A4', // 印刷する用紙。A4 | B4（A4を2枚ずつ並べたPDF）
   pdf: null, // 作ったB4のPDF { working, done, total, blob, url, name, error }
   run: null, // テストの進行
+  cardSize: BATCH_SIZE, // 単語カードで1回に覚える語数 number | 'all'（開いている間だけ）
   wordbook: null, // { session, preview, mode, page, pages, pagesReady }
   preview: null, // テスト用紙の確認画面 { items, bank }
   message: '',
@@ -238,9 +239,10 @@ function startWordbookTest() {
 function openWeakCards() {
   const words = weakWords();
   if (!words.length) return;
+  const guide = ['setup', 'linked'].includes(state.screen) ? 'start' : null; // カードの続きで開くときは説明を省く
   state.run = null;
   lastSpoken = '';
-  state.wordbook = { session: new WordbookSession(words), preview: false, mode: 'list', page: 0, pages: null, weak: true };
+  state.wordbook = { session: new WordbookSession(words, resolveBatchSize(state.cardSize, words.length)), guide, preview: false, mode: 'list', page: 0, pages: null, weak: true };
   state.screen = 'wordbook';
   render({ focusMain: true });
 }
@@ -370,11 +372,13 @@ function openWordbook(preview = false, saved = null) {
   const words = pool();
   if (!words.length) return;
   lastSpoken = '';
-  const session = new WordbookSession(words);
-  state.wordbook = { session, id: cardsId(), hash: shareHash(), preview, fromSetup: preview, mode: 'list', page: 0, pages: null };
+  const session = new WordbookSession(words, resolveBatchSize(state.cardSize, words.length));
+  state.wordbook = { session, guide: preview || saved ? null : 'start', // 新しく始めるときは、語数と使い方の画面から
+    id: cardsId(), hash: shareHash(), preview, fromSetup: preview, mode: 'list', page: 0, pages: null };
   if (saved && unpackCards(session, saved)) {
+    state.cardSize = session.batchSize;
     Object.assign(state.wordbook, { totalScore: saved.score, bestCombo: saved.combo });
-    if (session.complete) startCheck(); // 5語を見終えて4択の途中だったときは、4択のはじめから
+    if (session.complete) startCheck(); // 組を見終えて4択の途中だったときは、4択のはじめから
   }
   state.screen = 'wordbook';
   render({ focusMain: true });
@@ -693,7 +697,7 @@ function startButtons() {
   const go = resumable();
   const cards = go.cards
     ? `${btn('resume', `カードの続き<small>${resumeText(go.cards)}</small>`, { value: go.cards.id, key: 'resume-cards', cls: 'primary big' })}${btn('open-wordbook', 'カードを最初から', { cls: 'link' })}`
-    : btn('open-wordbook', `単語カード<small>${words.length ? `${words.length}語を5語ずつ` : '5語ずつ覚える'}</small>`, { cls: 'primary big', disabled: !words.length });
+    : btn('open-wordbook', `単語カード<small>${words.length ? `${words.length}語を少しずつ覚える` : '少しずつ覚える'}</small>`, { cls: 'primary big', disabled: !words.length });
   const test = go.test
     ? `${btn('resume', `4択の続き<small>${resumeText(go.test)}</small>`, { value: go.test.id, key: 'resume-test', cls: 'secondary big' })}${btn('start-test', '4択を最初から', { cls: 'link' })}`
     : btn('start-test', `4択テスト<small>${words.length ? `${count()}問` : '覚えたか確かめる'}</small>`, { cls: 'secondary big', disabled: !canQuiz });
@@ -1042,7 +1046,7 @@ function autoSpeak() {
     return;
   }
   const wb = state.wordbook;
-  if (!cardPrefs.autoVoice || !wb || wb.preview) return;
+  if (!cardPrefs.autoVoice || !wb || wb.preview || wb.guide) return;
   const dir = state.direction;
   let key = '';
   let text = '';
@@ -1060,7 +1064,7 @@ function autoSpeak() {
   if (!key) lastSpoken = '';
 }
 
-/** 5語（または復習の語）を見終わったら、4択の即チェックを始める。選択肢を作れない範囲ではしない。 */
+/** 今の組（または復習の語）を見終わったら、4択の即チェックを始める。選択肢を作れない範囲ではしない。 */
 function startCheck() {
   const wb = state.wordbook;
   const s = wb.session;
@@ -1146,11 +1150,81 @@ function prefButtons(card = false) {
   </div>`;
 }
 
-function cardTop(center) {
+/** 今どこにいるか（カード → 4択 → 結果）。 */
+function stages(now) {
+  const wb = state.wordbook;
+  const names = canCheck(wb.weak ? state.words : wb.session.words, state.direction) ? ['カード', '4択', '結果'] : ['カード', '結果'];
+  return `<ol class="fc-stages" aria-label="進み方">${names.map((name) => `<li${name === now ? ' class="is-now" aria-current="step"' : ''}>${name}</li>`).join('')}</ol>`;
+}
+
+/** 組の中の進み具合。語数が多いときは1本のバーにする。 */
+const roundDots = (items, done) => (items.length > 10
+  ? `<div class="fc-bar" aria-hidden="true"><span style="width:${Math.round((done / items.length) * 100)}%"></span></div>`
+  : `<ol class="fc-dots" aria-hidden="true">${items.map((cls) => `<li class="${cls}"></li>`).join('')}</ol>`);
+
+/** 1回に覚える語数を選ぶボタン。 */
+function sizePicker() {
+  const s = state.wordbook.session;
+  const total = s.words.length;
+  const choices = batchChoices(total);
+  const from = s.complete || s.reviewWords ? s.batchEnd : s.batchStart;
+  const rest = total - from;
+  const times = Math.ceil(rest / s.batchSize);
+  const lead = from ? `残り${rest}語` : `${total}語`;
+  const text = times > 1 ? `${lead}を${s.batchSize}語ずつ、${times}回に分けて覚えます。` : `${lead}を1回で覚えます。`;
+  if (choices.length < 2) return `<p class="cg-plan">${text}</p>`;
+  return `<h2 id="cg-size">1回に覚える数</h2>
+    <div class="cg-sizes" role="group" aria-labelledby="cg-size" aria-describedby="cg-plan">
+      ${choices.map((c) => {
+        const n = resolveBatchSize(c, total);
+        return btn('card-size', c === 'all' ? 'すべて' : `${n}<small>語</small>`, { value: c, key: `size-${c}`, pressed: s.batchSize === n, disabled: !s.canUseSize(n) });
+      }).join('')}
+    </div>
+    <p class="cg-plan" id="cg-plan" role="status">${text}</p>
+    ${!s.complete && !s.reviewWords && s.visited.length ? `<p class="note">もう${s.visited.length}語見たので、それより多い数を選べます。</p>` : ''}
+    ${total > ALL_LIMIT ? `<p class="note">「すべて」は、範囲が${ALL_LIMIT}語までのときに選べます。</p>` : ''}`;
+}
+
+/** 語数を選び、進み方を読んでから始める画面。カードの途中でも「使い方」から開ける。 */
+function renderCardGuide() {
+  const wb = state.wordbook;
+  const s = wb.session;
+  const start = wb.guide === 'start';
+  const enJa = state.direction === 'en-ja';
+  const checks = canCheck(wb.weak ? state.words : s.words, state.direction);
+  const voice = hasEnglishVoice() && cardPrefs.autoVoice;
+  const n = Math.min(s.batchSize, s.words.length);
+  const look = cardPrefs.meaning
+    ? `${enJa ? '英単語と意味' : '意味と英単語'}が並んで出ます。`
+    : `${enJa ? '英単語' : '意味'}を見て${enJa ? '意味' : '英単語'}を思い出し、カードをタップして答えを見ます。`;
+  const steps = [
+    ['カードを見て覚える', `${look}${voice ? '発音も流れるので、' : ''}声に出して読みましょう。`],
+    ['ボタンを押して次のカードへ', `<span class="cg-keys"><span class="is-ng"><b>✕ もう一度</b>まだ自信がない<small>左へ払っても同じ</small></span><span class="is-ok"><b>○ 覚えた</b>もう分かる<small>右へ払っても同じ</small></span></span>`],
+    checks ? [`${n}語見たら、4択で確かめる`, 'どちらのボタンを押した単語も、全部出ます。まちがえた単語は、正解するまでもう一度出ます。']
+      : [`${n}語見たら、結果を見る`, '「もう一度」にした単語だけを復習できます。'],
+    ...(wb.weak || n >= s.words.length ? [] : [['次の単語へ進む', '途中でやめても、次に開いたときに続きから始められます。']]),
+  ];
+  return `<div class="shell fc cg">
+    <div class="fc-top">
+      ${start ? btn('home', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: 'aria-label="やめて最初の画面に戻る"' }) : '<span></span>'}
+      <h1 class="cg-title">${start ? '単語カードで覚える' : '単語カードの使い方'}</h1><span></span>
+    </div>
+    <p class="cg-range">${wb.weak ? `苦手な語・${s.words.length}語` : `${esc(info().label)}<br>${esc(label())}・${s.words.length}語`}<br>${dirLabel()}</p>
+    <section class="cg-box">${sizePicker()}</section>
+    <section class="cg-box" aria-labelledby="cg-how"><h2 id="cg-how">進み方</h2>
+      <ol class="cg-steps">${steps.map(([title, body]) => `<li><b>${title}</b><div>${body}</div></li>`).join('')}</ol>
+    </section>
+    <div class="fc-bottom">${btn('guide-close', start ? 'カードを始める →' : s.complete ? '結果に戻る' : 'カードに戻る', { cls: 'primary big' })}</div>
+  </div>`;
+}
+
+/** help は右上のボタンの文字（語数と使い方の画面を開く）。 */
+function cardTop(center, help = '') {
   return `<div class="fc-top">
       ${btn('home', '<span aria-hidden="true">✕</span>', { cls: 'fc-icon', attrs: 'aria-label="やめて最初の画面に戻る"' })}
       <div class="fc-top-center">${center}</div>
-      ${isStudent() || state.wordbook.weak ? '<span></span>' : btn('wb-preview', '印刷', { cls: 'fc-icon fc-print', attrs: 'aria-label="範囲表・練習プリントを印刷"' })}
+      <div class="fc-top-right">${isStudent() || state.wordbook.weak ? '' : btn('wb-preview', '印刷', { cls: 'fc-icon fc-print', attrs: 'aria-label="範囲表・練習プリントを印刷"' })}
+      ${help ? btn('guide-open', help, { cls: 'fc-icon fc-print', disabled: !!state.wordbook.flash, attrs: `aria-label="${help}（1回に覚える数を変える・使い方を見る）"` }) : ''}</div>
     </div>`;
 }
 
@@ -1164,11 +1238,12 @@ function renderCheck() {
   const firstRound = check.index < check.size;
   const dots = check.queue.slice(0, check.size).map((q, i) => {
     const r = check.firstTry.get(q.word.no);
-    return `<li class="${i === check.index ? 'is-now ' : ''}${r === true ? 'is-ok' : r === false ? 'is-ng' : ''}"></li>`;
-  }).join('');
+    return `${i === check.index ? 'is-now ' : ''}${r === true ? 'is-ok' : r === false ? 'is-ng' : ''}`;
+  });
   const comboBadge = check.combo >= 2 ? `<p class="fc-combo" aria-live="polite"><b>${check.combo}</b> コンボ！</p>` : '';
   return `<div class="shell fc fc-check">
-    ${cardTop(`<span class="fc-count">${firstRound ? `チェック ${check.index + 1} / ${check.size}` : `もう一度 あと${check.remaining}問`}</span><ol class="fc-dots" aria-hidden="true">${dots}</ol>`)}
+    ${cardTop(`<span class="fc-count">${firstRound ? `チェック ${check.index + 1} / ${check.size}` : `もう一度 あと${check.remaining}問`}</span>${roundDots(dots, Math.min(check.index, check.size))}`)}
+    ${stages('4択')}
     <p class="fc-range"><span>覚えたか4択でチェック</span><span>得点 <b>${(wb.totalScore ?? 0) + check.score}</b></span></p>
     ${prefButtons()}
     <section class="fc-card fc-quiz${check.answered ? (check.correct ? ' is-flash is-ok' : ' is-flash is-ng') : ''}" aria-labelledby="chk-word">
@@ -1195,6 +1270,7 @@ function renderCheck() {
 function renderWordbook() {
   const wb = state.wordbook;
   if (wb.preview) return renderWordbookPreview();
+  if (wb.guide) return renderCardGuide();
   const s = wb.session;
   const dir = state.direction;
   const total = s.words.length;
@@ -1208,9 +1284,10 @@ function renderWordbook() {
     const check = wb.check;
     const perfect = check && check.missedNos.length === 0;
     return `<div class="shell fc fc-done">
-      ${cardTop(`<span class="fc-count">${s.batchStart + 1}〜${s.batchEnd}語目</span>`)}
+      ${cardTop(`<span class="fc-count">${s.batchStart + 1}〜${s.batchEnd}語目</span>`, s.isLastBatch ? '' : '語数')}
+      ${stages('結果')}
       <section class="fc-summary" aria-labelledby="wb-done">
-        <h1 id="wb-done">${wb.weak && s.isLastBatch && !weakCount ? '苦手な語がなくなりました！' : perfect ? '全問正解！' : s.isLastBatch ? '最後まで確認しました！' : 'この5語が終わりました'}</h1>
+        <h1 id="wb-done">${wb.weak && s.isLastBatch && !weakCount ? '苦手な語がなくなりました！' : perfect ? '全問正解！' : s.isLastBatch ? '最後まで確認しました！' : `この${s.batch.length}語が終わりました`}</h1>
         ${check ? `<div class="fc-result"><p><span>今回の得点</span><b>${check.score}</b></p><p><span>最大コンボ</span><b>${check.maxCombo}</b></p><p><span>合計</span><b>${wb.totalScore ?? 0}</b></p></div>` : ''}
         <div class="fc-score"><p class="is-ok"><b>${known}</b><span>覚えた</span></p><p class="is-ng"><b>${missed}</b><span>もう一度</span></p></div>
         <ul class="fc-list">${s.batch.map((w) => {
@@ -1226,7 +1303,7 @@ function renderWordbook() {
         ${s.isLastBatch
           ? (wb.weak ? btn('home', '最初の画面に戻る', { key: 'weak-home', cls: weakCount ? 'secondary big' : 'primary big' })
             : btn('wb-restart-all', `全${total}語を最初からやり直す`, { cls: weakCount ? 'secondary big' : 'primary big' }))
-          : btn('wb-next', `次の${Math.min(5, total - s.batchEnd)}語へ進む →`, { cls: 'primary big' })}
+          : btn('wb-next', `次の${Math.min(s.batchSize, total - s.batchEnd)}語へ進む →`, { cls: 'primary big' })}
         <div class="fc-split">
           ${wb.weak ? btn('weak-test', '苦手な語を4択で', { cls: 'secondary', disabled: !weakCount }) : btn('wb-test', `${s.batchEnd}語でテスト`, { cls: 'secondary', disabled: !canTest })}
           ${btn('wb-repeat', `この${s.batch.length}語をもう一度`, { cls: 'secondary' })}
@@ -1243,12 +1320,13 @@ function renderWordbook() {
   const dots = s.round.map((w, i) => {
     const done = s.visited.includes(w.no);
     const m = done ? s.marks[w.no] : null;
-    return `<li class="${i === s.index ? 'is-now ' : ''}${m === 'known' ? 'is-ok' : m === 'review' ? 'is-ng' : ''}"></li>`;
-  }).join('');
+    return `${i === s.index ? 'is-now ' : ''}${m === 'known' ? 'is-ok' : m === 'review' ? 'is-ng' : ''}`;
+  });
   const answer = dir === 'en-ja' ? word.japanese : word.english;
   const left = s.round.length - s.visited.length;
   return `<div class="shell fc">
-    ${cardTop(`<span class="fc-count">${s.reviewWords ? '復習 ' : ''}${s.index + 1} / ${s.round.length}</span><ol class="fc-dots" aria-hidden="true">${dots}</ol>`)}
+    ${cardTop(`<span class="fc-count">${s.reviewWords ? '復習 ' : ''}${s.index + 1} / ${s.round.length}</span>${roundDots(dots, s.visited.length)}`, '使い方')}
+    ${stages('カード')}
     <p class="fc-range"><span>${s.reviewWords ? '「もう一度」の語' : wb.weak ? '苦手な語' : `${s.batchStart + 1}〜${s.batchEnd}語目`}</span><span>得点 <b>${wb.totalScore ?? 0}</b>・覚えた ${s.knownCount} / ${total}</span></p>
     ${prefButtons(true)}
     <div class="fc-stack${left > 1 ? ' has-next' : ''}">
@@ -1271,12 +1349,12 @@ function renderWordbook() {
     </div>
     <div class="fc-bottom">
       <div class="fc-actions">
-        ${btn('wb-mark', '<b aria-hidden="true">✕</b><span>もう一度</span>', { value: 'review', key: 'mark-review', cls: 'fc-btn fc-ng', disabled: !!flash })}
+        ${btn('wb-mark', '<b aria-hidden="true">✕</b><span>もう一度</span><small>まだ自信がない</small>', { value: 'review', key: 'mark-review', cls: 'fc-btn fc-ng', disabled: !!flash })}
         ${s.revealed ? btn('wb-move', '<span aria-hidden="true">↶</span><small>1つ前</small>', { value: s.index - 1, key: 'wb-prev', cls: 'fc-btn fc-mid', disabled: s.index === 0 || !!flash, attrs: 'aria-label="1つ前のカード"' })
           : btn('wb-reveal', '<span>答え</span>', { cls: 'fc-btn fc-mid fc-flip', disabled: !!flash })}
-        ${btn('wb-mark', '<b aria-hidden="true">○</b><span>覚えた</span>', { value: 'known', key: 'mark-known', cls: 'fc-btn fc-ok', disabled: !!flash })}
+        ${btn('wb-mark', '<b aria-hidden="true">○</b><span>覚えた</span><small>もう分かる</small>', { value: 'known', key: 'mark-known', cls: 'fc-btn fc-ok', disabled: !!flash })}
       </div>
-      <p class="fc-help">← 左へ払う：もう一度　｜　右へ払う：覚えた →<span class="fc-kbd">キーボード：${cardPrefs.meaning ? '' : '<kbd>Space</kbd> 答え・'}<kbd>←</kbd> もう一度・<kbd>→</kbd> 覚えた</span></p>
+      <p class="fc-help">カードを左右に払っても選べます<span class="fc-kbd">キーボード：${cardPrefs.meaning ? '' : '<kbd>Space</kbd> 答え・'}<kbd>←</kbd> もう一度・<kbd>→</kbd> 覚えた</span></p>
     </div>
   </div>`;
 }
@@ -1639,6 +1717,13 @@ const actions = {
   // オフにしたときは、今のカードの意味もかくす
   'pref-meaning': () => { cardPrefs.meaning = !cardPrefs.meaning; if (!cardPrefs.meaning) state.wordbook.session.revealed = false; },
   'pref-sound': () => { cardPrefs.sound = !cardPrefs.sound; },
+  'card-size': (v) => {
+    const s = state.wordbook.session;
+    const wanted = v === 'all' ? 'all' : Number(v);
+    if (s.setBatchSize(resolveBatchSize(wanted, s.words.length))) state.cardSize = wanted;
+  },
+  'guide-open': () => { state.wordbook.guide = 'help'; stopSpeaking(); return { focusMain: true }; },
+  'guide-close': () => { state.wordbook.guide = null; return { focusMain: true }; },
   'wb-move': (v) => { state.wordbook.session.move(Number(v)); },
   'wb-next': () => { state.wordbook.check = null; state.wordbook.session.nextBatch(); return { focus: 'wb-reveal' }; },
   'wb-repeat': () => { state.wordbook.check = null; state.wordbook.session.repeatBatch(); return { focus: 'wb-reveal' }; },
@@ -1729,6 +1814,8 @@ document.addEventListener('keydown', (event) => {
     const n = '1234'.indexOf(event.key);
     if (!answered && n >= 0) { event.preventDefault(); answer(run.results[run.index].item.choices[n]); }
     else if (answered && event.key === 'Enter' && !event.target.matches?.('button')) { event.preventDefault(); next(); }
+  } else if (state.screen === 'wordbook' && state.wordbook.guide) {
+    // 使い方の画面では、カードのキー操作を受け付けない
   } else if (state.screen === 'wordbook' && !state.wordbook.preview && state.wordbook.check && !state.wordbook.check.complete) {
     const check = state.wordbook.check;
     const n = '1234'.indexOf(event.key);

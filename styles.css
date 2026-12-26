@@ -221,13 +221,13 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 
 /* 単語カード（スマホで片手で練習しやすい形） */
 .fc { max-width: 560px; display: flex; flex-direction: column; min-height: calc(100dvh - 61px); padding-top: 8px; }
-.fc-top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; }
+.fc-top { display: grid; grid-template-columns: minmax(44px, auto) 1fr minmax(44px, auto); align-items: center; gap: 8px; }
 .fc-icon { min-height: 44px; width: 44px; padding: 0; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--muted); font-size: 18px; display: grid; place-items: center; }
 .fc-print { font-size: 12px; font-weight: 800; }
-.fc-top-center { display: grid; justify-items: center; gap: 6px; }
+.fc-top-center { display: grid; min-width: 0; justify-items: center; gap: 6px; }
 .fc-count { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
-.fc-dots { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.fc-dots li { width: 28px; height: 6px; border-radius: 99px; background: #dfe4ef; }
+.fc-dots { display: flex; justify-content: center; width: 100%; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.fc-dots li { flex: 0 1 28px; height: 6px; border-radius: 99px; background: #dfe4ef; }
 .fc-dots li.is-now { background: var(--blue); }
 .fc-dots li.is-ok { background: var(--ok); }
 .fc-dots li.is-ng { background: var(--ng); }
@@ -263,10 +263,11 @@ kbd { font-family: inherit; font-size: 11px; border: 1px solid var(--line); bord
 .fc-ng { background: var(--ng-soft); color: var(--ng); border-color: #f3c3c8; }
 .fc-ok { background: var(--ok-soft); color: var(--ok); border-color: #b8e3cb; }
 .fc-mid { background: #fff; border-color: var(--line); color: var(--muted); }
-.fc-mid small { font-size: 11px; }
+.fc-btn span { font-weight: 800; }
+.fc-btn small { font-size: 11px; font-weight: 500; }
 .fc-flip { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 800; }
 .fc-btn:disabled { opacity: .45; }
-.fc-help { margin: 8px 0 0; text-align: center; font-size: 11px; color: var(--muted); }
+.fc-help { margin: 8px 0 0; text-align: center; font-size: 12px; color: var(--muted); }
 .fc-kbd { display: block; margin-top: 2px; }
 @media (hover: none) { .fc-kbd { display: none; } }
 
@@ -624,3 +625,34 @@ th.p-test { background: #ddd; }
 .result-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 14px; }
 .result-copy .note { margin: 0; flex: 1 1 180px; }
 .result-copy textarea { flex: 1 1 100%; width: 100%; font: inherit; font-size: 14px; }
+
+/* 単語カードの始める前の画面（語数と進み方） */
+.fc-top-right { display: flex; gap: 6px; justify-content: flex-end; }
+.fc-print { white-space: nowrap; }
+.fc-stages { display: flex; justify-content: center; gap: 6px; list-style: none; margin: 8px 0 0; padding: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+.fc-stages li + li::before { content: "›"; margin-right: 6px; color: var(--muted); }
+.fc-stages .is-now { color: var(--blue); font-weight: 900; }
+.cg-title { margin: 0; text-align: center; font-size: 20px; }
+.cg-range { margin: 10px 0 12px; text-align: center; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.cg-box { margin-bottom: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.cg-box h2 { margin: 0 0 10px; font-size: 16px; }
+.cg-sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cg-sizes button { min-height: 48px; padding: 6px 2px; border: 2px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 17px; font-weight: 800; white-space: nowrap; }
+.cg-sizes button[data-value="all"] { font-size: 14px; }
+.cg-sizes small { font-size: 12px; }
+.cg-sizes button[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
+.cg-sizes button:disabled { opacity: .4; }
+.cg-plan { margin: 10px 0 0; font-weight: 700; font-size: 14px; }
+.cg-box > .cg-plan:first-child { margin: 0; }
+.cg-box .note { margin: 6px 0 0; }
+.cg-steps { list-style: none; counter-reset: cg; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cg-steps > li { counter-increment: cg; position: relative; padding-left: 38px; font-size: 14px; line-height: 1.6; }
+.cg-steps > li::before { content: counter(cg); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-weight: 800; }
+.cg-steps > li > b { font-size: 15px; }
+.cg-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.cg-keys > span { display: grid; padding: 8px 4px; border-radius: 12px; text-align: center; font-size: 13px; line-height: 1.5; }
+.cg-keys small { font-size: 11px; }
+.cg-keys .is-ng { background: var(--ng-soft); color: var(--ng); }
+.cg-keys .is-ok { background: var(--ok-soft); color: var(--ok); }
+.cg .fc-bottom button { width: 100%; }
+@media (max-height: 620px) { .fc-stack .fc-card { min-height: 230px; padding-block: 10px; } .fc-stack .fc-face { padding-top: 4px; } .fc-stack ~ .fc-bottom .fc-help { display: none; } }

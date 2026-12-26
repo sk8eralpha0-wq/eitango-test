@@ -1,15 +1,52 @@
-// 単語帳（5語カード）の進み方。画面から切り離した状態機械。
-// 指定範囲の全語を番号順に5語ずつ。前後に移動しただけでは完了にしない。
+// 単語カードの進み方。画面から切り離した状態機械。
+// 指定範囲の全語を番号順に、選んだ語数ずつ（はじめは5語）。前後に移動しただけでは完了にしない。
 
 export const BATCH_SIZE = 5;
+export const BATCH_SIZES = [3, 5, 10, 15, 20, 30, 50];
+export const ALL_LIMIT = 100; // 「すべて」を一度に覚えられる語数の上限
+
+/** 範囲の語数に合わせた「1回に覚える数」の選択肢。最後の 'all' は範囲の全語。 */
+export const batchChoices = (total) => [...BATCH_SIZES.filter((n) => n < total), ...(total <= ALL_LIMIT ? ['all'] : [])];
+
+/** 選んだ数を、この範囲で実際に使う語数にする。 */
+export function resolveBatchSize(wanted, total) {
+  if (wanted === 'all') return total <= ALL_LIMIT ? total : BATCH_SIZES.at(-1);
+  return Number.isInteger(wanted) && wanted > 0 ? Math.min(wanted, total) : Math.min(BATCH_SIZE, total);
+}
 
 export class WordbookSession {
-  /** @param {object[]} words 番号順の全語 */
-  constructor(words) {
+  /**
+   * @param {object[]} words 番号順の全語
+   * @param {number} batchSize 1回に覚える語数
+   */
+  constructor(words, batchSize = BATCH_SIZE) {
     this.words = [...words].sort((a, b) => a.no - b.no);
-    this.batchStart = 0;
+    this.batchSize = batchSize;
+    this.#openBatch(0);
     this.marks = {}; // no -> 'known' | 'review'（全体で保持）
     this.#resetRound(null);
+  }
+
+  #openBatch(start) {
+    this.batchStart = start;
+    this.batchEnd = Math.min(start + this.batchSize, this.words.length);
+  }
+
+  /**
+   * 1回に覚える語数を変える。カードの途中なら今の組から、見終わったあと・復習中は次の組から変わる。
+   * 途中では、もう見た語数より多い数だけ受け付ける。
+   */
+  setBatchSize(size) {
+    if (!this.canUseSize(size)) return false;
+    this.batchSize = size;
+    if (this.complete || this.reviewWords) return true;
+    this.#openBatch(this.batchStart);
+    if (this.index >= this.batch.length) this.move(this.batch.findIndex((w) => !this.visited.includes(w.no)));
+    return true;
+  }
+
+  canUseSize(size) {
+    return Number.isInteger(size) && size > 0 && (this.complete || !!this.reviewWords || Math.min(size, this.words.length - this.batchStart) > this.visited.length);
   }
 
   #resetRound(reviewWords) {
@@ -22,7 +59,7 @@ export class WordbookSession {
 
   /** 記録した進み具合に戻す。見終わった語の次から始まる。 */
   restore({ batchStart, marks, visited }) {
-    this.batchStart = batchStart;
+    this.#openBatch(batchStart);
     this.marks = marks;
     this.#resetRound(null);
     this.visited = this.batch.filter((w) => visited.includes(w.no)).map((w) => w.no);
@@ -30,7 +67,6 @@ export class WordbookSession {
     if (next >= 0) this.index = next; else this.complete = true;
   }
 
-  get batchEnd() { return Math.min(this.batchStart + BATCH_SIZE, this.words.length); }
   get batch() { return this.words.slice(this.batchStart, this.batchEnd); }
   get round() { return this.reviewWords ?? this.batch; }
   get current() { return this.round[this.index]; }
@@ -68,12 +104,12 @@ export class WordbookSession {
   reviewMissed() { const missed = this.missed; if (missed.length) this.#resetRound(missed); }
   nextBatch() {
     if (this.isLastBatch) return;
-    this.batchStart = this.batchEnd;
+    this.#openBatch(this.batchEnd);
     this.#resetRound(null);
   }
   /** 最終組のあと、最初からやり直す。 */
   restartAll() {
-    this.batchStart = 0;
+    this.#openBatch(0);
     this.marks = {};
     this.#resetRound(null);
   }
